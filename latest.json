@@ -1,15 +1,15 @@
 {
-  "version": "1.9.12",
+  "version": "1.9.13",
   "shell": "1.8.0",
   "notes": [
-    "إزالة أداة «إضافة علامة مائية» وإعدادها",
-    "«لغة الكلام» أصبح اسمها «لغة الإملاء»، مع توضيح أنها لغتك أنت عند الإملاء",
-    "بعد تنزيل التحديث تظهر رسالة «جارٍ تجهيز الإصدار» حتى يصبح جاهزًا"
+    "إصلاح: صفحة «الأدوات» كانت لا تعرض إلا «ترجمة فورية»، ورجعت كل الأدوات",
+    "الإملاء والترجمة الفورية أسرع عدة مرات، خصوصًا على الأجهزة الضعيفة: محرك الكلام يقرأ طول كلامك فقط ويستخدم كل أنوية المعالج",
+    "صفحة «متطلبات التشغيل» تعرض أقل إمكانيات للجهاز لكي يعمل كل شيء"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.12.tar.gz",
-    "sha256": "299ceb60ee6fe558b52c24ac1318015874db9c628db6771a6f8169be1da56c58",
-    "size": 8186096
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.13.tar.gz",
+    "sha256": "d22591e532e948b9d973a4e10673b6d95e2f19ce7f1c5b3581596251c25a0b4d",
+    "size": 8186349
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
