@@ -1,14 +1,13 @@
 {
-  "version": "1.9.14",
+  "version": "1.9.15",
   "shell": "1.8.0",
   "notes": [
-    "الإملاء أسرع: كل جملة تُقرأ مرة واحدة بدل مرتين",
-    "دقة كلام جديدة «سريع (للأجهزة الضعيفة)»: نموذج حجمه حوالي 260 ميجابايت وأسرع عدة مرات، من الإعدادات أو من «متطلبات التشغيل»"
+    "زر ✕ في شريط الإملاء وشريط التحويل يستجيب من أول ضغطة على ويندوز"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.14.tar.gz",
-    "sha256": "8c499bba90b629085fbf756060e896a02b790d07c8606ffb62a916379db535c4",
-    "size": 8188028
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.15.tar.gz",
+    "sha256": "f20cc1824524968aeb3af4f294b4a803ab3a81d78ae7465ef98ce49e9868a60b",
+    "size": 8189017
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
