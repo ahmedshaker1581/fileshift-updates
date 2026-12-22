@@ -1,13 +1,13 @@
 {
-  "version": "1.9.15",
+  "version": "1.9.16",
   "shell": "1.8.0",
   "notes": [
-    "زر ✕ في شريط الإملاء وشريط التحويل يستجيب من أول ضغطة على ويندوز"
+    "صفحة «متطلبات التشغيل» تقرأ مواصفات جهازك (النظام، المعالج، الذاكرة، المساحة الفاضية، الإنترنت) وتلوّن كل بند: أخضر مناسب، أصفر يعمل ببطء، أحمر أقل من المطلوب"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.15.tar.gz",
-    "sha256": "f20cc1824524968aeb3af4f294b4a803ab3a81d78ae7465ef98ce49e9868a60b",
-    "size": 8189017
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.16.tar.gz",
+    "sha256": "8bc457f1d354ca2810afe89970053c19e5bc82187d9797f05482ce9fb8254cac",
+    "size": 8190372
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
