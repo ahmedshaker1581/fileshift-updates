@@ -1,22 +1,21 @@
 {
-  "version": "1.9.26",
+  "version": "1.9.27",
   "shell": "1.8.0",
   "notes": [
-    "محرر الـ PDF: محاذاة الكلام (يمين / وسط / شمال / تلقائي)، ومائل وتحته خط، ونوع الخط (عادي / نسخ / ثابت العرض)",
-    "محرر الـ PDF: زوم بـ Ctrl + عجلة الماوس أو بالصباعين على التاتش باد، والضغط على نسبة الزوم يملّي عرض الصفحة",
-    "الإعدادات: «طريقة تحويل PDF إلى Word» (تلقائي / من النص مباشرة / قراءة الصفحات كصور)",
-    "الإعدادات: «تشغيل الكلام والإملاء على» (تلقائي / كارت الشاشة / المعالج)",
-    "استخراج الكلام من الصورة على ويندوز بقى بيستخدم قارئ ويندوز نفسه بعد تكبير الصورة، وبقى أدق بكتير في لقطات الشاشة والكلام الصغير",
-    "الرسائل زي «لم أجد فترات صمت» و«لا توجد صفوف مكررة» ما بقتش بتفضل في «جارية الآن» كأنها أخطاء",
-    "تفريغ الكلام: اتشالت إعادة المحاولة اللي اتضافت في 1.9.25 لأنها كانت ممكن تبطّل كارت الشاشة بعد فيديو موسيقى من غير كلام"
+    "لغة البرنامج: اختيار جديد في الإعدادات (العربية / English)، والبرنامج كله بيتحوّل للإنجليزي: الشاشات والأدوات والمحررات والقوايم ورسائل الويندوز والماك وأسماء الملفات اللي بتطلع",
+    "إصلاح: اختيار «طريقة تحويل PDF إلى Word» في 1.9.26 ما كانش بيوصل للتحويل"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.26.tar.gz",
-    "sha256": "419827d910bc5be4db260cdf2236a81ff43d3bfc5df93599d204fb5272c69520",
-    "size": 8211453
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.27.tar.gz",
+    "sha256": "88a359464c4822a496f2b773e60b42b27cc13d5cb9c2dce2fb3bd4cd05073efa",
+    "size": 8248449
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
     "mac": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest"
-  }
+  },
+  "notes_en": [
+    "App language: a new choice in Settings (Arabic / English). The whole app switches to English: screens, tools, editors, menus, system dialogs and the names of the files it makes",
+    "Fix: the «PDF to Word method» setting from 1.9.26 didn't reach the conversion"
+  ]
 }
