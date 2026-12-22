@@ -1,17 +1,14 @@
 {
-  "version": "1.9.18",
+  "version": "1.9.19",
   "shell": "1.8.0",
   "notes": [
-    "«إصلاح البرنامج» و«الرجوع لآخر نسخة سليمة» في «عن البرنامج»",
-    "لو تحديث ما اشتغلش يرجع البرنامج تلقائيًا لآخر نسخة كانت شغالة ويقولك",
-    "إصلاح رجوع البرنامج للنسخة القديمة بعد «إعادة التشغيل للتحديث» على ويندوز",
-    "المونتاج: مسح مقطع أو ملف يمسح الكابشن بتاعه",
-    "متطلبات التشغيل: زر «حذف» للنماذج المحمّلة، وإذن الميكروفون على ويندوز"
+    "شريط التحويل يعرض كل عملية في سطر لوحدها: نسبتها، وزر ✕ يوقفها هي بس، و«إظهار» لما تخلص",
+    "«إيقاف الكل» لما يكون فيه أكتر من عملية شغالة"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.18.tar.gz",
-    "sha256": "6df243016dc5911fd1823772c4d0ec5779d3fddc0eea4f7ec3e6a195fcf1c78a",
-    "size": 8198267
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.19.tar.gz",
+    "sha256": "254b179149234aef2ea893ed56f533618e9b3f5bb263bffb198347ca26778305",
+    "size": 8197064
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
