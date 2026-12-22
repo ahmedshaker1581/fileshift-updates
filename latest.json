@@ -1,15 +1,14 @@
 {
-  "version": "1.9.4",
+  "version": "1.9.5",
   "shell": "1.8.0",
   "notes": [
-    "أداة جديدة «مسح علامة مائية» للصور: ارسم مربعًا على العلامة أو الكتابة فتُمسح ويُملأ مكانها من الصورة حولها",
-    "أداة «مسح علامة مائية» للفيديو: تمسح العلامة أو الشعار من الفيديو كله أو من وقت تحدده",
-    "خيار «مسح» أُضيف أيضًا داخل أداتي «إخفاء» للصور والفيديو"
+    "مظهر فاتح وداكن: اختر «فاتح» أو «داكن» أو «حسب النظام» من الإعدادات",
+    "إصلاح: نافذة البرنامج على الويندوز لم تكن تتمدد بشكل صحيح عند تكبيرها"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.4.tar.gz",
-    "sha256": "9500708a72722995f065030347343e717903883c76c870351f98172aebff6c59",
-    "size": 8185223
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.5.tar.gz",
+    "sha256": "0c7f4b0bdfa2b407f36807b195ef75e43f74385a34f5b21e695ec806605e0f32",
+    "size": 8185066
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
