@@ -1,14 +1,13 @@
 {
-  "version": "1.9.9",
+  "version": "1.9.10",
   "shell": "1.8.0",
   "notes": [
-    "زر «حفظ سجل المشاكل» في صفحة «عن البرنامج»: يحفظ سجلًا على سطح المكتب لإرساله عند أي مشكلة",
-    "سجل أوضح لمحرك الكلام والترجمة الفورية لمعرفة سبب التوقف على الويندوز"
+    "إصلاح: الفيديو والصور لم تكن تظهر في شاشة المونتاج على الويندوز"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.9.tar.gz",
-    "sha256": "6efc18cb6be7b58ff02f1e9b6f2525752675917fa5fc8bb4c1f4181e91ff86ae",
-    "size": 8186575
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.10.tar.gz",
+    "sha256": "930f611c6683eac1c614c2122dae351af6e72c6be61409ebf94473fef2b64216",
+    "size": 8186138
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
