@@ -1,12 +1,16 @@
 {
-  "version": "1.9.2",
+  "version": "1.9.3",
   "shell": "1.8.0",
   "notes": [
-    "صفحة «متطلبات التشغيل» تعرض نموذجي الكلام الاثنين: «دقيق وسريع» و«دقيق جدًا»، مع زر تحميل لكل منهما"
+    "إصلاح: تنزيل التحديثات كان يفشل على الويندوز عند فك الملف",
+    "تنزيل التحديث يظهر بشريط ونسبة مئوية وعدد الميجابايت، ويظهر حجم التحديث",
+    "إصلاح تحميل نموذج إزالة الخلفية من صفحة «متطلبات التشغيل»، مع إظهار سبب أي فشل في التحميل",
+    "صفحة «متطلبات التشغيل» تعرض نموذجي الكلام الاثنين: «دقيق وسريع» و«دقيق جدًا»"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.2.tar.gz",
-    "sha256": "4c2be558afe18c62badf13a4c1da1b5eaad61c34f70e6661e21fd32c69d1c523"
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.3.tar.gz",
+    "sha256": "98d058cb789f81aa230be0d54d4b2bf50f7f8ea54c1a2f6d2860df4e3b455d24",
+    "size": 8180317
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
