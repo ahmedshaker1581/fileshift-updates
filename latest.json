@@ -1,13 +1,14 @@
 {
-  "version": "1.9.10",
+  "version": "1.9.11",
   "shell": "1.8.0",
   "notes": [
-    "إصلاح: الفيديو والصور لم تكن تظهر في شاشة المونتاج على الويندوز"
+    "إصلاح الإملاء والترجمة الفورية على الويندوز: الويندوز كان يوقف التقاط الصوت، فكان التسجيل يصل فارغًا",
+    "التسجيل الفارغ أو القصير جدًا لم يعد يعلّق محرك الكلام"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.10.tar.gz",
-    "sha256": "930f611c6683eac1c614c2122dae351af6e72c6be61409ebf94473fef2b64216",
-    "size": 8186138
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.11.tar.gz",
+    "sha256": "e7d84b06e925d89af604a0f0435bbbbac9a2311d181b8d4239437c54ed7a38dc",
+    "size": 8187859
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
