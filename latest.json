@@ -1,21 +1,21 @@
 {
-  "version": "1.9.27",
+  "version": "1.9.28",
   "shell": "1.8.0",
   "notes": [
-    "لغة البرنامج: اختيار جديد في الإعدادات (العربية / English)، والبرنامج كله بيتحوّل للإنجليزي: الشاشات والأدوات والمحررات والقوايم ورسائل الويندوز والماك وأسماء الملفات اللي بتطلع",
-    "إصلاح: اختيار «طريقة تحويل PDF إلى Word» في 1.9.26 ما كانش بيوصل للتحويل"
+    "الإنجليزي: ترجمة الجمل اللي كانت لسه طالعة عربي على ويندوز (السحب من المجلد، وصف صفحة الأدوات، أحجام النماذج)",
+    "المونتاج على ويندوز: الاختصارات بقت مكتوبة Ctrl بدل ⌘"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.27.tar.gz",
-    "sha256": "88a359464c4822a496f2b773e60b42b27cc13d5cb9c2dce2fb3bd4cd05073efa",
-    "size": 8248449
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.28.tar.gz",
+    "sha256": "7a098dfa3bb1eebcea2702baa6b9267864475f65a6f963de927c54945e48e84e",
+    "size": 8248075
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
     "mac": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest"
   },
   "notes_en": [
-    "App language: a new choice in Settings (Arabic / English). The whole app switches to English: screens, tools, editors, menus, system dialogs and the names of the files it makes",
-    "Fix: the «PDF to Word method» setting from 1.9.26 didn't reach the conversion"
+    "English: the sentences that still showed in Arabic on Windows are translated (dragging from File Explorer, the Tools page description, model sizes)",
+    "Montage on Windows: the shortcuts now say Ctrl instead of ⌘"
   ]
 }
