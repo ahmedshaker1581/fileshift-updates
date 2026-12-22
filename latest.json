@@ -1,14 +1,12 @@
 {
-  "version": "1.9.1",
+  "version": "1.9.2",
   "shell": "1.8.0",
   "notes": [
-    "تصحيح: قائمة «الجديد» تكتب اختصارات الويندوز (Ctrl وAlt) على الويندوز بدل اختصارات الماك",
-    "البرنامج يعيد تشغيل محوّل Word وExcel وحده لو توقف فجأة، بدل أن تفشل كل التحويلات بعده",
-    "رسالة «لديك أحدث إصدار» بدل «تعذّر التحقق» لما لا يكون هناك تحديث"
+    "صفحة «متطلبات التشغيل» تعرض نموذجي الكلام الاثنين: «دقيق وسريع» و«دقيق جدًا»، مع زر تحميل لكل منهما"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.1.tar.gz",
-    "sha256": "95a3746d56f088b67b26d328ce9aeb70c92cc4742e311116d994286db352dad5"
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.2.tar.gz",
+    "sha256": "4c2be558afe18c62badf13a4c1da1b5eaad61c34f70e6661e21fd32c69d1c523"
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
