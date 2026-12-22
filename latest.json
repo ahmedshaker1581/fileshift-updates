@@ -1,15 +1,13 @@
 {
-  "version": "1.9.23",
+  "version": "1.9.24",
   "shell": "1.8.0",
   "notes": [
-    "ويندوز: الإملاء والترجمة وتفريغ الكلام بيستخدموا كارت الشاشة لو الجهاز فيه كارت يدعم ده، ولو علّق بيرجع للمعالج لوحده",
-    "تفريغ الفيديو: تحديد اللغة بقى خطوة واحدة سريعة بدل تفريغين زيادة",
-    "المونتاج: الخط الزمني بيفتح من البداية، ومؤشر الوقت بقى في مكانه الصح"
+    "إصلاح عاجل: تفريغ الكلام والإملاء على ويندوز كانوا بيفشلوا في 1.9.23 لأن البرنامج ما كانش بيقدر يفتح نموذج الكلام من فولدر اسمه عربي"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.23.tar.gz",
-    "sha256": "2d05e92a11c2737fc172b83008900276fb2c30d064197d77282ae7e1912456e5",
-    "size": 8205984
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.24.tar.gz",
+    "sha256": "c48431bdf935c2156af8c132a8f354dcf6a6d47f7ad1c3530129bd5a6b3eb3c2",
+    "size": 8205660
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
