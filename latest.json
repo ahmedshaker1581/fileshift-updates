@@ -1,14 +1,15 @@
 {
-  "version": "1.9.11",
+  "version": "1.9.12",
   "shell": "1.8.0",
   "notes": [
-    "إصلاح الإملاء والترجمة الفورية على الويندوز: الويندوز كان يوقف التقاط الصوت، فكان التسجيل يصل فارغًا",
-    "التسجيل الفارغ أو القصير جدًا لم يعد يعلّق محرك الكلام"
+    "إزالة أداة «إضافة علامة مائية» وإعدادها",
+    "«لغة الكلام» أصبح اسمها «لغة الإملاء»، مع توضيح أنها لغتك أنت عند الإملاء",
+    "بعد تنزيل التحديث تظهر رسالة «جارٍ تجهيز الإصدار» حتى يصبح جاهزًا"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.11.tar.gz",
-    "sha256": "e7d84b06e925d89af604a0f0435bbbbac9a2311d181b8d4239437c54ed7a38dc",
-    "size": 8187859
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.12.tar.gz",
+    "sha256": "299ceb60ee6fe558b52c24ac1318015874db9c628db6771a6f8169be1da56c58",
+    "size": 8186096
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
