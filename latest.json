@@ -1,14 +1,15 @@
 {
-  "version": "1.9.5",
+  "version": "1.9.6",
   "shell": "1.8.0",
   "notes": [
-    "مظهر فاتح وداكن: اختر «فاتح» أو «داكن» أو «حسب النظام» من الإعدادات",
-    "إصلاح: نافذة البرنامج على الويندوز لم تكن تتمدد بشكل صحيح عند تكبيرها"
+    "الإملاء الصوتي أسرع بكثير: التعرف على اللغة صار بمحاولة واحدة قصيرة بدل كتابة الكلام مرتين للمقارنة",
+    "زر ✕ في شريط الإملاء يوقف الكتابة فورًا حتى لو كان محرك الكلام مشغولًا",
+    "شريط الإملاء وشريط التحويل لا يظهران فوق بعض عند تشغيلهما معًا"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.5.tar.gz",
-    "sha256": "0c7f4b0bdfa2b407f36807b195ef75e43f74385a34f5b21e695ec806605e0f32",
-    "size": 8185066
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.6.tar.gz",
+    "sha256": "b4bbded16d6842140a45f40b12b5b708ce933eda4562c6cff88d1f221050a673",
+    "size": 8185862
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
