@@ -1,15 +1,14 @@
 {
-  "version": "1.9.8",
+  "version": "1.9.9",
   "shell": "1.8.0",
   "notes": [
-    "العجلات أصغر وأوضح: تعرض أهم 4 أو 5 اختيارات فقط، والباقي في «المزيد…»",
-    "«المزيد…» في عجلة التحويل يفتح الملف في نافذة البرنامج، وفيها كل الصيغ في قائمة واحدة",
-    "«المزيد…» في عجلة الأدوات يفتح صفحة الأدوات لنفس الملف، فتختار أي أداة وتعمل عليه مباشرة"
+    "زر «حفظ سجل المشاكل» في صفحة «عن البرنامج»: يحفظ سجلًا على سطح المكتب لإرساله عند أي مشكلة",
+    "سجل أوضح لمحرك الكلام والترجمة الفورية لمعرفة سبب التوقف على الويندوز"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.8.tar.gz",
-    "sha256": "1d25d7c3b666d41f5b4f14c5c8b1ee85c0efa219e0ee01134801dabf9b8346bb",
-    "size": 8185041
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.9.tar.gz",
+    "sha256": "6efc18cb6be7b58ff02f1e9b6f2525752675917fa5fc8bb4c1f4181e91ff86ae",
+    "size": 8186575
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
