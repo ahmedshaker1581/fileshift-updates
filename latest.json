@@ -1,15 +1,13 @@
 {
-  "version": "1.9.6",
+  "version": "1.9.7",
   "shell": "1.8.0",
   "notes": [
-    "الإملاء الصوتي أسرع بكثير: التعرف على اللغة صار بمحاولة واحدة قصيرة بدل كتابة الكلام مرتين للمقارنة",
-    "زر ✕ في شريط الإملاء يوقف الكتابة فورًا حتى لو كان محرك الكلام مشغولًا",
-    "شريط الإملاء وشريط التحويل لا يظهران فوق بعض عند تشغيلهما معًا"
+    "إصلاح: بعد تنزيل تحديث والبرنامج مفتوح، كانت بعض الأدوات (مثل المونتاج) تفشل حتى إعادة التشغيل. الآن ينتظر التحديث حتى تغلق البرنامج أو تعيد تشغيله"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.6.tar.gz",
-    "sha256": "b4bbded16d6842140a45f40b12b5b708ce933eda4562c6cff88d1f221050a673",
-    "size": 8185862
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.7.tar.gz",
+    "sha256": "3156499103d2b18154ddb2023ab06ec085bd5cc095add9bacbc9e3bcc723f6b1",
+    "size": 8185925
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
