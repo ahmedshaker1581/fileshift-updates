@@ -1,13 +1,15 @@
 {
-  "version": "1.9.24",
+  "version": "1.9.25",
   "shell": "1.8.0",
   "notes": [
-    "إصلاح عاجل: تفريغ الكلام والإملاء على ويندوز كانوا بيفشلوا في 1.9.23 لأن البرنامج ما كانش بيقدر يفتح نموذج الكلام من فولدر اسمه عربي"
+    "لما تفتح ملف بالبرنامج (دبل كليك أو «فتح بـ FileShift» أو Open With) يفتح المحرر بتاعه على طول: PDF في محرر الـ PDF، والصورة في محرر الصور، والفيديو والصوت في المونتاج، وباقي الملفات في القايمة زي الأول",
+    "تفريغ الكلام على كارت الشاشة: لو الكارت رجّع نتيجة فاضية، البرنامج يجرّب طريقة تانية على الكارت، ولو ما نفعتش يكمّل على المعالج ويفتكر اللي اشتغل",
+    "الماك: الضغط على أيقونة البرنامج في الـ Dock يفتح الواجهة تاني"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.24.tar.gz",
-    "sha256": "c48431bdf935c2156af8c132a8f354dcf6a6d47f7ad1c3530129bd5a6b3eb3c2",
-    "size": 8205660
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.25.tar.gz",
+    "sha256": "b5c2e401563ff22c0a1bd964413a505437c3620b55648789f7daff401068e1c4",
+    "size": 8206263
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
