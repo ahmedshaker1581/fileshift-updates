@@ -1,13 +1,15 @@
 {
-  "version": "1.9.16",
+  "version": "1.9.17",
   "shell": "1.8.0",
   "notes": [
-    "صفحة «متطلبات التشغيل» تقرأ مواصفات جهازك (النظام، المعالج، الذاكرة، المساحة الفاضية، الإنترنت) وتلوّن كل بند: أخضر مناسب، أصفر يعمل ببطء، أحمر أقل من المطلوب"
+    "«تراجع» و«إعادة» في كل محررات الصور والفيديو والصوت (وكمان Ctrl+Z وCtrl+Y)",
+    "زر الإيقاف يوقف فعلًا التكبير الذكي وإزالة الخلفية وترجمة الملفات وهي شغالة",
+    "«حذف المربع المحدد» في مسح العلامة المائية يحذف آخر مربع لو ما فيش مربع محدد"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.16.tar.gz",
-    "sha256": "8bc457f1d354ca2810afe89970053c19e5bc82187d9797f05482ce9fb8254cac",
-    "size": 8190372
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.17.tar.gz",
+    "sha256": "f6332dd07bd18e35a1c3e0efc0df65697d891a08b0a3f122fff8703ff124a836",
+    "size": 8190665
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
