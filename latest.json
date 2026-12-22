@@ -1,15 +1,14 @@
 {
-  "version": "1.9.13",
+  "version": "1.9.14",
   "shell": "1.8.0",
   "notes": [
-    "إصلاح: صفحة «الأدوات» كانت لا تعرض إلا «ترجمة فورية»، ورجعت كل الأدوات",
-    "الإملاء والترجمة الفورية أسرع عدة مرات، خصوصًا على الأجهزة الضعيفة: محرك الكلام يقرأ طول كلامك فقط ويستخدم كل أنوية المعالج",
-    "صفحة «متطلبات التشغيل» تعرض أقل إمكانيات للجهاز لكي يعمل كل شيء"
+    "الإملاء أسرع: كل جملة تُقرأ مرة واحدة بدل مرتين",
+    "دقة كلام جديدة «سريع (للأجهزة الضعيفة)»: نموذج حجمه حوالي 260 ميجابايت وأسرع عدة مرات، من الإعدادات أو من «متطلبات التشغيل»"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.13.tar.gz",
-    "sha256": "d22591e532e948b9d973a4e10673b6d95e2f19ce7f1c5b3581596251c25a0b4d",
-    "size": 8186349
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.14.tar.gz",
+    "sha256": "8c499bba90b629085fbf756060e896a02b790d07c8606ffb62a916379db535c4",
+    "size": 8188028
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
