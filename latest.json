@@ -1,15 +1,17 @@
 {
-  "version": "1.9.17",
+  "version": "1.9.18",
   "shell": "1.8.0",
   "notes": [
-    "«تراجع» و«إعادة» في كل محررات الصور والفيديو والصوت (وكمان Ctrl+Z وCtrl+Y)",
-    "زر الإيقاف يوقف فعلًا التكبير الذكي وإزالة الخلفية وترجمة الملفات وهي شغالة",
-    "«حذف المربع المحدد» في مسح العلامة المائية يحذف آخر مربع لو ما فيش مربع محدد"
+    "«إصلاح البرنامج» و«الرجوع لآخر نسخة سليمة» في «عن البرنامج»",
+    "لو تحديث ما اشتغلش يرجع البرنامج تلقائيًا لآخر نسخة كانت شغالة ويقولك",
+    "إصلاح رجوع البرنامج للنسخة القديمة بعد «إعادة التشغيل للتحديث» على ويندوز",
+    "المونتاج: مسح مقطع أو ملف يمسح الكابشن بتاعه",
+    "متطلبات التشغيل: زر «حذف» للنماذج المحمّلة، وإذن الميكروفون على ويندوز"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.17.tar.gz",
-    "sha256": "f6332dd07bd18e35a1c3e0efc0df65697d891a08b0a3f122fff8703ff124a836",
-    "size": 8190665
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.18.tar.gz",
+    "sha256": "6df243016dc5911fd1823772c4d0ec5779d3fddc0eea4f7ec3e6a195fcf1c78a",
+    "size": 8198267
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
