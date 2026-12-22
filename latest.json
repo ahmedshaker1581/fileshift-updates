@@ -1,14 +1,14 @@
 {
-  "version": "1.9.19",
+  "version": "1.9.20",
   "shell": "1.8.0",
   "notes": [
-    "شريط التحويل يعرض كل عملية في سطر لوحدها: نسبتها، وزر ✕ يوقفها هي بس، و«إظهار» لما تخلص",
-    "«إيقاف الكل» لما يكون فيه أكتر من عملية شغالة"
+    "Excel إلى PDF: كل شيت يطلع صفحة واحدة بمقاسه زي ما هو في Excel، من غير ما يتقسم على صفحات",
+    "تحويل جديد: Excel وCSV إلى MD (كل شيت جدول تحت اسمه)"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.19.tar.gz",
-    "sha256": "254b179149234aef2ea893ed56f533618e9b3f5bb263bffb198347ca26778305",
-    "size": 8197064
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.20.tar.gz",
+    "sha256": "70ac281ada7b4c2017c7e8e869c4faaa2f822f90314612153f8e4092e80753d6",
+    "size": 8197438
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
