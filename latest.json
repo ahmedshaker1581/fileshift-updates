@@ -1,31 +1,23 @@
 {
-  "version": "2.0.0",
+  "version": "2.0.1",
   "shell": "1.8.0",
   "notes": [
-    "التحويل بين كل صيغ المستندات والجداول والعروض وPDF: من Excel إلى Word، ومن Word إلى Excel، ومن أي واحدة إلى الأخرى، ومعها الصور وملفات البيانات والترجمة",
-    "المحرر يحفظ ارتفاع صفوف Excel صحيحًا، فلا يظهر الكلام مقصوصًا في البرامج الأخرى",
-    "خطوط عربية مجانية داخل المحرر: Cairo وTajawal وAmiri وAlmarai وNoto Kufi",
-    "الترجمة تنبهك إذا ضاع رقم أو تغيّر عن الأصل",
-    "شرح اختصارات لوحة المفاتيح في المحرر بالعربية",
-    "FileShift يظهر في «فتح باستخدام» على الويندوز",
-    "أول ملف بعد فتح البرنامج لم يعد يتوقف أحيانًا لفترة طويلة"
+    "إصلاح تحويل Excel لـ Word، كان بيقف برسالة «تعذّر تحويل الملف»",
+    "الأوراق المخفية في الشيت مبقتش تظهر في ملف الـ PDF",
+    "تحويل Excel لـ PDF: الحروف العربي مش بتتقص، والأعمدة أوسع شوية"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-2.0.0.tar.gz",
-    "sha256": "5b096a9832cd932a9d9c9975ed99dad309276245b6f5d06e28e54af4cdec8045",
-    "size": 9021735
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-2.0.1.tar.gz",
+    "sha256": "cf8ba7832031349798594f22aac3432ed180c2c24f79b4ef8ef16958b0d85445",
+    "size": 9023611
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
     "mac": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest"
   },
   "notes_en": [
-    "Convert between all document, spreadsheet, presentation and PDF formats: Excel to Word, Word to Excel, and any one to another, along with pictures, data files and subtitles",
-    "The editor saves the right row heights in Excel files, so text isn't cut off in other programs",
-    "Free Arabic fonts in the editor: Cairo, Tajawal, Amiri, Almarai and Noto Kufi",
-    "Translation warns you when a number is lost or changed",
-    "Keyboard shortcuts in the editor are explained in Arabic",
-    "FileShift is listed in «Open with» on Windows",
-    "The first file after opening the app no longer hangs for a long time now and then"
+    "Fixed Excel to Word, which stopped with \"Couldn't convert the file\"",
+    "Hidden sheets no longer appear in the PDF",
+    "Excel to PDF: Arabic letters are no longer cut, and columns are a little wider"
   ]
 }
