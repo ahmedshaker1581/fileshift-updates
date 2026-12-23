@@ -1,0 +1,341 @@
+filex-office-editor - the office editor app for filex, based on ONLYOFFICE Docs
+Copyright (C) 2026 BRF Tech
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU Affero General Public License as published by the
+Free Software Foundation, either version 3 of the License, or (at your
+option) any later version. It is distributed WITHOUT ANY WARRANTY; without
+even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+PURPOSE. See LICENSE for the license text.
+
+Exception, one file: src/locks.ts is AGPL-3.0-only (see below).
+
+The code in this repository moved here from filex (packages/office-e2e and
+web/tests/officeE2e, filex commit 45e7bab7, 2026-10-08), where it was
+written; filex itself is MIT licensed and keeps the MIT-licensed half of
+the protocol (the relay, the keys and the log reader).
+
+
+Based on ONLYOFFICE
+-------------------
+
+This program works with ONLYOFFICE Docs, by Ascensio System SIA
+(https://www.onlyoffice.com, https://github.com/ONLYOFFICE). ONLYOFFICE is
+the original developer of the editor this app runs and of the rules some of
+its code carries over.
+
+Copyright (C) Ascensio System SIA. ONLYOFFICE Docs, and the ONLYOFFICE code
+this program carries, translates or builds on, belong to Ascensio System
+SIA and are licensed under the GNU Affero General Public License version 3,
+with the additional terms of its section 7 (below).
+
+ONLYOFFICE® and ONLYOFFICE Docs™ are registered trademarks or trademarks of
+Ascensio System SIA. This project is not affiliated with, endorsed by or
+sponsored by Ascensio System SIA.
+
+1. src/locks.ts is a modified version of ONLYOFFICE Docs: the lock rules of
+   the server's DocService/sources/DocsCoServer.js (Docs 9.4.0, compared
+   again with 10.0.0 on 2026-11-08: getLock,
+   _checkLockExcel, _checkLockPresentation, compareExcelBlock,
+   comparePresentationBlock, _recalcLockArray, _addRecalcIndex,
+   CRecalcIndex, and the in-memory editorData's addLocksNX), translated to
+   TypeScript and changed to run on a session log instead of a database.
+   Modified by BRF Tech on 2026-10-08.
+   Portions Copyright (C) Ascensio System SIA. ONLYOFFICE licenses that code
+   under the GNU AGPL version 3 only, with additional terms under section 7,
+   so this file is AGPL-3.0-only.
+
+2. src/bridge.ts and src/protocol.ts answer the editor in the Document
+   Server's protocol (the names and numbers of sdkjs common/docscoapi.js and
+   DocsCoServer.js, 9.4, compared again with 10.0 on 2026-11-08), so the
+   editor runs unchanged.
+
+3. The editor files the bundle carries (web-apps, sdkjs, the fonts) are
+   ONLYOFFICE's, taken from ONLYOFFICE's official Document Server image
+   (docker.io/onlyoffice/documentserver) at the release, image tag and
+   digest pinned in upstream/onlyoffice.json - today ONLYOFFICE Docs 10.0.0,
+   build 10.0.0.169 (releases 0.1.0 to 0.4.0: 9.4.0, build 9.4.0.129);
+   their source is ONLYOFFICE's sdkjs and web-apps at tag v10.0.0.169.
+   scripts/extract-editor.sh builds the bundle from that image;
+   upstream/editor.lock.json lists every file in it with its SHA-256. The
+   fonts are generated from ONLYOFFICE's core-fonts the way the image does
+   on its first start; each font family's license files, and the notices
+   inside its fonts, travel with them (core-fonts-licenses/ in the bundle).
+   All of it is under ONLYOFFICE's license (AGPL-3.0 with additional terms)
+   and the fonts' own licenses; every copyright, license and origin notice
+   they ship is kept.
+
+   Changes this project makes to those files, by BRF Tech, 2026-10-08 to
+   2026-11-08 (each one listed with its file in upstream/editor.lock.json,
+   "changed" and "added", and in the bundle as filex/CHANGES.txt, which
+   dates them 2026-11-08, the last change of the rules that make them):
+     - the HTML pages of web-apps: each inline script moved, unchanged, into
+       a file next to its page (index.inline-1.js, ...) and loaded from the
+       same place; the stylesheet loaded as media="print" with an onload
+       handler loaded as media="all"; a first script added that gives the
+       page an in-memory localStorage where the browser refuses one, and
+       takes navigator.serviceWorker away where reading it throws
+       (filex/storage.js, this project's own);
+     - web-apps/apps/api/documents/api.js is api.js.tpl, with the cache tag
+       left as a placeholder, and without the line that gives the editor's
+       iframe an empty inline onmousewheel handler (2026-11-08: filex's
+       policy refuses inline handlers, and the handler did nothing);
+     - ONLYOFFICE's license/*.license files, the editors' interface
+       templates (web-apps/apps/*/main/{app,lib}/template/*.template) and
+       the dictionaries' files (dictionaries/<lang>/*.aff, *.dic and their
+       licence and notice files; 2026-10-16) carry a .txt extension, and
+       the Document Server's blank documents
+       (document-templates/new/default/new.docx, .xlsx, .pptx) a .bin one;
+       their content is unchanged;
+     - parts the app does not use are left out (help pages, the PDF and
+       Visio editors, the embedded and forms apps, the macro editor's
+       Internet Explorer build, example page and TypeScript declarations
+       (the macro editor itself is kept, 2026-10-16: macros run), the
+       dictionaries of languages other than filex's interface ones (item 7)
+       and the dictionaries' thesauruses and LibreOffice extension files,
+       asm.js fallbacks, the server's script snapshots, the
+       per-theme thumbnails, some fonts); the lock file names each kind and
+       how many files. The three editors' phone apps
+       (web-apps/apps/*/mobile, ONLYOFFICE's open-source build, which opens
+       documents to read) are kept, their pages changed like the others.
+
+   The app's build (scripts/build-app.mjs) changes one more file, in the
+   app's bundle only, and adds two, all listed in the bundle's
+   editor/filex/CHANGES.txt (BRF Tech, 2026-10-08):
+     - web-apps/vendor/socketio/socket.io.min.js, ONLYOFFICE's copy of the
+       socket.io client (Socket.IO 4.5.3, MIT), is replaced by this
+       project's editor-page script (src/frame/main.ts, bundled): the
+       editor's socket is answered in the page, by the bridge;
+     - themes.json, an empty list of custom themes, is added;
+     - plugins.json, an empty list of plugins (the phone apps ask for it),
+       is added.
+   The editor page's script also changes, while it runs, how the editor
+   reaches a few things under filex's sandbox (README.md, "The app"): the
+   messages between api.js and the editor's Gateway, the interface
+   templates' names, the spell checker's worker, the presentation themes'
+   folder, a Save the editor would drop, and pictures inserted from the
+   computer (BRF Tech, 2026-10-08); and, BRF Tech, 2026-10-08, later the
+   same day: the last step of Download as and Print (the editor's
+   _downloadAsUsingServer) goes to the app page, which converts with x2t,
+   instead of to a Document Server; Download as lists only the formats x2t
+   writes here; the editor's storage is watched so its settings are kept
+   between openings, and the editor's start waits for the kept ones; the
+   bridge's own participant is named in a group the editor is configured
+   not to show; and, for the phone apps (BRF Tech, 2026-10-08), the phone
+   app's start waits for the kept settings the same way (its sdkjs scripts
+   are appended once they are in) and its Download and Print go to the app
+   page like the editor's. ONLYOFFICE's files are not edited for any of
+   these.
+
+4. The x2t WebAssembly build (x2t/x2t.js, x2t/x2t.wasm in the app's
+   bundle) is ONLYOFFICE's converter, x2t, built by this project from
+   ONLYOFFICE core (https://github.com/ONLYOFFICE/core) at tag v10.0.0.169,
+   the editor files' own tag (releases 0.1.1 to 0.4.0: v9.4.0.129), with
+   emscripten. scripts/x2t/ builds it
+   (build.sh, Dockerfile, steps.sh) and upstream/onlyoffice.json pins it
+   ("x2t": every source by its commit, the toolchain by its digest, the two
+   files by their SHA-256). It is a modified version of ONLYOFFICE core.
+   The changes are made at build time, by the patches in scripts/x2t/patches/
+   and two files of this project (scripts/x2t/main1.cpp, appended to
+   X2tConverter/src/main.cpp, and scripts/x2t/pre-js.js, put before the
+   module's JavaScript):
+     - 01-cryptpad-wasm.patch: CryptPad's changes to ONLYOFFICE core for
+       WebAssembly, from https://github.com/cryptpad/onlyoffice-x2t-wasm
+       (AGPL-3.0-or-later; its core/ at tag v9.3.0+0 against ONLYOFFICE
+       core v9.3.0.140, its build recipe at commit
+       7debf5e6d6d4f19874d764cd34446f7e63c6bc32): the build files of the
+       libraries x2t links, doctrenderer without a JavaScript engine
+       (DesktopEditor/doctrenderer/*_empty.cpp, CryptPad's), two functions
+       of HtmlFile2 renamed, the FB2 converter left out, x2t's memory limit
+       left out, pdf.bin read from beside the document. Ported to core
+       v9.4.0.129 by BRF Tech on 2026-10-10, with the parts that do not
+       apply there left out, and to v10.0.0.169 on 2026-11-08 (README.md,
+       "x2t, the converter"). CryptPad's tree of that tag is based on
+       Euro-Office's copy of ONLYOFFICE core (https://github.com/Euro-Office/core;
+       CryptPad's ATTRIBUTION, from its release v9.3.2+4);
+     - 02-wasm-link-flags.patch (BRF Tech, 2026-10-10): two linker flags
+       emscripten's linker does not know are not passed to it, and HEIF
+       pictures (libheif, not built for WebAssembly) are left out;
+     - 03-unicode-utf32.patch (BRF Tech, 2026-10-10): UnicodeConverter
+       turns wchar_t (UTF-32 here) into ICU's UTF-16 with ICU's UTF-32
+       functions; through u_strFromWCS every letter outside ASCII of a txt
+       or csv lost all but its low byte in the WebAssembly build;
+     - 04-starmath.patch (BRF Tech, 2026-10-10): x2t links ONLYOFFICE's
+       StarMath converter (OdfFile/Reader/Converter/StarMath2OOXML), which
+       CryptPad's build leaves out and without which an ODF formula stops
+       the module;
+     - 05-frame-anchor.patch (BRF Tech, 2026-10-10): the ODF reader reads a
+       frame's anchor (text:anchor-type) from the frame whether or not the
+       frame has a graphic style (OdfFile/Reader/Format/draw_frame_docx.cpp);
+       a frame without a style lost its anchor and became a floating shape;
+     - 06-svg-css-namespace.patch (BRF Tech, 2026-10-16): the graphics
+       library's copy of the CSS calculator (its SVG engine's) is built in
+       a namespace of its own (DesktopEditor/graphics/pro/metafile.pri), so
+       it no longer runs HtmlFile2's copy, built for another layout of the
+       same classes; scripts/x2t/steps.sh builds it again instead of
+       leaving it out, as CryptPad's recipe did;
+     - 07-doc-word95-upstream.patch (BRF Tech, 2026-10-16; releases 0.4.0
+       only): two later commits of ONLYOFFICE core itself (507f0ae06b67,
+       "fix bug #82318", and 9848afc4066a, "fix bug #82612", by Ascensio
+       System SIA), applied unchanged to v9.4.0.129: the Word 97-2003
+       reader reads a Word 95 document's paragraphs, and keeps its reads of
+       a document's pages and tables inside them. Core v10.0.0.169 carries
+       both, and the patch is gone;
+     - 08-cximage-png-rows.patch (BRF Tech, 2026-10-16): CxImage's PNG
+       writer and reader (DesktopEditor/cximage/CxImage/ximapng.cpp, .h)
+       fill a row of a picture with an alpha channel in a function of its
+       own, the same loop moved out of the two that call setjmp;
+     - 09-wasm-no-network.patch (BRF Tech, 2026-10-16): in a WebAssembly
+       build the file transporter (Common/Network/FileTransporter/src/
+       FileTransporter_private.h) runs a download or an upload on the
+       caller's thread and takes the branch it takes when the network is
+       not allowed, so it ends at once; it waited for a thread WebAssembly
+       cannot start, forever;
+     - 10-wasm-no-localipc.patch (BRF Tech, 2026-11-08): the local IPC
+       core 10.0 adds to kernel_network (Common/Network/network.pro) is
+       left out of a WebAssembly build: asio sockets and threads, called by
+       nothing in x2t;
+     - 11-cfloat.patch (BRF Tech, 2026-11-08): <cfloat> included in
+       OOXML/XlsxFormat/Worksheets/SheetData.cpp, which uses DBL_MAX; with
+       emscripten's headers nothing else includes it there;
+     - 12-wasm-no-cmap-folder.patch (BRF Tech, 2026-11-08): under
+       __EMSCRIPTEN__ doctrenderer's editors.cpp does not tell the PDF
+       editor's drawing file (drawingfile.cpp, left out with the JavaScript
+       engine) its CMap folder.
+   ICU's conversion tables are linked in too (BRF Tech, 2026-10-16):
+   scripts/x2t/icu-data.py takes the converter alias table and the tables
+   scripts/x2t/icu-converters.txt names, unchanged, out of the data package
+   of ICU 68.2 (icudt68l.dat, in the ICU release emscripten's port is built
+   from; the Unicode license) and writes them as ICU's data entry point;
+   from release 0.5.0 the list also names SASLprep's profile and the NFKC
+   table it runs on (BRF Tech, 2026-11-08), so a PDF's links keep their
+   address.
+   The build is CryptPad's recipe (its Dockerfile and embuild.sh) carried
+   over to that tag. The third-party code ONLYOFFICE core builds into x2t
+   is fetched by core's own scripts at the commits they name, and keeps its
+   license (core's 3DPARTY.md) - from 10.0 libxml2 too (MIT, GNOME's
+   libxml2 at the commit Common/3dParty/libxml/fetch.py names, with core's
+   changes; up to 9.4 it was in core's tree); it is a part of the third-party code the
+   Document Server's own x2t carries, whose license files travel in the
+   bundle (editor/license/, editor/3rd-Party.txt). The build adds:
+   Boost 1.84.0 (Boost Software License 1.0), the headers of OpenSSL
+   1.1.1f (no OpenSSL code is linked), hyphen (MPL 1.1, GPL 2.0 or LGPL
+   2.1) and emscripten 4.0.11's runtime, C and C++ libraries and ICU 68.2
+   port (MIT, the University of Illinois/NCSA license, Apache 2.0 with the
+   LLVM exception, the Unicode license). Release 0.5.0 carries this
+   build (x2t v10.0.0.169+1); release 0.4.0 carried it at core v9.4.0.129
+   (x2t v9.4.0.129+4); releases 0.2.0 to 0.3.1 carried it without
+   patches 06 to 09 and ICU's tables (x2t v9.4.0.129+2); release
+   0.1.1 carried it without 05-frame-anchor.patch either (x2t
+   v9.4.0.129+1); release 0.1.0 carried CryptPad's own build of x2t
+   (release v9.3.2+3) unchanged.
+
+5. The server build of x2t (x2t-server.wasm, made by scripts/x2t/build.sh
+   --server, docs/SERVER.md; in engine.zip, which releases attach from
+   0.4.0) is the same modified
+   ONLYOFFICE core, the same libraries linked a second time as a WASI
+   command, with two files of this project linked in (BRF Tech,
+   2026-10-15): scripts/x2t/server/wasi-fs.c (the file calls of
+   emscripten's standalone C library, over WASI) and the dyncalls.c that
+   scripts/x2t/server/dyncalls.py writes (the indirect calls of
+   setjmp/longjmp).
+
+6. The page layout without a browser (server/layout, docs/SERVER.md; in
+   engine.zip from release 0.4.0) runs ONLYOFFICE's sdkjs - the same files
+   the bundle carries - with two more files from the same Document Server
+   image,
+   unchanged: sdkjs/common/libfont/engine/fonts_ie.js (ONLYOFFICE's
+   FreeType and HarfBuzz compiled to asm.js; AGPL-3.0, with FreeType's FTL
+   and HarfBuzz's MIT licence) and web-apps/vendor/xregexp/xregexp-all-min.js
+   (MIT). server/layout/worker.js (BRF Tech, 2026-10-15) does what
+   ONLYOFFICE's doctrenderer does with them (core
+   DesktopEditor/doctrenderer, translated in part to JavaScript), so it is
+   a modified version of ONLYOFFICE core. The JavaScript engine is
+   QuickJS-ng (https://github.com/quickjs-ng/quickjs, MIT): its release's
+   qjs-wasi.wasm, or layout-host.wasm, quickjs-ng 0.18.0 (0.4.0: 0.17.0)
+   built for WASI with server/layout/host/layout-host.c (BRF Tech) by
+   server/layout/host/build.sh in wasi-sdk 34's image (wasi-libc, MIT,
+   Apache 2.0 with the LLVM exception), which fetches its source by SHA-256;
+   engine.zip carries layout-host.wasm, worker.js and the two files of the
+   image.
+
+7. The dictionaries a release publishes beside the app (dict-<lang>.aff,
+   .dic and hyph_<lang>.dic, made by scripts/pack-dictionaries.mjs from
+   scripts/ds-dictionaries.sh's copy) are the spell-checking and
+   hyphenation dictionaries ONLYOFFICE's Document Server image ships
+   (https://github.com/ONLYOFFICE/dictionaries; each language's from its own
+   project, mostly LibreOffice's), unchanged, each under its own licence:
+   the licence and notice files the image carries with it travel beside it,
+   one after another, unchanged (dict-<lang>.LICENSE.txt). An administrator
+   installs them through filex; the app's package does not carry them.
+
+ONLYOFFICE's additional terms (section 7, as rewritten in May 2026) ask that
+a modified version:
+  - keeps the copyright, license and origin notices;
+  - carries a prominent notice, with the dates of the changes, saying it is
+    based on ONLYOFFICE by Ascensio System SIA (this file, and the header of
+    src/locks.ts);
+  - shows, through a clearly accessible and prominently visible feature of
+    its interactive interface, an appropriate legal notice that names
+    ONLYOFFICE as the original developer, says the version may have been
+    modified, and links to the license. The editor's own "About" is
+    therefore never hidden, and the app adds this notice behind an "About
+    this editor" button (an i in a circle) in the corner of the editor
+    frame, on every open - never hidden, reachable by keyboard; a click,
+    Enter or Space shows it whole, the source address in it as plain text
+    to select and copy, since the app's sandboxed page may open no tab
+    (src/app/about.ts; until 0.5.1 it was a line under the editor):
+
+      "Based on ONLYOFFICE Docs by Ascensio System SIA; this version may
+       have been modified (Docs <version>, build <build>, ONLYOFFICE source
+       tag <tag>). Free software under the GNU AGPL version 3; source code:
+       github.com/BRF-Tech/filex-office-editor/tree/v<this app's version>.
+       ONLYOFFICE® is a registered trademark of Ascensio System SIA; this
+       app is not affiliated with or endorsed by it."
+
+    (src/app/strings.ts, in English and Turkish; a build between releases
+    names the repository instead of a tag.)
+
+  - grants no trademark rights: ONLYOFFICE® and ONLYOFFICE Docs™ are
+    registered trademarks or trademarks of Ascensio System SIA. This project
+    is not affiliated with, endorsed by or sponsored by Ascensio System SIA,
+    and the app does not use the names as its own (in filex it is the
+    "Office editor");
+  - leaves non-code content (icons, illustrations, documents) under
+    CC BY-SA 4.0.
+The terms themselves are in ONLYOFFICE's LICENSE files (sdkjs, web-apps,
+server, core); the Document Server's LICENSE.txt, the AGPL version 3 with
+these additional terms, is in the app's bundle unchanged
+(editor/LICENSE.txt), with the license files of the third-party code the
+editor carries (editor/license/, editor/3rd-Party.txt).
+
+
+Other software in the app's bundle
+----------------------------------
+
+  - filex/app.js carries @brftech/filex-app-ui (filex's interface SDK, MIT,
+    BRF Tech) and esbuild's small runtime helpers (MIT).
+  - The browser measurement's stand-in for filex (e2e/harness/server.mjs)
+    carries filex's interface bootstrap and policy, as filex builds them
+    (backend/internal/wasmplugin/uipolicy.go, MIT, BRF Tech).
+
+
+The approach
+------------
+
+Running ONLYOFFICE's editor in the browser without a Document Server, with
+the server's side answered in the editor's frame and the document converted
+by x2t built to WebAssembly, is the approach CryptPad takes for its office
+documents (https://github.com/cryptpad/cryptpad,
+https://github.com/cryptpad/onlyoffice-editor,
+https://github.com/cryptpad/onlyoffice-x2t-wasm; AGPL-3.0-or-later). This
+project follows that approach; its bridge differs on purpose (the Document
+Server's lock and save rules, kept as Docs 9.4 has them).
+
+
+Source code (AGPL section 13)
+-----------------------------
+
+Whoever serves this app's interface to users over a network offers them its
+Corresponding Source. The app does that itself: the legal notice above names
+the exact tag of this repository the running bundle was built from.
