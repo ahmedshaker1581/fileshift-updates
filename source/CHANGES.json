@@ -1,0 +1,10 @@
+{
+  "version": "2.0.2",
+  "date": "2026-12-23",
+  "notes": [
+    "قوايم الصيغ بقت مترتبة بالأشهر الأول، والصيغ القديمة (DOC وXLS وPPT) في الآخر"
+  ],
+  "notes_en": [
+    "Format lists now start with the most used formats; the old ones (DOC, XLS, PPT) come last"
+  ]
+}

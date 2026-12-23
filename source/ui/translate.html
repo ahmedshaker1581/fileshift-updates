@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{ "imports": { "onnxruntime-web/webgpu": "fsapp://app/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs", "onnxruntime-common": "fsapp://app/node_modules/onnxruntime-common/dist/esm/index.js" } }</script>
+</head><body><script type="module">
+// translation (into standard Arabic, or the language picked for live translation) with Meta's NLLB, on this computer; the model is downloaded once (about 600 MB)
+const NLLB = { en: 'eng_Latn', fr: 'fra_Latn', de: 'deu_Latn', es: 'spa_Latn', it: 'ita_Latn', pt: 'por_Latn', tr: 'tur_Latn', ru: 'rus_Cyrl', hi: 'hin_Deva', ur: 'urd_Arab', fa: 'pes_Arab', zh: 'zho_Hans', ja: 'jpn_Jpan', ko: 'kor_Hang', id: 'ind_Latn', ms: 'zsm_Latn', nl: 'nld_Latn', pl: 'pol_Latn', uk: 'ukr_Cyrl', bn: 'ben_Beng', tl: 'tgl_Latn', sw: 'swh_Latn',
+  ar: 'arb_Arab', sv: 'swe_Latn', da: 'dan_Latn', no: 'nob_Latn', fi: 'fin_Latn', cs: 'ces_Latn', sk: 'slk_Latn', ro: 'ron_Latn', hu: 'hun_Latn', el: 'ell_Grek', bg: 'bul_Cyrl', sr: 'srp_Cyrl', hr: 'hrv_Latn', sl: 'slv_Latn', sq: 'als_Latn', lt: 'lit_Latn', lv: 'lvs_Latn', et: 'est_Latn', ca: 'cat_Latn',
+  he: 'heb_Hebr', th: 'tha_Thai', vi: 'vie_Latn', ta: 'tam_Taml', te: 'tel_Telu', mr: 'mar_Deva', gu: 'guj_Gujr', pa: 'pan_Guru', ml: 'mal_Mlym', kn: 'kan_Knda', ne: 'npi_Deva', si: 'sin_Sinh', am: 'amh_Ethi', so: 'som_Latn', kk: 'kaz_Cyrl', uz: 'uzn_Latn', az: 'azj_Latn', ka: 'kat_Geor', hy: 'hye_Armn', af: 'afr_Latn', ps: 'pbt_Arab' };
+let tr = null, chain = Promise.resolve();
+async function model(tell) {
+  const { pipeline, env } = await import('fsapp://app/node_modules/@huggingface/transformers/dist/transformers.web.js');
+  env.allowLocalModels = true; env.localModelPath = 'fsapp://models/translate/'; env.allowRemoteModels = true; env.useBrowserCache = true;
+  env.backends.onnx.wasm.wasmPaths = 'fsapp://app/node_modules/onnxruntime-web/dist/'; env.backends.onnx.wasm.numThreads = Math.max(1, Math.min(8, (navigator.hardwareConcurrency || 4) - 1));
+  const files = new Map(); let last = 0;
+  return pipeline('translation', 'Xenova/nllb-200-distilled-600M', { dtype: 'q8', device: 'wasm', progress_callback: p => { if (p.status !== 'progress' || !p.total) return; files.set(p.file, [p.loaded, p.total]); const n = Date.now(); if (n - last < 300) return; last = n; let a = 0, b = 0; for (const [x, y] of files.values()) { a += x; b += y; } tell(a / b); } });
+}
+let bg = null;
+async function bgModel(tell) { const T = await import('fsapp://app/node_modules/@huggingface/transformers/dist/transformers.web.js'), { env, AutoModel, AutoProcessor, RawImage } = T;
+  env.allowLocalModels = true; env.localModelPath = 'fsapp://models/translate/'; env.allowRemoteModels = true; env.useBrowserCache = true; env.backends.onnx.wasm.wasmPaths = 'fsapp://app/node_modules/onnxruntime-web/dist/'; env.backends.onnx.wasm.numThreads = Math.max(1, Math.min(8, (navigator.hardwareConcurrency || 4) - 1));
+  const files = new Map(); let last = 0; const progress_callback = p => { if (p.status !== 'progress' || !p.total) return; files.set(p.file, [p.loaded, p.total]); const n = Date.now(); if (n - last < 300) return; last = n; let a = 0, b = 0; for (const [x, y] of files.values()) { a += x; b += y; } tell(a / b); };
+  // RMBG-1.4 is not a standard model type, so it is loaded the way its makers show: as a custom model with its own image settings
+  const model = await AutoModel.from_pretrained('briaai/RMBG-1.4', { config: { model_type: 'custom' }, dtype: 'q8', device: 'wasm', progress_callback });
+  const processor = await AutoProcessor.from_pretrained('briaai/RMBG-1.4', { config: { do_normalize: true, do_pad: false, do_rescale: true, do_resize: true, image_mean: [0.5, 0.5, 0.5], feature_extractor_type: 'ImageFeatureExtractor', image_std: [1, 1, 1], resample: 2, rescale_factor: 0.00392156862745098, size: { width: 1024, height: 1024 } } });
+  return async url => { const image = await RawImage.fromURL(url), { pixel_values } = await processor(image), { output } = await model({ input: pixel_values }), mask = await RawImage.fromTensor(output[0].mul(255).to('uint8')).resize(image.width, image.height), cv = image.toCanvas(), g = cv.getContext('2d'), px = g.getImageData(0, 0, image.width, image.height);
+    for (let i = 0; i < mask.data.length; i++) px.data[4 * i + 3] = mask.data[i]; g.putImageData(px, 0, 0); return cv; }; }
+// which models are already on this computer, and fetching one ahead of time from the requirements page
+const cached = async (name, file) => { try { const c = await caches.open('transformers-cache'); if ((await c.keys()).some(r => r.url.includes(name) && r.url.includes(file))) return true; } catch {} try { return (await fetch(`fsapp://models/translate/${name}/onnx/${file}`, { method: 'HEAD' })).ok; } catch { return false; } };
+// sharper, twice-as-large pictures with Swin2SR; the picture is done in small tiles so big ones fit in memory
+let up = null;
+async function upModel(tell) { const T = await import('fsapp://app/node_modules/@huggingface/transformers/dist/transformers.web.js'), { pipeline, env } = T;
+  env.allowLocalModels = true; env.localModelPath = 'fsapp://models/translate/'; env.allowRemoteModels = true; env.useBrowserCache = true; env.backends.onnx.wasm.wasmPaths = 'fsapp://app/node_modules/onnxruntime-web/dist/'; env.backends.onnx.wasm.numThreads = Math.max(1, Math.min(8, (navigator.hardwareConcurrency || 4) - 1));
+  const files = new Map(); let last = 0; const progress_callback = p => { if (p.status !== 'progress' || !p.total) return; files.set(p.file, [p.loaded, p.total]); const n = Date.now(); if (n - last < 300) return; last = n; let a = 0, b = 0; for (const [x, y] of files.values()) { a += x; b += y; } tell(a / b); };
+  let run, gpu = false; if (navigator.gpu) try { if (await navigator.gpu.requestAdapter()) { run = await pipeline('image-to-image', 'Xenova/swin2SR-classical-sr-x2-64', { dtype: 'fp32', device: 'webgpu', progress_callback }); const t = new OffscreenCanvas(16, 16); t.getContext('2d').fillRect(0, 0, 8, 8); await run(await T.RawImage.fromCanvas(t)); gpu = true; } } catch (e) { console.error('upscale: webgpu not usable', e?.message || e); run = null; }
+  if (!run) try { run = await pipeline('image-to-image', 'Xenova/swin2SR-classical-sr-x2-64', { dtype: 'q8', device: 'wasm', progress_callback }); } catch { run = await pipeline('image-to-image', 'Xenova/swin2SR-classical-sr-x2-64', { dtype: 'fp32', device: 'wasm', progress_callback }); }
+  console.error('upscale runs on', gpu ? 'webgpu' : 'wasm'); return { run, RawImage: T.RawImage, gpu }; }
+async function upscale(url, tell) { const { run, RawImage, gpu } = await up, bmp = await createImageBitmap(await (await fetch(url)).blob()), W = bmp.width, H = bmp.height;
+  if (Math.max(W, H) > 2000) throw new Error('الصورة كبيرة بالفعل؛ التكبير للصور حتى 2000 بكسل'); const src = new OffscreenCanvas(W, H), sc = src.getContext('2d'); sc.fillStyle = '#fff'; sc.fillRect(0, 0, W, H); sc.drawImage(bmp, 0, 0);
+  const out = new OffscreenCanvas(W * 2, H * 2), oc = out.getContext('2d'), T = gpu ? 320 : 192, P = 12, tiles = []; for (let y = 0; y < H; y += T) for (let x = 0; x < W; x += T) tiles.push([x, y]);
+  let n = 0; for (const [x, y] of tiles) { const x0 = Math.max(0, x - P), y0 = Math.max(0, y - P), x1 = Math.min(W, x + T + P), y1 = Math.min(H, y + T + P), t = new OffscreenCanvas(x1 - x0, y1 - y0); t.getContext('2d').drawImage(src, x0, y0, x1 - x0, y1 - y0, 0, 0, x1 - x0, y1 - y0);
+    const r = await run(await RawImage.fromCanvas(t)), img = (Array.isArray(r) ? r[0] : r).toCanvas(), w = Math.min(T, W - x), h = Math.min(T, H - y), k = img.width / (x1 - x0);
+    oc.drawImage(img, (x - x0) * k, (y - y0) * k, w * k, h * k, x * 2, y * 2, w * 2, h * 2); tell(++n / tiles.length); }
+  return new Uint8Array(await (await out.convertToBlob({ type: 'image/png' })).arrayBuffer()); }
+api.on('tr', m => { if (m.up) { chain = chain.then(async () => { try { if (!up) up = upModel(p => api.trOut({ id: m.id, p })); try { await up; } catch (e) { up = null; console.error('upscale load failed', e?.stack || e); throw new Error('تعذّر تحميل نموذج التكبير، تأكد من الاتصال بالإنترنت'); }
+      api.trOut({ id: m.id, png: await upscale(m.up, p => api.trOut({ id: m.id, p, tile: true })) }); } catch (e) { console.error('upscale failed', e?.stack || e); api.trOut({ id: m.id, e: /[\u0600-\u06FF]/.test(String(e?.message)) ? e.message : 'تعذّر تكبير الصورة' }); } }); return; }
+  // delete a downloaded model from the cache and forget the loaded copy
+  if (m.del) { chain = chain.then(async () => { try { const c = await caches.open('transformers-cache'); for (const r of await c.keys()) if (r.url.includes(m.del)) await c.delete(r); if (m.del.includes('nllb')) tr = null; else if (m.del.includes('RMBG')) bg = null; else up = null; api.trOut({ id: m.id, ok: true }); } catch (e) { api.trOut({ id: m.id, e: 'تعذّر الحذف' }); } }); return; }
+  if (m.check) { Promise.all([cached('nllb-200-distilled-600M', 'decoder_model_merged_quantized'), cached('RMBG-1.4', 'model_quantized'), cached('swin2SR-classical-sr-x2-64', 'model')]).then(([tr, bg, up]) => api.trOut({ id: m.id, have: { tr, bg, up } })); return; }
+  if (m.prefetch) { chain = chain.then(async () => { try { if (m.prefetch === 'bg') { if (!bg) bg = bgModel(p => api.trOut({ id: m.id, p })); await bg; } else if (m.prefetch === 'up') { if (!up) up = upModel(p => api.trOut({ id: m.id, p })); await up; } else { if (!tr) tr = model(p => api.trOut({ id: m.id, p })); await tr; } api.trOut({ id: m.id, done: true }); } catch (e) { if (m.prefetch === 'bg') bg = null; else if (m.prefetch === 'up') up = null; else tr = null; api.trOut({ id: m.id, e: 'تعذّر التحميل، تأكد من الاتصال بالإنترنت' }); } }); return; }
+  if (m.nobg) { chain = chain.then(async () => { try { if (!bg) bg = bgModel(p => api.trOut({ id: m.id, p })); let s; try { s = await bg; } catch (e) { bg = null; console.error('rmbg load failed', e?.stack || e); throw new Error('تعذّر تحميل نموذج إزالة الخلفية، تأكد من الاتصال بالإنترنت'); }
+      const cv = await s(m.nobg), blob = await (cv.convertToBlob ? cv.convertToBlob({ type: 'image/png' }) : new Promise(ok => cv.toBlob(ok, 'image/png'))); api.trOut({ id: m.id, png: new Uint8Array(await blob.arrayBuffer()) });
+    } catch (e) { console.error('nobg failed', e?.stack || e); api.trOut({ id: m.id, e: /[\u0600-\u06FF]/.test(String(e?.message)) ? e.message : 'تعذّرت إزالة الخلفية' }); } }); return; }
+  chain = chain.then(async () => {
+  try { if (!tr) tr = model(p => api.trOut({ id: m.id, p })); let t; try { t = await tr; } catch (e) { tr = null; console.error('nllb load failed', e?.stack || e); throw new Error('تعذّر تحميل نموذج الترجمة، تأكد من الاتصال بالإنترنت'); }
+    const out = await t(m.text, { src_lang: NLLB[m.lang] || 'eng_Latn', tgt_lang: NLLB[m.to] || 'arb_Arab', max_new_tokens: Math.min(400, 40 + m.text.length) });
+    api.trOut({ id: m.id, ar: String(out?.[0]?.translation_text || '').trim() });
+  } catch (e) { console.error('translate failed', e?.stack || e); api.trOut({ id: m.id, e: /[\u0600-\u06FF]/.test(String(e?.message)) ? e.message : 'تعذّرت الترجمة' }); } }); });
+</script></body></html>

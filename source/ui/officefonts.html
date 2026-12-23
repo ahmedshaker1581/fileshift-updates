@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>fonts</title><script>
+const SYM=/^(wingdings|webdings|symbol|marlett|zapf|apple symbols|bodoni ornaments|holomdl|segoe (mdl|fluent))/i;
+async function draw(l,k){const W=Math.round(300*k),H=Math.round(28*k),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true}),out=[];const put=v=>{for(let s=24;s>=0;s-=8)out.push(v>>>s&255)};put(W);put(H);put(l.length);
+for(const {n,id} of l){let f=SYM.test(n)?'Arial':n;if(id&&f===n)try{const ff=new FontFace('own'+id,`url(font/${id})`);await ff.load();document.fonts.add(ff);f='own'+id}catch{f='Arial'}
+x.clearRect(0,0,W,H);x.fillStyle='#000';x.textBaseline='alphabetic';let px=15*k;const set=()=>x.font=`${px}px ${JSON.stringify(f)}, Arial, sans-serif`;set();let m=x.measureText(n);const w=m.width,h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;const q=Math.min(1,(W-12*k)/w,(H-5*k)/h);if(q<1){px*=q;set();m=x.measureText(n)}
+x.fillText(n,4*k,Math.round((H+m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2));const d=x.getImageData(0,0,W,H).data;let z=0;const end=()=>{while(z){const r=Math.min(255,z);out.push(0,r);z-=r}};for(let i=3;i<d.length;i+=4){if(!d[i])z++;else{end();out.push(d[i])}}end()}
+let s='';for(let i=0;i<out.length;i+=8192)s+=String.fromCharCode(...out.slice(i,i+8192));return btoa(s)}
+</script>

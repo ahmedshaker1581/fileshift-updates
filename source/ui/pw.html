@@ -1,0 +1,8 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js"></script><link rel="stylesheet" href="base.css"><style>
+body{margin:0;padding:44px 24px 20px;-webkit-app-region:drag}form{-webkit-app-region:no-drag}h1{font-size:17px;margin:0 0 4px}#n{color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0 0 14px}
+input{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}input:focus{outline:2px solid var(--ac);outline-offset:1px}
+#m{min-height:20px;font-size:12.5px;line-height:1.5;margin:7px 0 10px;color:#d0355b}.b{display:flex;gap:8px}button{font:600 14px inherit;font-family:inherit;padding:9px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}button.p{background:var(--ac);border-color:var(--ac);color:var(--ac-ink,#fff)}
+</style></head><body><h1>الملف محمي بكلمة سر</h1><p id="n"></p><form><input type="password" autofocus aria-label="كلمة السر" placeholder="كلمة السر"><div id="m" role="alert"></div><div class="b"><button class="p">افتح وتابع</button><button type="button" id="x">إلغاء</button></div></form><script>
+const $=q=>document.querySelector(q),i=$('input');api.pwInit().then(r=>{$('#n').textContent=r.name;$('#n').title=r.name});i.focus();$('#x').onclick=()=>close();addEventListener('keydown',e=>e.key==='Escape'&&close());
+$('form').onsubmit=async e=>{e.preventDefault();if(!i.value)return;$('.p').disabled=true;const m=await api.pwSet(i.value).catch(()=>'');$('.p').disabled=false;if(m){$('#m').textContent=m;i.select()}};
+</script></body></html>

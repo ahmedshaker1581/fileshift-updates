@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><script>
+// hears what the computer plays and hands it over in pieces that end at a pause (or at 7 seconds)
+(async () => { try {
+  const s = await navigator.mediaDevices.getDisplayMedia({ video: { width: 16, height: 16, frameRate: 1 }, audio: true });
+  s.getVideoTracks().forEach(t => t.enabled = false); const at = s.getAudioTracks(); if (!at.length) throw new Error('noaudio');
+  at[0].onended = () => api.liveErr('ended');
+  const ac = new AudioContext({ sampleRate: 16000 }), src = ac.createMediaStreamSource(new MediaStream(at)), node = ac.createScriptProcessor(1024, 1, 1), mute = ac.createGain(); ac.resume().catch(() => {}); mute.gain.value = 0;
+  // speech goes out in small pieces while it is still being spoken; «end» marks a pause (or a long stretch cut at a quiet spot)
+  let hold = false, buf = [], len = 0, sent = 0, voiced = 0, quiet = 0, pre = []; const B = 1024 / 16000;
+  const out = end => { const o = new Int16Array(buf.reduce((a, b) => a + b.length, 0)); let i = 0; for (const b of buf) for (const v of b) o[i++] = Math.max(-1, Math.min(1, v)) * 32767; api.liveChunk(o.buffer, { end: !!end, drop: !!end && voiced * B < .3 }); buf = []; if (end) { len = 0; voiced = 0; quiet = 0; } };
+  api.on('live', m => { if (!m || m.hold === undefined) return; if (m.hold && len) out(true); buf = []; pre = []; len = 0; voiced = 0; quiet = 0; hold = m.hold; if (m.hold) api.liveErr('held'); }); // paused: what was heard so far goes out, and nothing after it
+  node.onaudioprocess = e => { if (hold) return; const d = new Float32Array(e.inputBuffer.getChannelData(0)); let r = 0; for (const v of d) r += v * v; r = Math.sqrt(r / d.length); const loud = r > .006;
+    if (!loud && !len) { pre.push(d); if (pre.length > 3) pre.shift(); return; }
+    if (!len) { buf.push(...pre); len += pre.length * 1024; pre = []; } // the soft start of the first word
+    buf.push(d); len += d.length; if (loud) { voiced++; quiet = 0; } else quiet++;
+    const sec = len / 16000, q = quiet * B; if ((sec >= .8 && q >= .4) || (sec >= 5 && q >= .12) || sec >= 8 || (q >= .6)) return out(true); if (buf.length >= 6) out(false); };
+  src.connect(node); node.connect(mute); mute.connect(ac.destination);
+} catch (e) { api.liveErr(String(e?.name === 'NotAllowedError' ? 'permission' : e?.message || e)); } })();
+</script></body></html>

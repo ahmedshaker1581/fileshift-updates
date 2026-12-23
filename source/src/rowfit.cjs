@@ -1,0 +1,15 @@
+// A saved spreadsheet: rows whose height nobody set by hand get at least the height Excel itself gives their letters. The editor measures them with
+// the fonts of this computer, and a missing font (Aptos, Calibri) can measure shorter, which cut the letters in other programs
+const need = pt => Math.ceil(pt * 1.31 / .75) * .75;
+// print: for the PDF, where the engine measures every row again and forgets the Arabic tails under the line, so the height is fixed (a row with wrapped text is left to it)
+module.exports = async function rowfit(buf, print) { const Z = require('jszip'), z = await Z.loadAsync(buf), st = z.file('xl/styles.xml') && await z.file('xl/styles.xml').async('string'); if (!st) return buf;
+  const part = t => new RegExp(`<${t}[ >][\\s\\S]*?</${t}>`).exec(st)?.[0] || '', sizes = [...part('fonts').matchAll(/<font(?:\s*\/>|[ >][\s\S]*?<\/font>)/g)].map(m => +(/<sz val="([\d.]+)"/.exec(m[0])?.[1] || 11)), xfs = [...part('cellXfs').matchAll(/<xf [^>]*>/g)].map(m => sizes[+(/fontId="(\d+)"/.exec(m[0])?.[1] || 0)] || 11), wrap = [...part('cellXfs').matchAll(/<xf [^>]*?(?:\/>|>[\s\S]*?<\/xf>)/g)].map(m => /wrapText="(1|true)"/.test(m[0])); let n = 0;
+  for (const f of Object.keys(z.files).filter(f => /^xl\/worksheets\/[^/]+\.xml$/.test(f))) { let s = await z.file(f).async('string'), k = 0; const fmt = /<sheetFormatPr[^>]*>/.exec(s)?.[0] || '', def = +(/defaultRowHeight="([\d.]+)"/.exec(fmt)?.[1] || 15);
+    // cells joined over several rows share those rows' height, so they don't count
+    const joined = new Set(); for (const m of s.matchAll(/<mergeCell ref="([A-Z]+)(\d+):([A-Z]+)(\d+)"/g)) if (m[2] !== m[4]) joined.add(m[1] + m[2]);
+    s = s.replace(/<row ([^>]*?)(\/?)>([\s\S]*?)(?=<row |<\/sheetData>)/g, (all, at, end, body) => { if (end || /customHeight="(1|true)"|hidden="(1|true)"/.test(at)) return all; let big = 0; if (print && [...body.matchAll(/<c r="[A-Z]+\d+"[^>]*? s="(\d+)"[^>]*>(?=<(?:v|is|f))/g)].some(c => wrap[+c[1]])) return all; for (const c of body.matchAll(/<c r="([A-Z]+\d+)"([^>]*?)>(?=<(?:v|is|f))/g)) if (!joined.has(c[1])) big = Math.max(big, xfs[+(/ s="(\d+)"/.exec(c[2])?.[1] || 0)] || 11);
+      if (!big) return all; const h = +(/(?:^| )ht="([\d.]+)"/.exec(at)?.[1] || 0), w = print ? Math.max(h, Math.ceil(big * 1.62)) : need(big); if (print) { k++; return `<row ${at.replace(/(?:^| )(ht|customHeight)="[^"]*"/g, '')} ht="${w}" customHeight="1">${body}`; } if ((h || def) >= w) return all; k++; return `<row ${h ? at.replace(/((?:^| )ht=")[\d.]+"/, `$1${w}"`) : at + ` ht="${w}"`}>${body}`; });
+    // the letters put in place of a missing font are often wider: a little more room, or a price turns into ###. Not where a picture or a chart hangs on the columns
+    if (print && !/<drawing /.test(s)) s = s.replace(/(<col [^>]*?width=")([\d.]+)"/g, (_, a, w) => { k++; return a + (+w * 1.16).toFixed(2) + '"'; });
+    if (k) { z.file(f, s); n += k; } }
+  return n ? z.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' }) : buf; };

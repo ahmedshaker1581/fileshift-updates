@@ -1,0 +1,26 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="i18n.js"></script><link rel="stylesheet" href="base.css"><style>
+html,body{overflow:hidden;background:transparent}
+#b{position:absolute;inset:8px 10px 10px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 5px 14px rgba(0,0,0,.22);padding:6px 12px;display:flex;flex-direction:column}
+.row{height:56px;display:flex;align-items:center;gap:12px;flex:none}.row+.row{border-top:1px solid var(--line)}
+.pr{--v:0;width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--ac) calc(var(--v)*1%),color-mix(in srgb,var(--ink) 12%,transparent) 0)}
+.pr b{width:28px;height:28px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--ink)}
+.wait .pr{background:color-mix(in srgb,var(--ink) 10%,transparent)}.wait .pr b{color:var(--mute)}
+.done .pr{background:var(--ok)}.done .pr b{color:var(--ok);font-size:15px}.err .pr{background:var(--err)}.err .pr b{color:var(--err);font-size:15px}
+.m{flex:1;min-width:0}.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:13.5px}.s{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.done .s{color:var(--ok)}.err .s{color:var(--err)}
+.row button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:8px;padding:4px 10px;font-size:12px}
+.row .x{width:26px;height:26px;border-radius:50%;padding:0;font-size:14px;line-height:1}.row .x:hover{color:var(--err);border-color:var(--err)}
+.ft{height:34px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);font-size:12px;color:var(--mute);flex:none}
+.ft button{border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:8px;padding:3px 10px;font-size:12px}.ft button:hover{color:var(--err);border-color:var(--err)}
+</style></head><body><div id="b"></div><script>
+// one line per job: its own name, progress and stop button. Only the first few are shown; the rest are counted below
+const $=q=>document.querySelector(q),b=$('#b'),MAX=4,el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const press=(e,f)=>{let t=0;const go=v=>{v.preventDefault();v.stopPropagation();if(Date.now()-t<600)return;t=Date.now();f()};e.onpointerdown=go;e.onmousedown=go;e.onclick=go}; // reacts on press: a full click is not always seen in these floating windows on Windows
+function row(j){const r=el('div','row '+({run:'run',wait:'wait',done:'done',err:'err'}[j.state]||'run')),pr=el('div','pr'),n=el('div','n'),bd=el('bdi','',j.name||''),m=el('div','m'),s=el('div','s');
+  const p=Math.max(0,Math.min(100,Math.floor((j.p||0)*100)));pr.style.setProperty('--v',j.state==='done'||j.state==='err'?100:j.state==='wait'?0:p);pr.append(el('b','',j.state==='done'?'✓':j.state==='err'?'!':j.state==='wait'?'…':p+'%'));
+  n.append(bd);s.textContent=j.state==='done'?(j.doneText||'تم'):j.state==='err'?(j.msg||'تعذّر'):j.state==='wait'?'في الانتظار':[j.runText,j.note].filter(Boolean).join('، ');s.title=s.textContent;m.append(n,s);r.append(pr,m);r.style.cursor='pointer';r.title='فتح السجل';r.onclick=e=>{if(!e.target.closest('button'))api.showJobs()};
+  if(j.id&&(j.state==='run'||j.state==='wait')){const x=el('button','x','✕');x.title='إيقاف';x.setAttribute('aria-label','إيقاف '+(j.name||''));press(x,()=>api.cancel(j.id));r.append(x)}
+  else if(j.id&&j.state==='done'&&j.out){const f=el('button','','إظهار');press(f,()=>api.reveal(j.id));r.append(f)}return r}
+api.on('hud',h=>{const l=h.list||[],live=l.filter(j=>j.state==='run'||j.state==='wait').length,show=[...l.filter(j=>j.state==='run'),...l.filter(j=>j.state==='err'||j.state==='done').reverse(),...l.filter(j=>j.state==='wait')].slice(0,MAX),order=l.filter(j=>show.includes(j));
+  b.replaceChildren(...order.map(row));if(l.length>MAX||live>1){const f=el('div','ft'),t=el('span','',l.length>MAX?`+${l.length-MAX} أخرى · ${l.filter(j=>j.state==='done').length} من ${l.length} اكتملت`:`${l.filter(j=>j.state==='done').length} من ${l.length} اكتملت`);f.append(t);if(live>1){const x=el('button','','إيقاف الكل');press(x,()=>api.cancelAll());f.append(x)}b.append(f)}});
+</script></body></html>
