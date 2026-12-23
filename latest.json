@@ -1,27 +1,27 @@
 {
-  "version": "1.9.34",
+  "version": "1.9.35",
   "shell": "1.8.0",
   "notes": [
-    "محرر PDF: الكلام الذي تكتبه أو تعدّله يُحفظ نصًا حقيقيًا بخط الملف، يمكن البحث فيه ونسخه",
-    "تعديل الفقرة كاملة بدل سطر بسطر، ونقل أو تبديل أو حذف الصور الموجودة في الملف",
-    "خانات العقود والنماذج: الإجمالي والضريبة يُحسبان وحدهما عند تغيير السعر، والأرقام لم تعد تظهر فوق بعضها",
-    "ترتيب الصفحات بالسحب، وإضافة خانات جديدة للتعبئة، وتعديل كلام الصفحات الممسوحة ضوئيًا",
-    "المحفوظ مطابق لما على الشاشة، حتى في الصفحات الملفوفة"
+    "محرر Word وExcel وPowerPoint داخل البرنامج: كتابة وتعديل وحفظ وطباعة وتصدير PDF، بالعربي ومن اليمين لليسار",
+    "صفحة «المستندات» الجديدة: مستند أو جدول أو عرض جديد، وآخر الملفات التي فتحتها",
+    "أي ملف Word أو Excel أو PowerPoint تفتحه بالبرنامج يدخل على المحرر مباشرة",
+    "المحرر ينزل وحده مرة واحدة (115 ميجا)، ويستخدم خطوط جهازك وخطوط Word إن كان مثبتًا",
+    "محرر PDF: عند كتابة كلام أطول ينزل ما تحته ليفسح له مكانًا، مع تعديل الكلام المكتوب بالجنب وتدوير الصور"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.34.tar.gz",
-    "sha256": "a3d553632178897e890f07af344e6a1d6cf19c0e39b5ef4fc291a8311209cfe9",
-    "size": 8923154
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.35.tar.gz",
+    "sha256": "e17f6740b5c670d3af2a93d81c1af11774297c44ab4bf4613a21eca9bba049db",
+    "size": 8993006
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
     "mac": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest"
   },
   "notes_en": [
-    "PDF editor: text you type or change is saved as real text in the file's own font, so it can be searched and copied",
-    "Edit a whole paragraph instead of line by line, and move, swap or remove pictures already in the file",
-    "Contract and form boxes: totals and tax work themselves out when a price changes, and numbers no longer show on top of each other",
-    "Drag pages to reorder them, add new boxes to fill in, and edit the words on scanned pages",
-    "What is saved matches the screen, on turned pages too"
+    "A Word, Excel and PowerPoint editor inside the app: write, edit, save, print and export to PDF",
+    "New «Documents» page: start a document, spreadsheet or presentation, and reopen recent files",
+    "Any Word, Excel or PowerPoint file you open with the app goes straight to the editor",
+    "The editor downloads by itself once (115 MB) and uses your computer's fonts, and Word's fonts if it is installed",
+    "PDF editor: longer text pushes what is below it down to make room, sideways text can be edited, and pictures can be turned"
   ]
 }
