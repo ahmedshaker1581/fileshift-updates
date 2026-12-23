@@ -1,23 +1,19 @@
 {
-  "version": "2.0.1",
+  "version": "2.0.2",
   "shell": "1.8.0",
   "notes": [
-    "إصلاح تحويل Excel لـ Word، كان بيقف برسالة «تعذّر تحويل الملف»",
-    "الأوراق المخفية في الشيت مبقتش تظهر في ملف الـ PDF",
-    "تحويل Excel لـ PDF: الحروف العربي مش بتتقص، والأعمدة أوسع شوية"
+    "قوايم الصيغ بقت مترتبة بالأشهر الأول، والصيغ القديمة (DOC وXLS وPPT) في الآخر"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-2.0.1.tar.gz",
-    "sha256": "cf8ba7832031349798594f22aac3432ed180c2c24f79b4ef8ef16958b0d85445",
-    "size": 9023611
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-2.0.2.tar.gz",
+    "sha256": "4c5eef7f432daca3f0b245225e23e36839068fd195c7b4067a03057e4c804891",
+    "size": 9022428
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
     "mac": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest"
   },
   "notes_en": [
-    "Fixed Excel to Word, which stopped with \"Couldn't convert the file\"",
-    "Hidden sheets no longer appear in the PDF",
-    "Excel to PDF: Arabic letters are no longer cut, and columns are a little wider"
+    "Format lists now start with the most used formats; the old ones (DOC, XLS, PPT) come last"
   ]
 }
