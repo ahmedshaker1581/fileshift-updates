@@ -1,25 +1,29 @@
 {
-  "version": "1.9.32",
+  "version": "1.9.33",
   "shell": "1.8.0",
   "notes": [
-    "قسم PDF كامل في صفحة الأدوات: ترقيم، علامة مائية، قص، حماية وإزالة كلمة سر، إخفاء بيانات، مقارنة ملفين، إصلاح ملف تالف، PDF قابل للبحث، PDF/A، وصور ورق إلى PDF",
-    "نافذة الترجمة: وضع «نصوص»، تكتب جملة أو تلصق نصًا ويترجم وحده، ويعرف لغته بنفسه",
-    "اختار اللغة اللي بتترجم منها واللي بتترجم لها، مع زر تبديل بينهم",
-    "إعدادات الترجمة بقت جوه نافذتها، وتتغيّر والترجمة شغالة"
+    "موديل ترجمة جديد اختياري «ترجمة أدق» (حوالي 1.1 جيجابايت): يفهم الفقرة كاملة والعامية المصرية أحسن. حمّله من صفحة «متطلبات التشغيل»، ويشتغل وحده في النصوص والملفات والترجمة الفورية",
+    "قاموس مصطلحات للمعارض والفواتير والمتاجر والإعلانات والسيارات، يختار الكلمة حسب موضوع النص",
+    "نافذة «نصوص» تكبر وحدها ليظهر النص والترجمة بوضوح، والسطور المقطوعة المنسوخة من PDF تتجمع قبل الترجمة",
+    "إصلاح النسخ واللصق بالاختصارات على الماك، وقائمة بالزر الأيمن للقص والنسخ واللصق",
+    "لو لصقت نصًا بلغة غير المختارة بين العربية والإنجليزية، يعرفها وحده",
+    "أيقونة الإعدادات أصبحت ترسًا"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.32.tar.gz",
-    "sha256": "ffae8f0b1f93541568ee5e476190e8202d0d5fba755a77943d18f1c2caf66606",
-    "size": 8890073
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.33.tar.gz",
+    "sha256": "9b4346dcb441cd913a4f978c4127e46d9a67555dd2dbfd022e3f22ed0675d20b",
+    "size": 8897016
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
     "mac": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest"
   },
   "notes_en": [
-    "A full PDF section on the Tools page: page numbers, watermark, crop, add and remove passwords, redact, compare two files, repair, searchable PDF, PDF/A, and paper photos to PDF",
-    "Translation window: a «Text» mode, type a sentence or paste text and it translates by itself, whatever its language",
-    "Pick the language to translate from and to, with a button to swap them",
-    "The translation settings are now inside its own window, and can be changed while it is translating"
+    "New optional model, \"Better translation\" (about 1.1 GB): reads the whole paragraph and understands Egyptian Arabic better. Download it from the Requirements page; it is then used for text, files and live translation",
+    "A dictionary of terms for exhibitions, invoices, stores, ads and cars picks the word that fits the subject",
+    "The Text window grows by itself so the text and its translation are both readable, and lines cut when copied from a PDF are joined before translating",
+    "Copy and paste shortcuts now work on the Mac, and right-click offers cut, copy and paste",
+    "Text pasted in English while Arabic is selected (or the other way round) is recognized by itself",
+    "The settings icon is now a gear"
   ]
 }
