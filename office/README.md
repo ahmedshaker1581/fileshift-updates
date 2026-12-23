@@ -11,3 +11,5 @@ Source code:
 - FileShift's font lister, which follows ONLYOFFICE's (AGPL-3.0): `0.5.4/officefonts.cjs`
 
 License and notices: `0.5.4/LICENSE`, `0.5.4/NOTICE`. ONLYOFFICE is a trademark of Ascensio System SIA. FileShift is not affiliated with it.
+
+Arabic fonts in `fonts/` (Amiri, Cairo, Tajawal, Almarai, Noto Kufi Arabic) are under the SIL Open Font License; each one's license is beside it.

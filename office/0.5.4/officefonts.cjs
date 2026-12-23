@@ -8,7 +8,9 @@ const KEY = Buffer.from('A066D620149647FA9569B850B0414948', 'hex'), MAXF = 100e6
 const unmask = b => { for (let i = 0; i < Math.min(32, b.length); i++) b[i] ^= KEY[i & 15]; return b; };
 const FIRST = 'ASCW3|Arial|Times New Roman|Tahoma|Geeza Pro|Noto Naskh Arabic|Cambria|Calibri|Verdana|Georgia|Open Sans|Liberation Sans|Helvetica|Nimbus Sans L|DejaVu Sans|Liberation Serif|Trebuchet MS|Courier New|Carlito|Segoe UI|SimSun|MS Gothic|Nirmala UI|Batang|MS Mincho|Wingdings|Microsoft JhengHei|Microsoft JhengHei UI|Microsoft YaHei|PMingLiU|MingLiU|DFKai-SB|FangSong|KaiTi|SimKai|SimHei|Meiryo|PingFang SC|PingFang TC|PingFang HK|Heiti SC|Heiti TC|Songti SC|Songti TC|Malgun Gothic|Nanum Gothic|NanumGothic|Noto Sans KR|TakaoGothic'.split('|');
 
-function dirs() { const h = os.homedir(); if (process.env.FS_FONTS) return process.env.FS_FONTS.split(path.delimiter);
+let extra = null; // free Arabic fonts that came with the editor
+function dirs() { return [...sysDirs(), ...(extra ? [extra] : [])]; }
+function sysDirs() { const h = os.homedir(); if (process.env.FS_FONTS) return process.env.FS_FONTS.split(path.delimiter);
   if (process.platform === 'darwin') return ['/System/Library/Fonts', '/Library/Fonts', path.join(h, 'Library', 'Fonts'), ...['Word', 'Excel', 'PowerPoint'].map(n => `/Applications/Microsoft ${n}.app/Contents/Resources/DFonts`)];
   if (process.platform === 'win32') return [path.join(process.env.WINDIR || 'C:\\Windows', 'Fonts'), path.join(process.env.LOCALAPPDATA || path.join(h, 'AppData', 'Local'), 'Microsoft', 'Windows', 'Fonts'), path.join(process.env.LOCALAPPDATA || path.join(h, 'AppData', 'Local'), 'Microsoft', 'FontCache', '4', 'CloudFonts') /* the ones Office fetched */];
   return ['/usr/share/fonts', '/usr/local/share/fonts', path.join(h, '.fonts'), path.join(h, '.local/share/fonts')]; }
@@ -75,4 +77,4 @@ function letters(file, face = 0, own = false) { let b = fs.readFileSync(file); i
     for (let r = 0; r < 4; r++) { let n = m.size; for (const [a, z] of one) if (m.has(a) && !m.has(z)) m.set(z, m.get(a)); for (const [a, z] of many) if (!m.has(z) && a.every(x => m.has(x))) m.set(z, { s: a.map(x => m.get(x).s).join(''), alt: true }); if (m.size === n) break; } } catch {}
   return new Map([...m].map(([g, v]) => [g, v.s])); }
 const stamp = () => crypto.createHash('sha1').update('v4' + JSON.stringify(files().map(f => [f.path, f.size, f.at]))).digest('hex');
-module.exports = { build, letters, unmask, stamp, files };
+module.exports = { more: d => { extra = d; }, build, letters, unmask, stamp, files };
