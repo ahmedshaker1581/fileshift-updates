@@ -1,27 +1,25 @@
 {
-  "version": "1.9.31",
+  "version": "1.9.32",
   "shell": "1.8.0",
   "notes": [
-    "الترجمة الفورية: الكلام يمشي جنب بعضه في فقرة واحدة، ويظهر والمتكلم لسه بيتكلم، من غير ما يعلّق عند الكلام غير الواضح",
-    "اتشال الإملاء الصوتي بكل ما يخصه",
-    "تفريغ كلام الفيديو وكابشن المونتاج: أي لغة من 47 لغة",
-    "الترجمة الفورية: اختيار «ترجم إلى» بـ 47 لغة، منهم العربي والإنجليزي والفرنسي والألماني والإسباني والتركي والروسي والصيني. تقدر تغيّر اللغة والترجمة شغالة، ومن غير تحميل نموذج جديد",
-    "نافذة الترجمة الفورية بقت تطلع فوق كل البرامج، حتى اللي بملء الشاشة على الماك. وعلامة ✓ بتبيّن إن «فوق كل النوافذ» شغّال"
+    "قسم PDF كامل في صفحة الأدوات: ترقيم، علامة مائية، قص، حماية وإزالة كلمة سر، إخفاء بيانات، مقارنة ملفين، إصلاح ملف تالف، PDF قابل للبحث، PDF/A، وصور ورق إلى PDF",
+    "نافذة الترجمة: وضع «نصوص»، تكتب جملة أو تلصق نصًا ويترجم وحده، ويعرف لغته بنفسه",
+    "اختار اللغة اللي بتترجم منها واللي بتترجم لها، مع زر تبديل بينهم",
+    "إعدادات الترجمة بقت جوه نافذتها، وتتغيّر والترجمة شغالة"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.31.tar.gz",
-    "sha256": "0afc1da557c71a3b1a8708b997050c1e5ca0347b09cd9ecab9a71406089c2ecf",
-    "size": 8253761
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.32.tar.gz",
+    "sha256": "ffae8f0b1f93541568ee5e476190e8202d0d5fba755a77943d18f1c2caf66606",
+    "size": 8890073
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
     "mac": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest"
   },
   "notes_en": [
-    "Live translation: the words run on in one paragraph and appear while the person is still speaking, without getting stuck on unclear speech",
-    "Voice dictation was removed with everything that belonged to it",
-    "Transcripts of videos and montage captions: any of 47 languages",
-    "Live translation: a «Translate to» choice with 47 languages, including Arabic, English, French, German, Spanish, Turkish, Russian and Chinese. You can change it while translating, with no new model to download",
-    "The live translation window now stays above every app, full-screen ones on the Mac too. A ✓ shows when «Always on top» is on"
+    "A full PDF section on the Tools page: page numbers, watermark, crop, add and remove passwords, redact, compare two files, repair, searchable PDF, PDF/A, and paper photos to PDF",
+    "Translation window: a «Text» mode, type a sentence or paste text and it translates by itself, whatever its language",
+    "Pick the language to translate from and to, with a button to swap them",
+    "The translation settings are now inside its own window, and can be changed while it is translating"
   ]
 }
