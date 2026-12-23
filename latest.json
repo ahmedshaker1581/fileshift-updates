@@ -1,21 +1,27 @@
 {
-  "version": "1.9.28",
+  "version": "1.9.29",
   "shell": "1.8.0",
   "notes": [
-    "الإنجليزي: ترجمة الجمل اللي كانت لسه طالعة عربي على ويندوز (السحب من المجلد، وصف صفحة الأدوات، أحجام النماذج)",
-    "المونتاج على ويندوز: الاختصارات بقت مكتوبة Ctrl بدل ⌘"
+    "الترجمة الفورية بقى ليها نافذة لوحدها بدل الحافظة: تشغيل وإيقاف مؤقت وإنهاء، وعدّاد، وتكبير الخط، وتثبيت فوق كل النوافذ، وإخفاء الكلام الأصلي، ونسخ الكل. ولما توقفها بتترجم آخر جملة اتقالت الأول. والاختصار بيفتح النافذة ويقفلها بس، والتشغيل من الأزرار",
+    "الإملاء الصوتي: شريط التسجيل بقى فيه إيقاف مؤقت واستئناف، وزر ■ يوقف ويكتب الكلام من غير ما تضغط الاختصار تاني، وعدّاد لوقت التسجيل",
+    "المونتاج: نفس الأزرار لتسجيل صوتك على الفيديو، والفيديو بيقف ويكمّل مع التسجيل، وزر لإلغاء التسجيل",
+    "الحافظة بقت تظهر كاملة على يمين الشاشة وفوق كل النوافذ، بعد ما كان نصها بيبقى مخفي. وفيها زر «فوق كل النوافذ» تشغّله وتقفله، واختصار يفتحها ويقفلها تقدر تغيّره من الإعدادات",
+    "الإعدادات اترتبت في أقسام: عام، الاختصارات (كلها مع بعض)، الصور والفيديو، PDF وWord، الكلام والترجمة"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.28.tar.gz",
-    "sha256": "7a098dfa3bb1eebcea2702baa6b9267864475f65a6f963de927c54945e48e84e",
-    "size": 8248075
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-1.9.29.tar.gz",
+    "sha256": "89ae530fa7325f2b8097e9b6bc026264e788fad3827bec9060ce5d66a5bdc913",
+    "size": 8256292
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
     "mac": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest"
   },
   "notes_en": [
-    "English: the sentences that still showed in Arabic on Windows are translated (dragging from File Explorer, the Tools page description, model sizes)",
-    "Montage on Windows: the shortcuts now say Ctrl instead of ⌘"
+    "Live translation has its own window instead of the clipboard: play, pause and stop, a timer, bigger text, always on top, hide the original, and copy all. When you stop it, the last words are still translated. The shortcut only opens and closes the window; its buttons start and stop",
+    "Dictation: the recording bar now has pause / resume, a ■ button that stops and writes the speech without pressing the shortcut again, and a timer",
+    "Montage: the same buttons for recording your voice; the video pauses and resumes with the recording, and there is a cancel button",
+    "The clipboard now shows fully at the right of the screen, above every window; part of it used to be cut off. It has an «Always on top» button to turn that on and off, and a shortcut that opens and closes it, which you can change in Settings",
+    "Settings are arranged in sections: General, Shortcuts (all in one place), Images and video, PDF and Word, Speech and translation"
   ]
 }
