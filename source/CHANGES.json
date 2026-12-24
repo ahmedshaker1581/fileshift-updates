@@ -1,10 +1,10 @@
 {
-  "version": "2.0.5",
+  "version": "2.0.6",
   "date": "2026-12-24",
   "notes": [
-    "كل جهاز يعرض اختصاراته فقط: أزرار الويندوز على الويندوز، وأزرار الماك على الماك، في الجولة وكل الصفحات"
+    "الجولة التعليمية تكمل وحدها باللغة الجديدة لما تغيّر اللغة من أول خطوة، وكانت تقفل"
   ],
   "notes_en": [
-    "Each computer shows only its own shortcuts, in the tour and on every page: Windows keys on Windows, Mac keys on the Mac"
+    "The tour goes on in the new language when you change it on the first step; it used to close"
   ]
 }

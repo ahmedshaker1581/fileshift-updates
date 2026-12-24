@@ -1,19 +1,19 @@
 {
-  "version": "2.0.5",
+  "version": "2.0.6",
   "shell": "1.8.0",
   "notes": [
-    "كل جهاز يعرض اختصاراته فقط: أزرار الويندوز على الويندوز، وأزرار الماك على الماك، في الجولة وكل الصفحات"
+    "الجولة التعليمية تكمل وحدها باللغة الجديدة لما تغيّر اللغة من أول خطوة، وكانت تقفل"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-2.0.5.tar.gz",
-    "sha256": "7371716ff6a93478fa2da7e01ec34754b118859a8d647c08c18b7859d2235067",
-    "size": 8898914
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-2.0.6.tar.gz",
+    "sha256": "e59a54282f92ff8f1cbbbc188b55c58274b510c080ab6d411ecf6c1a64824bab",
+    "size": 8898402
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
     "mac": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest"
   },
   "notes_en": [
-    "Each computer shows only its own shortcuts, in the tour and on every page: Windows keys on Windows, Mac keys on the Mac"
+    "The tour goes on in the new language when you change it on the first step; it used to close"
   ]
 }
