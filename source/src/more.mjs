@@ -27,9 +27,27 @@ export async function extract(src, d) {
   const e = path.extname(src).toLowerCase(), inner = path.basename(src).replace(/\.[^.]+$/, '');
   if (['.gz', '.bz2', '.xz'].includes(e) && !/\.tar$/i.test(inner)) { const out = path.join(d, inner || 'file'); if (e === '.gz') { const z = await import('zlib'), p = await import('stream/promises'); return p.pipeline(fs.createReadStream(src), z.createGunzip(), fs.createWriteStream(out)); } if (e === '.bz2' && WIN) E('فك BZ2 منفردًا غير مدعوم على ويندوز'); if (e === '.bz2') { const { stdout } = await run('/usr/bin/bunzip2', ['-c', src], { encoding: 'buffer', maxBuffer: 2e9 }); return fs.writeFileSync(out, stdout); } E('فك XZ منفردًا غير مدعوم'); }
   if (['.zip', '.jar'].includes(e)) return WIN ? unzipJs(src, d) : MAC ? run('/usr/bin/ditto', ['-x', '-k', src, d], { maxBuffer: 1e8 }) : run('unzip', ['-q', src, '-d', d]);
+  if (WIN || process.env.FS_TARJS) { if (await sz(['x', '-y', '-bd', '/src/' + path.basename(src), '-o/out'], { src: path.dirname(src), out: d })) E('الملف تالف أو صيغته غير مدعومة');
+    const l = fs.readdirSync(d); if (l.length === 1 && /\.tar$/i.test(l[0]) && /\.(t[gbx]z2?|gz|bz2|xz)$/.test(e)) { const t = 'fs-inner.tmp'; fs.renameSync(path.join(d, l[0]), path.join(d, t)); try { if (await sz(['x', '-y', '-bd', '-ttar', '/out/' + t, '-o/out'], { out: d })) E('الملف تالف أو صيغته غير مدعومة'); } finally { fs.rmSync(path.join(d, t), { force: true }); } } return; }
   await run(TAR, ['-xf', src, '-C', d], { maxBuffer: 1e8 });
+}
+// Windows' own tar.exe can't read or write names with Arabic letters, so 7-Zip (built in, as WebAssembly) does the work there. Answers its exit code
+async function sz(args, dirs, cwd) { const err = [], z = await require('module').createRequire(new URL('../vendor/node_modules/', import.meta.url))('7z-wasm')({ print: () => {}, printErr: t => err.push(t) }); for (const k in dirs) { z.FS.mkdir('/' + k); z.FS.mount(z.NODEFS, { root: dirs[k] }, '/' + k); } if (cwd) z.FS.chdir(cwd);
+  let c; try { c = z.callMain(args) ?? 0; } catch (e) { c = e?.status ?? 2; err.push(String(e?.message || e)); } if (c > 1) console.error('7z', c, err.join(' ').slice(-400)); return c > 1 ? c : 0; }
+// a .tar written here: names in UTF-8 (pax), one file after another, so size is no problem
+async function* tarJs(dir, items) {
+  const head = (n, size, type, t) => { const b = Buffer.alloc(512), put = (s, at, l) => b.write(s, at, l, 'latin1'), oct = (v, at, l) => put(v.toString(8).padStart(l - 1, '0'), at, l); Buffer.from(n).copy(b, 0, 0, 100); oct(type === '5' ? 0o755 : 0o644, 100, 8); oct(0, 108, 8); oct(0, 116, 8); oct(Math.min(size, 0o77777777777), 124, 12); oct(Math.max(0, Math.floor(t / 1000)), 136, 12); b.fill(32, 148, 156); put(type, 156, 1); put('ustar\x0000', 257, 8); let c = 0; for (const x of b) c += x; put(c.toString(8).padStart(6, '0') + '\0 ', 148, 8); return b; }, pad = n => Buffer.alloc((512 - n % 512) % 512);
+  const rec = (k, v) => { const r = ` ${k}=${v}\n`, l = Buffer.byteLength(r); let n = l; while (n !== l + String(n).length) n = l + String(n).length; return Buffer.from(n + r); };
+  async function* add(p, n) { const s = fs.statSync(p), d = s.isDirectory(), name = d ? n + '/' : n, size = d ? 0 : s.size; if (Buffer.byteLength(name) > 100 || /[^\x20-\x7e]/.test(name) || size > 0o77777777777) { const x = Buffer.concat([rec('path', name), ...(size > 0o77777777777 ? [rec('size', size)] : [])]); yield head('PaxHeader', x.length, 'x', s.mtimeMs); yield x; yield pad(x.length); }
+    yield head(/[^\x20-\x7e]/.test(name) ? 'file' : name, size, d ? '5' : '0', s.mtimeMs); if (d) for (const f of fs.readdirSync(p)) yield* add(path.join(p, f), n + '/' + f); else if (size) { let got = 0; for await (const c of fs.createReadStream(p, { end: size - 1 })) { got += c.length; yield c; } if (got !== size) E('تعذّر ضغط الملف'); yield pad(size); } }
+  for (const i of items) { const n = i.replace(/^\.[\\/]/, '').replace(/\\/g, '/'); yield* add(path.join(dir, n), n); } yield Buffer.alloc(1024);
+}
+async function tarPack(dir, items, out, type) { const { pipeline } = await import('stream/promises'), { Readable } = await import('stream'), src = () => Readable.from(tarJs(dir, items), { objectMode: false });
+  if (type === 'tgz') return pipeline(src(), (await import('zlib')).createGzip(), fs.createWriteStream(out)); return pipeline(src(), fs.createWriteStream(out));
 }
 export async function pack(dir, items, out, type) {
   if (type === 'zip') return WIN ? zipJs(dir, items, out) : MAC ? run('/usr/bin/zip', ['-qryX', out, ...items], { cwd: dir, maxBuffer: 1e8 }) : run('zip', ['-qry', out, ...items], { cwd: dir });
+  if (type === '7z' && (WIN || process.env.FS_TARJS)) { if (await sz(['a', '-y', '-bd', '-mx5', '/out/' + path.basename(out), ...items.map(i => './' + i.replace(/^\.[\\/]/, '').replace(/\\/g, '/'))], { in: dir, out: path.dirname(out) }, '/in')) E('تعذّر ضغط الملف'); return; }
+  if (WIN || process.env.FS_TARJS) return tarPack(dir, items, out, type);
   return run(TAR, [type === '7z' ? '-cf' : type === 'tgz' ? '-czf' : '-cf', out, ...(type === '7z' ? ['--format=7zip'] : []), ...items], { cwd: dir, maxBuffer: 1e8, env: { ...process.env, COPYFILE_DISABLE: '1' } });
 }

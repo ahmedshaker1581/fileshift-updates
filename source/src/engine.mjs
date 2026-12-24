@@ -26,8 +26,8 @@ const officeNew = (async () => {
 let loChain = Promise.resolve(); // the office engine takes one document at a time, even when several jobs run together
 // a document that hangs the office engine (seen after saving to OpenDocument) restarts it and is tried once more
 async function lo(buf, from, to, opts) { const run = loChain.then(async () => {
-  for (let tryNo = 0; ; tryNo++) { const fresh = !officeUsed, t = fresh ? 300e3 : 90e3; let timer;
-    try { const r = await Promise.race([office().then(c => c.convert(buf, { inputFormat: from, outputFormat: to, ...opts }, 'file.' + from)), new Promise((_, no) => { timer = setTimeout(() => no(Object.assign(new Error('office-timeout'), { hang: true })), t); })]); clearTimeout(timer); officeUsed++;
+  for (let tryNo = 0; ; tryNo++) { const t = Math.min(300e3, 60e3 + buf.length / 1e6 * 20e3) * (tryNo ? 2 : 1); let timer; const c = await office(); // starting it has its own limits, so a stuck document is noticed within a minute, not five
+    try { const r = await Promise.race([c.convert(buf, { inputFormat: from, outputFormat: to, ...opts }, 'file.' + from), new Promise((_, no) => { timer = setTimeout(() => no(Object.assign(new Error('office-timeout'), { hang: true })), t); })]); clearTimeout(timer); officeUsed++;
       if (/^od[tsp]$/.test(to) || /^od[tsp]$/.test(from)) await officeReset(); return Buffer.from(r.data); }
     catch (e) { clearTimeout(timer); if (!e.hang && !/no process|not initiali[sz]ed|terminated|exited|closed|EPIPE|ECONNRESET|destroyed/i.test(String(e?.message))) throw e; console.error('office down, restarting', e.message); await officeReset(); if (tryNo) E('تعذّر تحويل الملف، حاول مرة أخرى'); } } });
   loChain = run.catch(() => {}); return run; }
@@ -95,7 +95,7 @@ async function fromPdf(job, buf, to) {
   const n = p.pageCount(buf), sharp = await S();
   if (to === 'tiff') { const l = [...p.toPngs(buf, C.dpi)]; return put(job, await (l.length > 1 ? sharp(l, { join: { animated: true } }) : sharp(l[0])).flatten({ background: '#fff' }).tiff({ compression: 'lzw' }).toBuffer(), to); }
   if (to === 'svg') { const mu = await import('mupdf'), d = mu.Document.openDocument(buf, 'application/pdf'); return putMany(job, (function* () { for (let i = 0; i < n; i++) { const o = new mu.Buffer(), w = new mu.DocumentWriter(o, 'svg', 'text=path'), pg = d.loadPage(i), dv = w.beginPage(pg.getBounds()); pg.run(dv, mu.Matrix.identity); w.endPage(); w.close(); yield Buffer.from(o.asUint8Array()); } })(), to, n); }
-  return putMany(job, (async function* () { for (const png of p.toPngs(buf, C.dpi)) yield to === 'jpg' ? await sharp(png).jpeg({ quality: C.q }).toBuffer() : png; })(), to, n);
+  return putMany(job, (async function* () { for (const png of p.toPngs(buf, C.dpi)) yield to === 'jpg' ? await sharp(png).jpeg({ quality: C.q }).toBuffer() : to === 'webp' ? await sharp(png).webp({ quality: C.q }).toBuffer() : png; })(), to, n);
 }
 const bodyOf = h => h.replace(/^[\s\S]*?<\/style>/, '').replace(/^\s*<\/head>\s*<body[^>]*>/, '').replace(/<\/body>[\s\S]*$/, '');
 const page = (b, t) => `<!doctype html><html><head><meta charset="utf-8"><title>${t}</title><style>body{font:16px/1.7 -apple-system,Arial,sans-serif;max-width:820px;margin:40px auto;padding:0 16px}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:4px 8px}img{max-width:100%}</style></head><body dir="auto">${b}</body></html>`;
@@ -281,7 +281,7 @@ async function tool(job, t) {
     if (k === 'pdf') { const { openPdf, readPage } = await import('./pdfread.mjs'), d = openPdf(fs.readFileSync(src)); for (let i = 0; i < d.countPages(); i++) for (const m of readPage(d.loadPage(i)).images) list.push([m.png, 'png']); }
     else { const Z = require('jszip'), z = await Z.loadAsync(fs.readFileSync(src)); for (const n of Object.keys(z.files)) if (/\.(png|jpe?g|gif|bmp|tiff?|webp|svg)$/i.test(n) && !/^docProps\/|thumbnail/i.test(n)) list.push([await z.file(n).async('nodebuffer'), extOf(n)]); }
     if (!list.length) E('لا يحتوي الملف على صور'); const d = free(job.dir, base + ' - صور', ''); fs.mkdirSync(d); list.forEach(([b, x], i) => fs.writeFileSync(path.join(d, `${i + 1}.${x}`), b)); return d; }
-  const sfx = { gray: ' - أبيض وأسود', hq: ' - جودة عالية', dedupe: ' - بدون تكرار', clean: ' - منظف', vreverse: ' - معكوس', areverse: ' - معكوس', vertical: ' - طولي', green: ' - بدون خلفية خضراء', sq: ' - مربع', story: ' - ستوري', post: ' - بوست', trim: ' - بدون أطراف', wmark: ' - علامة مائية', ocrimg: '', silence: ' - بدون سكوت', pretty: ' - منسق', minify: ' - مضغوط', compress: ' - مضغوط', resize: ' - مصغر', rotate: ' - مدوّر', strip: ' - بدون بيانات', mute: ' - بدون صوت', frame: ' - لقطة', split: ' - مقسم', merge: ' - مدموج' }[t] || ''; job.name = base + sfx;
+  const sfx = { gray: ' - أبيض وأسود', hq: ' - جودة عالية', dedupe: ' - بدون تكرار', clean: ' - منظف', vreverse: ' - معكوس', areverse: ' - معكوس', vertical: ' - طولي', green: ' - بدون خلفية خضراء', sq: ' - مربع', story: ' - قصة', post: ' - منشور', trim: ' - بدون أطراف', wmark: ' - علامة مائية', ocrimg: '', silence: ' - بدون صمت', pretty: ' - منسق', minify: ' - مضغوط', compress: ' - مضغوط', resize: ' - مصغر', rotate: ' - مدوّر', strip: ' - بدون بيانات', mute: ' - بدون صوت', frame: ' - لقطة', split: ' - مقسم', merge: ' - مدموج' }[t] || ''; job.name = base + sfx;
   if (k === 'sheet' && (t === 'dedupe' || t === 'clean') && e === 'xlsx') { const X = await import('./sheetfix.mjs'), r = await X.fix(src, t); if (!r.removed && t === 'dedupe') E('لا توجد صفوف مكررة'); if (!r.removed && !r.cols && t === 'clean') job.note = 'لم أجد صفوفًا فارغة، نُظّفت المسافات فقط'; return put(job, await X.save(r), 'xlsx'); }
   if (k === 'sheet' && (t === 'dedupe' || t === 'clean')) { const X2 = await import('xlsx'), x = X2.default || X2, wb = x.read(fs.readFileSync(src), { cellDates: true }); let removed = 0;
     for (const n of wb.SheetNames) { let rows = x.utils.sheet_to_json(wb.Sheets[n], { header: 1, defval: null, raw: true }); const before = rows.length;
@@ -378,7 +378,7 @@ export async function convert({ src, srcs, to, outDir, opts, cfg, pws }, progres
   if (!fs.existsSync(one)) throw new Error('الملف غير موجود');
   // no straight way between the two: through the format in the middle
   const mid = (await import('./crossdoc.mjs')).VIA[k]?.[to];
-  if (mid) { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'fs-via-')), half = (a, b) => (p, ...r) => progress(typeof p === 'number' ? a + p * (b - a) : p, ...r); try { const r = await convert({ src: one, to: mid, outDir: d, opts, cfg, pws }, half(0, .5)), all = [r].flat(), got = [];
+  if (mid) { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'fs-via-')), half = (a, b) => (p, ...r) => progress(typeof p === 'number' ? a + p * (b - a) : p, ...r); try { const r = await convert({ src: one, to: mid, outDir: d, opts, cfg, pws }, half(0, .5)), all = [r].flat().flatMap(f => fs.statSync(f).isDirectory() ? fs.readdirSync(f).sort().map(n => path.join(f, n)) : f), got = [];
     for (const [i, g] of all.entries()) { const f = path.join(d, `${job.name}${all.length > 1 ? ' ' + (i + 1) : ''}.${mid}`); if (g !== f) fs.renameSync(g, f); got.push(await convert({ src: f, to, outDir: job.dir, opts, cfg }, half(.5, 1))); } return got.length > 1 ? got.flat() : got[0]; } finally { fs.rmSync(d, { recursive: true, force: true }); } }
   return k === 'pdf' ? fromPdf(job, fs.readFileSync(one), to) : ({ doc, sheet, slide, image, video: media, audio: media, sub: media })[k]?.(job, to) ?? other(job, k, to);
 }

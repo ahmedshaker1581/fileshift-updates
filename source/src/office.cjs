@@ -80,7 +80,7 @@ function open(file, kind) { if (file) for (const [w, o] of wins) if (o.file === 
   w.on('closed', () => { wins.delete(w); if (o.held && o.sure) fs.rm(o.held, { force: true }, () => {}); }); w.loadURL('fsoffice://app/office.html'); if (have()) theFonts().catch(() => {}); w.once('ready-to-show', () => { w.show(); app.focus({ steal: true }); }); ensure(); return w; }
 let asking = null; const askAll = () => asking ||= (async () => { for (const [w, o] of [...wins]) { if (o.sure || !(o.dirty || o.held)) continue; await ask(w, o); if (!o.sure) return false; } return true; })().finally(() => asking = null);
 let said = 0; const log1 = m => { if (said++ < 200) X.log('office page', String(m).slice(0, 300)); };
-async function ask(w, o) { w.show(); const r = await dialog.showMessageBox(w, { type: 'question', message: T('هل تريد حفظ التغييرات؟'), detail: o.name + '\n' + T('إذا لم تحفظ ستضيع التعديلات.'), buttons: [T('حفظ'), T('إلغاء'), T('عدم الحفظ')], defaultId: 0, cancelId: 1, noLink: true });
+async function ask(w, o) { w.show(); const r = await dialog.showMessageBox(w, { type: 'question', message: T('هل تريد حفظ التغييرات؟'), detail: o.name + '\n' + T('إذا لم تحفظ فستفقد التعديلات.'), buttons: [T('حفظ'), T('إلغاء'), T('عدم الحفظ')], defaultId: 0, cancelId: 1, noLink: true });
   if (r.response === 1) return; if (r.response === 2) { o.sure = true; w.close(); return; }
   o.want = Date.now(); const ok = await new Promise(res => { o.done = res; w.webContents.send('of', { save: true }); }); if (ok) { o.sure = true; w.close(); } }
 // what is put into the editor's own pages: the Save button tells us it was pressed, and the package's few English words are written in the app's language

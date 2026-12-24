@@ -43,7 +43,7 @@ async function check(manual, repair) {
     if (L.shell && newer(L.shell, shellVer())) return set({ state: 'full', latest: L.version, notes: L.notes, notes_en: L.notes_en, url: (process.platform === 'win32' ? L.full?.win : L.full?.mac) || PAGE });
     size = +L.code?.size || 0; if (!L.code?.url || !L.code?.sha256) return set({ state: 'none', latest: cur, manual });
     set({ state: 'downloading', latest: L.version, notes: L.notes, notes_en: L.notes_en, p: 0 }); const buf = await get(L.code.url, true, (got, total) => set({ state: 'downloading', latest: L.version, notes: L.notes, notes_en: L.notes_en, p: total ? got / total : 0, mb: +(got / 1048576).toFixed(1), tmb: total ? +(total / 1048576).toFixed(1) : 0 }));
-    if (crypto.createHash('sha256').update(buf).digest('hex') !== String(L.code.sha256).toLowerCase()) throw new Error('الملف الذي نزل غير سليم');
+    if (crypto.createHash('sha256').update(buf).digest('hex') !== String(L.code.sha256).toLowerCase()) throw new Error('الملف الذي تم تنزيله غير سليم');
     set({ state: 'unpacking', latest: L.version, notes: L.notes, notes_en: L.notes_en });
     const up = path.join(app.getPath('userData'), 'update'), tmp = path.join(up, 'new-' + Date.now()), tgz = tmp + '.tar.gz'; fs.mkdirSync(tmp, { recursive: true }); fs.writeFileSync(tgz, buf);
     try { try { untarJs(buf, tmp); } catch (j) { ulog('unpack (js)', j.code || '', j.message); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true }); await untar(tgz, tmp); } }

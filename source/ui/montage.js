@@ -2,20 +2,20 @@
 const $ = q => document.querySelector(q), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const SIZES = { '16:9': [1920, 1080], '9:16': [1080, 1920], '1:1': [1080, 1080], '4:5': [1080, 1350] };
 const FILTERS = { none: ['بدون', {}], vivid: ['زاهي', { s: 1.45, c: 1.08 }], warm: ['دافئ', { sep: .28, s: 1.15, b: 1.03 }], cool: ['بارد', { s: .9, b: 1.02, c: 1.05, hue: -12 }], bw: ['أبيض وأسود', { s: 0, c: 1.1 }], vintage: ['قديم', { sep: .55, c: .92, b: .98 }], drama: ['درامي', { c: 1.3, s: .85, b: .95 }], bright: ['مشرق', { b: 1.15, c: .97 }] };
-const TRANS = { none: 'بدون', fade: 'تلاشي', dissolve: 'ذوبان', wipeleft: 'مسح ←', wiperight: 'مسح →', slideleft: 'انزلاق ←', slideright: 'انزلاق →', circleopen: 'دائرة', zoomin: 'زووم' };
+const TRANS = { none: 'بدون', fade: 'تلاشي', dissolve: 'ذوبان', wipeleft: 'مسح ←', wiperight: 'مسح →', slideleft: 'انزلاق ←', slideright: 'انزلاق →', circleopen: 'دائرة', zoomin: 'تكبير' };
 const CAPS = {
   karaoke: ['كاريوكي', { size: .046, weight: 800, color: '#ffffff', bg: 'none', stroke: true, shadow: false, glow: false, hl: 'color', hlc: '#facc15', anim: 'none' }],
   one: ['كلمة بكلمة', { size: .075, weight: 900, color: '#ffffff', bg: 'none', stroke: true, shadow: false, glow: false, hl: 'one', hlc: '#ffffff', anim: 'none' }],
-  boxword: ['بوكس', { size: .046, weight: 800, color: '#ffffff', bg: 'box', bgc: '#000000', bgo: .7, stroke: false, shadow: false, glow: false, hl: 'box', hlc: '#7c3aed', anim: 'none' }],
+  boxword: ['إطار', { size: .046, weight: 800, color: '#ffffff', bg: 'box', bgc: '#000000', bgo: .7, stroke: false, shadow: false, glow: false, hl: 'box', hlc: '#7c3aed', anim: 'none' }],
   neon: ['نيون', { size: .05, weight: 800, color: '#a5f3fc', bg: 'none', stroke: false, shadow: false, glow: true, glowc: '#06b6d4', hl: 'color', hlc: '#f0abfc', anim: 'none' }],
-  pop: ['بوب أصفر', { size: .055, weight: 900, color: '#facc15', bg: 'none', stroke: true, shadow: false, glow: false, hl: null, anim: 'pop' }],
-  marker: ['ماركر', { size: .045, weight: 800, color: '#111111', bg: 'box', bgc: '#ffffff', bgo: 1, stroke: false, shadow: false, glow: false, hl: 'color', hlc: '#dc2626', anim: 'none' }],
-  classic: ['كلاسيك', { size: .045, weight: 700, color: '#ffffff', bg: 'none', stroke: false, shadow: true, glow: false, hl: null, anim: 'none' }],
+  pop: ['أصفر بارز', { size: .055, weight: 900, color: '#facc15', bg: 'none', stroke: true, shadow: false, glow: false, hl: null, anim: 'pop' }],
+  marker: ['قلم تحديد', { size: .045, weight: 800, color: '#111111', bg: 'box', bgc: '#ffffff', bgo: 1, stroke: false, shadow: false, glow: false, hl: 'color', hlc: '#dc2626', anim: 'none' }],
+  classic: ['كلاسيكي', { size: .045, weight: 700, color: '#ffffff', bg: 'none', stroke: false, shadow: true, glow: false, hl: null, anim: 'none' }],
   red: ['أحمر عريض', { size: .052, weight: 900, color: '#ffffff', bg: 'none', stroke: true, shadow: false, glow: false, hl: 'box', hlc: '#ef4444', anim: 'pop' }],
   fill: ['يتلوّن أثناء النطق', { size: .05, weight: 900, color: '#ffffff', bg: 'none', stroke: true, hl: 'fill', hlc: '#22c55e', anim: 'none' }],
   under: ['خط تحت الكلمة', { size: .048, weight: 800, color: '#ffffff', bg: 'none', stroke: false, shadow: true, hl: 'under', hlc: '#f97316', anim: 'none' }],
-  spot: ['سبوت لايت', { size: .05, weight: 900, color: '#ffffff', bg: 'none', stroke: true, hl: 'color', hlc: '#ffffff', dim: true, anim: 'none' }],
-  green: ['أخضر بوكس', { size: .05, weight: 900, color: '#ffffff', bg: 'none', stroke: true, hl: 'box', hlc: '#16a34a', anim: 'none' }],
+  spot: ['بقعة ضوء', { size: .05, weight: 900, color: '#ffffff', bg: 'none', stroke: true, hl: 'color', hlc: '#ffffff', dim: true, anim: 'none' }],
+  green: ['إطار أخضر', { size: .05, weight: 900, color: '#ffffff', bg: 'none', stroke: true, hl: 'box', hlc: '#16a34a', anim: 'none' }],
   blue: ['أزرق فاتح', { size: .05, weight: 900, color: '#ffffff', bg: 'none', stroke: true, hl: 'color', hlc: '#38bdf8', anim: 'none' }],
   pink: ['وردي', { size: .05, weight: 900, color: '#ffffff', bg: 'none', stroke: true, strokec: '#831843', hl: 'color', hlc: '#f472b6', anim: 'none' }],
   hard: ['ثلاثي الأبعاد', { size: .056, weight: 900, color: '#ffffff', bg: 'none', stroke: true, hard: '#7c3aed', hl: 'color', hlc: '#fde047', anim: 'pop' }],
@@ -29,12 +29,12 @@ const CAPS = {
   gold: ['ذهبي فاخر', { size: .05, weight: 800, color: '#fde68a', bg: 'none', stroke: true, strokec: '#78350f', glow: true, glowc: '#f59e0b', hl: 'color', hlc: '#ffffff', anim: 'none' }],
   typing: ['كلمة تلو كلمة', { size: .05, weight: 900, color: '#ffffff', bg: 'none', stroke: true, hl: 'color', hlc: '#facc15', anim: 'words' }],
   shakey: ['هزة', { size: .055, weight: 900, color: '#ffffff', bg: 'none', stroke: true, hl: 'box', hlc: '#e11d48', anim: 'shake' }],
-  zoomy: ['زووم بطيء', { size: .05, weight: 900, color: '#ffffff', bg: 'none', stroke: true, hl: 'color', hlc: '#4ade80', anim: 'zoom' }],
-  comic: ['كوميك', { size: .056, weight: 900, color: '#fef08a', bg: 'none', stroke: true, sw: 1.6, hard: '#000000', hl: 'color', hlc: '#fb923c', anim: 'pop' }] };
+  zoomy: ['تكبير بطيء', { size: .05, weight: 900, color: '#ffffff', bg: 'none', stroke: true, hl: 'color', hlc: '#4ade80', anim: 'zoom' }],
+  comic: ['قصص مصوّرة', { size: .056, weight: 900, color: '#fef08a', bg: 'none', stroke: true, sw: 1.6, hard: '#000000', hl: 'color', hlc: '#fb923c', anim: 'pop' }] };
 const SKEYS = ['size', 'weight', 'color', 'bg', 'bgc', 'bgo', 'stroke', 'strokec', 'sw', 'shadow', 'glow', 'glowc', 'hl', 'hlc', 'anim', 'dim', 'hard'];
 const TPRE = [['عنوان كبير', { size: .085, weight: 800, bg: 'none', color: '#ffffff', y: .2, shadow: true }], ['نص عادي', { size: .055, weight: 700, bg: 'none', color: '#ffffff', y: .5, shadow: true }], ['ترجمة بخلفية', { size: .045, weight: 700, bg: 'box', bgc: '#000000', color: '#ffffff', y: .82 }], ['تنبيه ملوّن', { size: .06, weight: 800, bg: 'box', bgc: '#facc15', color: '#111111', y: .3 }], ['اقتباس', { size: .05, weight: 500, bg: 'box', bgc: '#7c3aed', color: '#ffffff', y: .7 }],
   // hooks: a short animated line for the first seconds of the video, to stop the scroll
-  ['هوك: يكبر', { hook: true, text: 'استنى! شوف ده', size: .08, weight: 900, bg: 'box', bgc: '#facc15', color: '#111111', y: .22, anim: 'zoom' }], ['هوك: كلمة بكلمة', { hook: true, text: 'محدش قالك الكلام ده قبل كده', size: .075, weight: 900, bg: 'none', color: '#ffffff', stroke: true, y: .25, anim: 'words' }], ['هوك: يهتز', { hook: true, text: 'غلطة الكل بيعملها', size: .075, weight: 900, bg: 'box', bgc: '#ef4444', color: '#ffffff', y: .22, anim: 'shake' }], ['هوك: داخل من الجنب', { hook: true, text: '3 حاجات لازم تعرفها', size: .07, weight: 900, bg: 'none', color: '#ffffff', stroke: true, y: .22, anim: 'slide' }]];
+  ['افتتاحية: تكبير', { hook: true, text: 'انتظر! شاهد هذا', size: .08, weight: 900, bg: 'box', bgc: '#facc15', color: '#111111', y: .22, anim: 'zoom' }], ['افتتاحية: كلمة بكلمة', { hook: true, text: 'لم يخبرك أحد بهذا من قبل', size: .075, weight: 900, bg: 'none', color: '#ffffff', stroke: true, y: .25, anim: 'words' }], ['افتتاحية: اهتزاز', { hook: true, text: 'خطأ يقع فيه الجميع', size: .075, weight: 900, bg: 'box', bgc: '#ef4444', color: '#ffffff', y: .22, anim: 'shake' }], ['افتتاحية: دخول من الجانب', { hook: true, text: '3 أمور يجب أن تعرفها', size: .07, weight: 900, bg: 'none', color: '#ffffff', stroke: true, y: .22, anim: 'slide' }]];
 let P = { ratio: '9:16', clips: [], texts: [], audio: [] }, M = {}, sel = null, T = 0, playing = false, zoom = 60, past = [], future = [], uid = 1, dirty = null;
 const nid = () => 'i' + (uid++) + Date.now().toString(36);
 const len = c => Math.max(.05, c.kind === 'image' ? c.dur : (c.out - c.in) / (c.sp || 1));
@@ -218,7 +218,7 @@ async function addFiles(list, where) {
   drawTL(); render(); setTimeout(render, 300);
 }
 function binAdd(path) { if ($(`#bin [data-p="${CSS.escape(path)}"]`)) return; const m = M[path], d = el('div', 'mi' + (m.kind === 'audio' ? ' aud' : '') + (m.error ? ' bad' : '')); d.dataset.p = path; d.title = path;
-  if (m.kind === 'audio') d.append('♪'); else if (m.thumb) { const i = el('img'); i.src = m.thumb; d.append(i); } if (m.dur) d.append(el('em', '', fmt(m.dur).replace(/^00:/, '0:'))); d.append(el('span', '', path.split(/[\\/]/).pop()));
+  if (m.kind === 'audio') d.append('♪'); else if (m.thumb) { const i = el('img'); i.src = m.thumb; d.append(i); } if (m.dur) d.append(el('em', '', fmt(m.dur).replace(/^00:/, '0:'))); d.append(el('span', 'nm', path.split(/[\\/]/).pop()));
   const x = el('button', 'mx', '×'); x.title = 'إزالة من المشروع'; x.setAttribute('aria-label', 'إزالة من المشروع'); x.onclick = e => { e.stopPropagation(); binRemove(path); }; d.append(x);
   d.onclick = () => addFiles([{ path }]); d.draggable = true; d.ondragstart = e => e.dataTransfer.setData('text/fs-path', path); $('#bin').append(d); }
 // takes a file out of the project, with every piece of it on the timeline (the file itself stays on the computer)
@@ -231,14 +231,14 @@ function binRemove(path) { const used = P.clips.filter(c => c.src === path).leng
   const now = () => len + (since ? performance.now() - since : 0), clock = () => { const x = Math.floor(now() / 1000); $('#vt').textContent = Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0'); };
   const face = held => { V.classList.toggle('held', held); $('#vhold').innerHTML = held ? GO : PAUSE; const l = (window.T || (x => x))(held ? 'استئناف التسجيل' : 'إيقاف مؤقت'); $('#vhold').title = l; $('#vhold').setAttribute('aria-label', l); };
   // the picture stops and goes on together with the recording, so the voice stays on its place
-  $('#vhold').onclick = () => { if (!rec) return; if (rec.state === 'recording') { rec.pause(); len = now(); since = 0; face(true); play(false); status('التسجيل متوقف مؤقتًا'); } else if (rec.state === 'paused') { rec.resume(); since = performance.now(); face(false); if (T < times().total - .05) play(true); status('يسجّل… تكلّم الآن، والفيديو يعمل بدون صوت'); } };
+  $('#vhold').onclick = () => { if (!rec) return; if (rec.state === 'recording') { rec.pause(); len = now(); since = 0; face(true); play(false); status('التسجيل متوقف مؤقتًا'); } else if (rec.state === 'paused') { rec.resume(); since = performance.now(); face(false); if (T < times().total - .05) play(true); status('جارٍ التسجيل… تحدّث الآن، ويُعرض الفيديو بدون صوت'); } };
   $('#vstop').onclick = () => { if (rec) { keep = true; rec.stop(); } }; $('#vx').onclick = () => { if (rec) { keep = false; rec.stop(); } };
   b.onclick = async () => { if (rec) return; b.disabled = true;
     let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); } catch { return status('لا يوجد إذن للميكروفون: الإعدادات ← الخصوصية والأمن ← الميكروفون', true); } finally { b.disabled = false; }
     const at = Math.max(0, T), parts = []; keep = true; rec = new MediaRecorder(stream, { mimeType: MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : 'audio/webm' }); rec.ondataavailable = e => e.data.size && parts.push(e.data);
     rec.onstop = async () => { stream.getTracks().forEach(t => t.stop()); clearInterval(tick); window.REC = false; play(false); rec = null; since = 0; V.hidden = true; b.hidden = false; if (!keep) return status('أُلغي التسجيل'); status('جارٍ حفظ التسجيل…');
       const r = await api.mt('voice', new Uint8Array(await new Blob(parts).arrayBuffer())); if (r?.error) return status(r.error, true); await addFiles([{ path: r.path }], at); status('أُضيف تسجيلك إلى خط الصوت'); };
-    window.REC = true; rec.start(500); len = 0; since = performance.now(); face(false); clock(); clearInterval(tick); tick = setInterval(clock, 200); b.hidden = true; V.hidden = false; status('يسجّل… تكلّم الآن، والفيديو يعمل بدون صوت'); play(true); }; }
+    window.REC = true; rec.start(500); len = 0; since = performance.now(); face(false); clock(); clearInterval(tick); tick = setInterval(clock, 200); b.hidden = true; V.hidden = false; status('جارٍ التسجيل… تحدّث الآن، ويُعرض الفيديو بدون صوت'); play(true); }; }
 // ready templates: one choice sets the frame, quality, frame rate and file type for where the video is going
 $('#tpl').onchange = e => { const t = { reel: ['9:16', '1080', '30', 'mp4'], yt: ['16:9', '1080', '30', 'mp4'], post: ['4:5', '1080', '30', 'mp4'], sq: ['1:1', '1080', '30', 'mp4'], gif: [null, '720', '30', 'gif'] }[e.target.value]; e.target.value = ''; if (!t) return;
   if (t[0]) $(`#ratio [data-r="${t[0]}"]`)?.click(); for (const [id, v] of [['q', t[1]], ['fps', t[2]], ['fmt', t[3]]]) { const s = $('#' + id); if (s.value !== v) { s.value = v; s.dispatchEvent(new Event('change')); } } status('تم ضبط المقاس والجودة للقالب'); };
@@ -278,9 +278,9 @@ function insp() {
     else I.append(el('small', 'hint', `من ${fmt(it.in)} إلى ${fmt(it.out)} · اسحب أطراف المقطع في الخط الزمني لقصّه`), slider('الصوت', 0, 2, .05, () => it.vol ?? 1, v => it.vol = v, v => Math.round(v * 100) + '%'));
     if (it.kind === 'video') I.append(field('السرعة', chips([[.25, '0.25x'], [.5, '0.5x'], [1, '1x'], [1.5, '1.5x'], [2, '2x'], [3, '3x']], it.sp || 1, v => commit(() => it.sp = v, true))));
     I.append(field('العرض', chips([['cover', 'يملأ الشاشة'], ['blur', 'خلفية مموّهة'], ['contain', 'كامل بحواف']], it.fit, v => commit(() => it.fit = v, true))));
-    if (it.kind === 'image') I.append(field('حركة الصورة', chips([[false, 'ثابتة'], [true, 'زووم بطيء']], !!it.kb, v => commit(() => it.kb = v, true))));
+    if (it.kind === 'image') I.append(field('حركة الصورة', chips([[false, 'ثابتة'], [true, 'تكبير بطيء']], !!it.kb, v => commit(() => it.kb = v, true))));
     const tw = el('div', 'chips'); for (const [n, f] of [['↻ تدوير 90°', () => it.rot = ((it.rot || 0) + 90) % 360], ['⇋ قلب', () => it.flip = !it.flip], ['⧉ نسخة', () => { const b = JSON.parse(JSON.stringify(it)); b.id = nid(); P.clips.splice(P.clips.indexOf(it) + 1, 0, b); }]]) { const b = el('button', '', n); b.onclick = () => commit(f, true); tw.append(b); } I.append(field('أدوات', tw));
-    I.append(slider('تكبير الكادر', 1, 3, .05, () => it.zm || 1, v => it.zm = v, v => Math.round(v * 100) + '%'));
+    I.append(slider('تكبير الإطار', 1, 3, .05, () => it.zm || 1, v => it.zm = v, v => Math.round(v * 100) + '%'));
     if ((it.zm || 1) > 1.01) { I.append(slider('تحريك أفقي', -1, 1, .02, () => it.px || 0, v => it.px = v, v => Math.round(v * 100))); I.append(slider('تحريك رأسي', -1, 1, .02, () => it.py || 0, v => it.py = v, v => Math.round(v * 100))); }
     if (it.kind === 'video') { const ex = el('div', 'chips'); for (const [k, n] of [['rev', '⇄ تشغيل بالعكس'], ['dn', 'تنقية الصوت من الضوضاء']]) { const b = el('button', 'chip' + (it[k] ? ' on' : ''), n); b.onclick = () => commit(() => it[k] = !it[k]); ex.append(b); } I.append(field('صوت وحركة', ex)); if (it.rev) I.append(el('p', 'hint', 'العكس يظهر في الفيديو بعد التصدير.')); }
     I.append(field('فلتر', chips(Object.entries(FILTERS).map(([k, [n]]) => [k, n]), it.fp || 'none', v => commit(() => { it.fp = v; it.f = { ...FILTERS[v][1] }; }, true))));
@@ -296,7 +296,7 @@ function insp() {
     I.append(field('الشكل', chips([['none', 'بدون'], ['box', 'خلفية'], ['shadow', 'ظل'], ['stroke', 'حدود']], it.bg === 'box' ? 'box' : it.stroke ? 'stroke' : it.shadow ? 'shadow' : 'none', v => commit(() => { it.bg = v === 'box' ? 'box' : 'none'; it.shadow = v === 'shadow'; it.stroke = v === 'stroke'; }, true))));
     if (it.bg === 'box') { const bc = el('input'); bc.type = 'color'; bc.value = it.bgc || '#000000'; bc.oninput = () => { it.bgc = bc.value; render(); }; bc.onchange = () => changed(true); I.append(field('لون الخلفية', bc)); }
     I.append(field('المكان', chips([[.15, 'فوق'], [.5, 'النص'], [.82, 'تحت']], null, v => commit(() => { it.y = v; it.x = .5; }, true))));
-    I.append(field('الحركة', chips([['none', 'بدون'], ['pop', 'بوب'], ['shake', 'هزة'], ['zoom', 'زووم'], ['slide', 'سلايد'], ['words', 'كلمة بكلمة']], it.anim || 'none', v => commit(() => it.anim = v, true))));
+    I.append(field('الحركة', chips([['none', 'بدون'], ['pop', 'ظهور بارز'], ['shake', 'هزة'], ['zoom', 'تكبير'], ['slide', 'انزلاق'], ['words', 'كلمة بكلمة']], it.anim || 'none', v => commit(() => it.anim = v, true))));
     I.append(field('تلوين الكلمة المنطوقة', chips([[null, 'بدون'], ['color', 'لون'], ['fill', 'يتلوّن'], ['box', 'خلفية'], ['under', 'خط تحت'], ['one', 'كلمة منفردة']], it.hl || null, v => commit(() => { it.hl = v; if (v && !it.hlc) it.hlc = v === 'box' ? '#7c3aed' : '#facc15'; }, true))));
     if (it.hl && it.hl !== 'one') { const hc = el('input'); hc.type = 'color'; hc.value = it.hlc || '#facc15'; hc.oninput = () => { it.hlc = hc.value; render(); }; hc.onchange = () => changed(true); I.append(field('لون الكلمة', hc)); }
     I.append(slider('الظهور التدريجي', 0, 1.5, .1, () => it.fi || 0, v => it.fi = v, v => v.toFixed(1) + ' ث'), slider('الاختفاء التدريجي', 0, 1.5, .1, () => it.fo || 0, v => it.fo = v, v => v.toFixed(1) + ' ث'));

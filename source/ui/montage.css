@@ -50,3 +50,5 @@ section[data-p]{display:flex;flex-direction:column;gap:10px}.hint{color:var(--mu
 #vbar{display:flex;align-items:center;gap:6px;margin-top:6px;padding:6px 10px;border:1px solid var(--line2);border-radius:8px}#vbar[hidden]{display:none}
 #vbar b{font-variant-numeric:tabular-nums;direction:ltr}#vdot{width:9px;height:9px;border-radius:50%;background:#e5484d;animation:vb 1s infinite alternate}#vbar.held #vdot{animation:none;background:#8a8a92}@keyframes vb{to{opacity:.25}}
 #vbar button{width:30px;height:30px;border-radius:50%;border:0;background:rgba(127,127,127,.2);color:inherit;cursor:pointer;display:grid;place-items:center;padding:0}#vbar button:hover{background:rgba(127,127,127,.36)}#vbar #vstop{background:#e5484d;color:#fff}
+
+#top{min-width:0}#top .btn,#top .by{white-space:nowrap;flex:none}#top .grp,#top .seg,#top .ib{flex:none}#top select{min-width:0;flex:0 1 auto}#top .sp{min-width:0}@media(max-width:1420px){#top .by{display:none}#top{gap:10px}}@media(max-width:1240px){#top{gap:7px;padding-right:10px}#top select{max-width:104px}}@media(max-width:1060px){#top select{max-width:88px}#top .btn{padding-inline:9px}}

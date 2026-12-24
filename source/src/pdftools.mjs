@@ -56,7 +56,7 @@ const T = {
   // a scanned file keeps its look, with the words it reads laid invisibly over the page, so it can be searched and copied
   async pdfocr(job, o = {}) {
     const buf = fs.readFileSync(job.src), m = mu(buf), n = m.countPages(), todo = []; let O; try {
-      for (let i = 0; i < n; i++) { const p = m.loadPage(i); try { const t = p.toStructuredText().asText().replace(/\s/g, ''); if (t.length < 25) todo.push(i); } finally { p.destroy(); } } if (!todo.length) E('الملف فيه نص بالفعل، ويمكن البحث فيه');
+      for (let i = 0; i < n; i++) { const p = m.loadPage(i); try { const t = p.toStructuredText().asText().replace(/\s/g, ''); if (t.length < 25) todo.push(i); } finally { p.destroy(); } } if (!todo.length) E('يحتوي الملف على نص بالفعل، ويمكن البحث فيه');
       const { PDFName, PDFString, PDFHexString } = await lib(), d = await openLib(buf), ps = d.getPages(), font = blankFont(d, { PDFName, PDFString, PDFHexString }); O = await (await import('./ocr.mjs')).open(); let read = 0, k = 0;
       for (const i of todo) { const p = m.loadPage(i); let ls, W, H; const z = 300 / 72; try { const b = p.getBounds(); W = b[2] - b[0]; H = b[3] - b[1]; const q = Math.min(z, 5000 / Math.max(W, H)); const px = p.toPixmap(mupdf.Matrix.scale(q, q), mupdf.ColorSpace.DeviceRGB, false, true), png = Buffer.from(px.asPNG()); px.destroy(); ls = (await O.lines(png)).map(l => ({ t: l.t, x: l.x0 / q, y: l.y0 / q, w: (l.x1 - l.x0) / q, h: (l.y1 - l.y0) / q })); } finally { p.destroy(); }
         if (ls.length) { read += ls.length; hidden(d, ps[i], font, ls, { PDFName }); } job.progress(++k / todo.length); if (k % 10 === 0) clean(); }

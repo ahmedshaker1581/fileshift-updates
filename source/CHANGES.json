@@ -1,12 +1,22 @@
 {
-  "version": "2.0.7",
+  "version": "2.0.8",
   "date": "2026-12-24",
   "notes": [
-    "الجولة التعليمية تشرح البرنامج كله الآن: الصيغ، والجداول، وأدوات PDF ومحرره، والصور والفيديو والصوت، والمونتاج، والكلام إلى نص وترجمة الملفات",
-    "الجولة مقسومة إلى فصول: اضغط على الفصل الذي تريده مباشرة. ومن شاهدها من قبل يظهر له الشرح الجديد فقط"
+    "إصلاح توقف الحافظة وصفحة المستندات عن الاستجابة عند استخدام الواجهة الإنجليزية مع ملفات أسماؤها عربية",
+    "مراجعة كاملة للنصوص: إنجليزية احترافية وعربية فصحى في جميع الشاشات",
+    "أسماء الملفات والنصوص المنسوخة تظهر كما هي ولا تُترجم",
+    "على ويندوز: إنشاء ملفات 7Z وTAR وفكها مع الأسماء العربية",
+    "تحويل ملف PDF متعدد الصفحات إلى WEBP",
+    "عدم توقف التحويل إلى صيغ OpenDocument لفترة طويلة",
+    "شاشة المونتاج تناسب الشاشات الصغيرة، ولا يختفي زر «تصدير الفيديو»"
   ],
   "notes_en": [
-    "The tour now covers the whole app: formats, tables, PDF tools and editor, images, video and sound, montage, speech to text and translating files",
-    "The tour has chapters: click the one you want. If you saw it before, only the new parts are shown"
+    "Fixed: the clipboard and the Documents page stopped responding in English when a file had an Arabic name",
+    "All text reviewed: clear, professional English and Modern Standard Arabic on every screen",
+    "File names and copied text are shown as they are, never translated",
+    "Windows: create and extract 7Z and TAR archives with Arabic file names",
+    "Convert PDFs with several pages to WEBP",
+    "Converting to OpenDocument formats no longer stalls for minutes",
+    "The video editor fits small screens, and “Export video” is always visible"
   ]
 }
