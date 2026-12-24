@@ -1,13 +1,16 @@
-name: Release title
+name: Release notes
 on:
   push:
     branches: [release-title]
 permissions:
   contents: write
 jobs:
-  title:
+  notes:
     runs-on: ubuntu-latest
     steps:
-      - run: gh release edit v1.9.22 --repo "$GITHUB_REPOSITORY" --title "FileShift 2.0.8"
+      - run: |
+          gh release view v1.9.22 --repo "$GITHUB_REPOSITORY" --json body -q .body > old.md
+          sed 's/FileShift-Mac-2\.0\.2\.zip/FileShift-Mac-2.0.8.zip/g' old.md > new.md
+          gh release edit v1.9.22 --repo "$GITHUB_REPOSITORY" --notes-file new.md
         env:
           GH_TOKEN: ${{ github.token }}
