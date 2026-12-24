@@ -1,10 +1,12 @@
 {
-  "version": "2.0.6",
+  "version": "2.0.7",
   "date": "2026-12-24",
   "notes": [
-    "الجولة التعليمية تكمل وحدها باللغة الجديدة لما تغيّر اللغة من أول خطوة، وكانت تقفل"
+    "الجولة التعليمية تشرح البرنامج كله الآن: الصيغ، والجداول، وأدوات PDF ومحرره، والصور والفيديو والصوت، والمونتاج، والكلام إلى نص وترجمة الملفات",
+    "الجولة مقسومة إلى فصول: اضغط على الفصل الذي تريده مباشرة. ومن شاهدها من قبل يظهر له الشرح الجديد فقط"
   ],
   "notes_en": [
-    "The tour goes on in the new language when you change it on the first step; it used to close"
+    "The tour now covers the whole app: formats, tables, PDF tools and editor, images, video and sound, montage, speech to text and translating files",
+    "The tour has chapters: click the one you want. If you saw it before, only the new parts are shown"
   ]
 }
