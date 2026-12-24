@@ -6,7 +6,7 @@ const COLORS = { text: '#111111', highlight: '#facc15', underline: '#2563eb', st
 const isAr = t => /[\u0600-\u06FF]/.test(t || '');
 let ord = [], moves = [], paraOn = localStorage.getItem('fs-pe-para') !== '0', pages = [], fields = [], fv = {}, fsh = {}, calc = null, calcBusy = Promise.resolve(), tool = 'select', s = 1, sel = null, past = [], future = [], uid = 1, editing = null;
 const nid = () => 'p' + (uid++);
-const state = () => JSON.stringify({ p: pages.map(p => ({ items: p.items, rot: p.rot, del: p.del, blank: p.blank })), fv, fsh, ord, moves });
+const state = () => JSON.stringify({ p: pages.map(p => ({ items: p.items, rot: p.rot || 0, del: !!p.del, blank: p.blank || 0 })), fv, fsh, ord, moves });
 function commit(fn) { const b = state(); fn?.(); if (state() === b) return; past.push(b); if (past.length > 150) past.shift(); future = []; redrawAll(); }
 function restore(j) { const o = JSON.parse(j); o.p.forEach((x, i) => Object.assign(pages[i], x)); fv = o.fv; fsh = o.fsh || {}; ord = o.ord || ord; moves = o.moves || []; sel = null; redrawAll(); drawFields(); }
 function undo() { if (!past.length) return; future.push(state()); restore(past.pop()); }
@@ -28,13 +28,19 @@ function zoomTo(v) { const sc = $('#scroll'), mid = (sc.scrollTop + sc.clientHei
 
 // ---------- pages ----------
 const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) loadPage(+e.target.dataset.i); }, { root: $('#scroll'), rootMargin: '800px 0px' });
-let dragPg = null; function movePage(a, b, after) { commit(() => { const o = ord.filter(x => x !== a); o.splice(o.indexOf(b) + (after ? 1 : 0), 0, a); ord = o; }); }
+let dragPg = null; function movePage(a, b, after) { const g = many(a); if (g.includes(b)) return; commit(() => { const o = ord.filter(x => !g.includes(x)); o.splice(o.indexOf(b) + (after ? 1 : 0), 0, ...g); ord = o; }); }
+// several pages at once in the list: Ctrl/⌘ + click adds one, Shift + click a run, Ctrl/⌘ + A all; then turn, delete or drag them together
+const pk = new Set(); let pkLast = null, pkOver = false; const many = i => pk.has(i) ? ord.filter(x => pk.has(x)) : [i];
+const turnPg = l => commit(() => l.forEach(i => pages[i].rot = ((pages[i].rot || 0) + 90) % 360)), dropPg = l => commit(() => { const v = !l.every(i => pages[i].del); l.forEach(i => pages[i].del = v); });
+function pickPg(e, i) { if (e.shiftKey && pkLast != null) { const a = ord.indexOf(pkLast), b = ord.indexOf(i); if (!e.metaKey && !e.ctrlKey) pk.clear(); ord.slice(Math.min(a, b), Math.max(a, b) + 1).forEach(x => pk.add(x)); } else { pk.has(i) ? pk.delete(i) : pk.add(i); pkLast = i; } showPk(); }
+function showPk() { pages.forEach((p, i) => p.th?.classList.toggle('pk', pk.has(i))); let b = $('#pkb'); if (!pk.size) return b?.remove(); if (!b) { b = el('div'); b.id = 'pkb'; const mk = (x, t, f) => { const q = el('button', '', x); q.title = t; q.setAttribute('aria-label', t); q.onclick = f; return q; }; b.append(el('b'), mk('↻', 'تدوير المحدد', () => turnPg(many([...pk][0]))), mk('🗑', 'حذف المحدد', () => dropPg(many([...pk][0]))), mk('×', 'إلغاء التحديد', () => { pk.clear(); showPk(); })); $('#thumbs').prepend(b); } b.firstChild.textContent = `المحدد: ${pk.size}`; }
+$('#thumbs').onpointerenter = () => pkOver = true; $('#thumbs').onpointerleave = () => pkOver = false;
 function buildPages() {
-  const sc = $('#scroll'); sc.replaceChildren(); $('#thumbs').replaceChildren();
+  const sc = $('#scroll'); sc.replaceChildren(); $('#thumbs').replaceChildren(); pk.clear();
   pages.forEach((p, i) => {
     const d = el('div', 'pg'); d.dataset.i = i; const im = el('img'); d.append(im, el('div', 'lines'), el('div', 'lay'), el('div', 'flds')); p.el = d; p.imgEl = im; sc.append(d); io.observe(d); bindPage(d, i);
-    const t = el('div', 'th'); t.onclick = () => d.scrollIntoView({ behavior: 'smooth', block: 'start' }); const ti = el('img'); t.append(ti, el('b', '', i + 1)); const a = el('div', 'acts'), rot = el('button', '', '↻'), del = el('button', '', '🗑'), add = el('button', '', '+'); rot.title = 'تدوير الصفحة'; del.title = 'حذف الصفحة'; add.title = 'صفحة فارغة بعدها';
-    rot.onclick = e => { e.stopPropagation(); commit(() => p.rot = ((p.rot || 0) + 90) % 360); }; del.onclick = e => { e.stopPropagation(); commit(() => p.del = !p.del); }; add.onclick = e => { e.stopPropagation(); commit(() => p.blank = (p.blank || 0) + 1); };
+    const t = el('div', 'th'); t.title = 'Ctrl أو Shift مع الضغط لتحديد صفحات كثيرة'; t.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return pickPg(e, i); pkLast = i; if (pk.size) { pk.clear(); showPk(); } d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; const ti = el('img'); t.append(ti, el('b', '', i + 1)); const a = el('div', 'acts'), rot = el('button', '', '↻'), del = el('button', '', '🗑'), add = el('button', '', '+'); rot.title = 'تدوير الصفحة'; del.title = 'حذف الصفحة'; add.title = 'صفحة فارغة بعدها';
+    rot.onclick = e => { e.stopPropagation(); turnPg(many(i)); }; del.onclick = e => { e.stopPropagation(); dropPg(many(i)); }; add.onclick = e => { e.stopPropagation(); commit(() => p.blank = (p.blank || 0) + 1); };
     a.append(rot, add, del); t.append(a); p.th = t; p.thImg = ti; $('#thumbs').append(t);
     t.draggable = true; t.ondragstart = e => { dragPg = i; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ''); }; t.ondragend = () => { dragPg = null; document.querySelectorAll('.th.over,.th.under').forEach(x => x.classList.remove('over', 'under')); };
     const low = e => { const q = t.getBoundingClientRect(); return e.clientY > q.top + q.height / 2; }; t.ondragover = e => { if (dragPg == null || dragPg === i) return; e.preventDefault(); t.classList.toggle('under', low(e)); t.classList.toggle('over', !low(e)); }; t.ondragleave = () => t.classList.remove('over', 'under'); t.ondrop = e => { if (dragPg == null || dragPg === i) return; e.preventDefault(); movePage(dragPg, i, low(e)); };
@@ -230,7 +236,7 @@ function insp() {
 }
 function del() { const it = findIt(); if (!it) return; commit(() => { if (it.orig) it.gone = true; else pages[sel.p].items = pages[sel.p].items.filter(x => x !== it); }); sel = null; insp(); }
 addEventListener('keydown', e => { if (e.target.closest('input,textarea,select') || e.target.isContentEditable) { if (e.key === 'Escape') e.target.blur(); return; } const mod = e.metaKey || e.ctrlKey;
-  if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); } else if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); } else if (e.key === 'Delete' || e.key === 'Backspace') del(); else if (e.key === 'Escape') { select(null); setTool('select'); } else if (mod && (e.key === '=' || e.key === '+')) { e.preventDefault(); zoomTo(s * 1.2); } else if (mod && e.key === '-') { e.preventDefault(); zoomTo(s / 1.2); } });
+  if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); } else if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); } else if (mod && e.code === 'KeyA' && pkOver) { e.preventDefault(); ord.forEach(i => pk.add(i)); showPk(); } else if (e.key === 'Escape' && pk.size) { pk.clear(); showPk(); } else if ((e.key === 'Delete' || e.key === 'Backspace') && !findIt() && pk.size) dropPg([...pk]); else if (e.key === 'Delete' || e.key === 'Backspace') del(); else if (e.key === 'Escape') { select(null); setTool('select'); } else if (mod && (e.key === '=' || e.key === '+')) { e.preventDefault(); zoomTo(s * 1.2); } else if (mod && e.key === '-') { e.preventDefault(); zoomTo(s / 1.2); } });
 
 // ---------- saving: text becomes a sharp picture so Arabic stays joined exactly as on screen ----------
 async function textPng(i, it) { const d = pages[i].el.querySelector(`.it[data-id="${it.id}"]`), t = d?.tx || d?.querySelector('.tx'); if (!t || !it.text.trim()) return null; const pr = pages[i].el.getBoundingClientRect(), r = t.getBoundingClientRect(), k = 4 / s * 1, w0 = it.deg ? t.offsetWidth : r.width, h0 = it.deg ? t.offsetHeight : r.height, rect = [(r.left - pr.left) / s, (r.top - pr.top) / s, (r.right - pr.left) / s, (r.bottom - pr.top) / s];

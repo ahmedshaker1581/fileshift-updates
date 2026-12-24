@@ -1,10 +1,16 @@
 {
-  "version": "2.0.2",
-  "date": "2026-12-23",
+  "version": "2.0.3",
+  "date": "2026-12-24",
   "notes": [
-    "قوايم الصيغ بقت مترتبة بالأشهر الأول، والصيغ القديمة (DOC وXLS وPPT) في الآخر"
+    "صفحات PDF: تحديد صفحات كثيرة بسحب الماوس، أو Ctrl وShift مع الضغط، أو Ctrl+A للكل",
+    "ترتيب الصفحات: تحريك الصفحات المحددة أو تدويرها أو مسحها مرة واحدة، أو حفظها في ملف مستقل، مع زر تراجع",
+    "محرر PDF: تحديد أكثر من صفحة من القائمة الجانبية، وإصلاح التراجع بعد تدوير صفحة أو حذفها",
+    "الحافظة: «حفظ كل ما أنسخه» يجمع أي نص تنسخه من أي برنامج حتى وهي مقفولة، ويمكنك أيضًا سحب النص إليها أو لصقه"
   ],
   "notes_en": [
-    "Format lists now start with the most used formats; the old ones (DOC, XLS, PPT) come last"
+    "PDF pages: select many by dragging the mouse, with Ctrl or Shift + click, or Ctrl+A for all",
+    "Arrange pages: move, rotate or delete the selected pages together, or save them to their own file, with undo",
+    "PDF editor: select several pages in the side list; undo now works after rotating or deleting a page",
+    "Clipboard: “Save all I copy” collects any text you copy in any program, even while it's closed; you can also drag or paste text into it"
   ]
 }
