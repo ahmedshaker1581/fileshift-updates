@@ -113,6 +113,9 @@ export const rpc = {
   },
   // makes room under a paragraph that grew: what follows it moves down into the first empty space big enough, and nothing below that space moves
   async peroom(src, pw, i, q, moves) { const D = await open(src, pw, moves), m = await lib(), W = await plan(m, D, i, q); return W; },
+  // the file with what is on screen in it, for the printer; a file its owner closed to printing prints only with the owner's password
+  async peprint(edits, out) { const e = JSON.parse(fs.readFileSync(edits, 'utf8')), m = await lib(), d = m.Document.openDocument(fs.readFileSync(e.src), 'application/pdf'); let ok = true; try { if (d.needsPassword() || e.pw) d.authenticatePassword(e.pw || ''); ok = d.hasPermission('print'); } finally { d.destroy(); }
+    if (!ok) { fs.rmSync(path.dirname(edits), { recursive: true, force: true }); throw new Error('صاحب الملف منع طباعته. لطباعته يلزم فتحه بكلمة سر المالك'); } await save({}, { edits, out }); return out; },
   peclose(src) { for (const [k, d] of docs) if (k === src || k.startsWith(src + '\u0000')) { try { d.doc.destroy(); d.rd?.destroy(); } catch {} docs.delete(k); } }
 };
 // edits: { src, pw, pages: [{ i, rot, del, items: [...] }], blank: [index...], fields: { name: value } }; every coordinate is in PDF points from the page's top left
@@ -185,6 +188,6 @@ export async function save(job, o) {
     if (!list.length) throw new Error('لا يمكن حذف كل الصفحات'); if (list.length !== doc.countPages() || list.some((v, k) => v !== k)) { // moved one by one: the ready-made way loses the form's boxes
       const all = Array.from({ length: doc.countPages() }, (_, i) => doc.findPage(i)); for (const o of all) for (const k of ['Resources', 'MediaBox', 'CropBox', 'Rotate']) { if (at(o, k)) continue; const h = holder(o, k); if (h) o.put(k, h.get(k)); }
       const refs = list.map(i => all[i]), total = all.length; refs.forEach(o => doc.insertPage(-1, o)); for (let i = 0; i < total; i++) doc.deletePage(0); }
-    const out = Buffer.from(doc.saveToBuffer('garbage=compact,compress=yes,compress-images=yes').asUint8Array?.() ?? doc.saveToBuffer('garbage=compact,compress=yes,compress-images=yes')), f = free(job.dir, job.name + ' - معدل', 'pdf'); fs.writeFileSync(f, out, { flag: 'wx' }); return f;
+    const out = Buffer.from(doc.saveToBuffer('garbage=compact,compress=yes,compress-images=yes').asUint8Array?.() ?? doc.saveToBuffer('garbage=compact,compress=yes,compress-images=yes')), f = o.out || free(job.dir, job.name + ' - معدل', 'pdf'); fs.writeFileSync(f, out, { flag: 'wx' }); return f;
   } finally { words?.destroy?.(); doc.destroy?.(); fs.rmSync(path.dirname(o.edits), { recursive: true, force: true }); }
 }

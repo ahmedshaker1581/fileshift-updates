@@ -104,11 +104,7 @@ async function write(w, o, bytes, q = {}) { const data = Buffer.from(bytes), use
   catch (x) { o.want = 0; X.log('office save', x.code || '', x.message); return end({ error: x.code === 'ENOSPC' ? T('لا توجد مساحة كافية على القرص') : T('تعذّر الحفظ في هذا المكان') }); } }
 const hold = (o, e, data) => { fs.mkdirSync(rec(), { recursive: true }); const f = path.join(rec(), `${Date.now()}-${o.name.replace(/\.[^.]+$/, '')}.${e}`); fs.writeFileSync(f, data); return f; };
 
-async function print(w, name, bytes) { const d = fs.mkdtempSync(path.join(app.getPath('temp'), 'fs-print-')), f = path.join(d, 'p.pdf'); fs.writeFileSync(f, Buffer.from(bytes)); let pw;
-  try { const pg = await X.rpc('prints', f, d), [a, b] = pg[0].size; fs.writeFileSync(path.join(d, 'p.html'), `<!doctype html><meta charset="utf-8"><style>@page{margin:0;size:${a}pt ${b}pt}body{margin:0}img{display:block;width:100vw;height:99.9vh;object-fit:contain;break-after:page}img:last-child{break-after:auto}</style>${pg.map(p => `<img src="${path.basename(p.path)}">`).join('')}`);
-    pw = new BrowserWindow({ show: false, parent: w, webPreferences: { sandbox: true } }); await pw.loadFile(path.join(d, 'p.html')); await pw.webContents.executeJavaScript('Promise.all([...document.images].map(i=>i.decode()))');
-    return await new Promise(ok => pw.webContents.print({ printBackground: true, margins: { marginType: 'none' }, landscape: a > b }, (done, why) => ok(done || /cancel/i.test(why || '') ? { printed: !!done } : { error: why || 'print' }))); }
-  catch (e) { X.log('office print', e.message); return { error: e.message }; } finally { try { pw?.destroy(); } catch {} fs.rmSync(d, { recursive: true, force: true }); } }
+async function print(w, name, bytes) { const f = path.join(app.getPath('temp'), `fs-print-${process.pid}-${Date.now()}.pdf`); try { fs.writeFileSync(f, Buffer.from(bytes)); return await require('./print.cjs').printPdf(w, f, X); } finally { fs.rmSync(f, { force: true }); } }
 
 function start(x) { X = x; const me = e => { const w = BrowserWindow.fromWebContents(e.sender), o = wins.get(w); return o && e.senderFrame === e.sender.mainFrame ? [w, o] : [null, null]; }, on = (n, f) => ipcMain.handle('of-' + n, async (e, ...a) => { const [w, o] = me(e); return o && f(w, o, ...a); });
   const sf = () => path.join(base(), 'state.json'), state = () => { try { return JSON.parse(fs.readFileSync(sf(), 'utf8')); } catch { return {}; } };

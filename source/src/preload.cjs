@@ -11,5 +11,5 @@ contextBridge.exposeInMainWorld('api', {
   toShelf: t => r.send('to-shelf', t), model: () => r.invoke('model'),
   mt: (c, ...a) => r.invoke('mt-' + c, ...a), pe: (c, ...a) => r.invoke('pe-' + c, ...a), of: (c, ...a) => r.invoke('of-' + c, ...a), ofm: (c, ...a) => r.invoke('ofm-' + c, ...a),
   pwInit: () => r.invoke('pw-init'), pwSet: v => r.invoke('pw-set', v),
-  on: (c, f) => { if (['job', 'files', 'wheel', 'hover', 'hud', 'warm', 'shelf', 'shelfpin', 'shelfauto', 'model', 'mtjob', 'mtcap', 'pejob', 'live', 'tr', 'hist', 'reqp', 'upd', 'goto', 'more', 'cfg', 'of', 'ofr'].includes(c)) r.on(c, (_, a) => f(a)); }
+  on: (c, f) => { if (['job', 'files', 'wheel', 'hover', 'hud', 'warm', 'shelf', 'shelfpin', 'shelfauto', 'model', 'mtjob', 'mtcap', 'pejob', 'peprint', 'live', 'tr', 'hist', 'reqp', 'upd', 'goto', 'more', 'cfg', 'of', 'ofr'].includes(c)) r.on(c, (_, a) => f(a)); }
 });

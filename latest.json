@@ -1,25 +1,23 @@
 {
-  "version": "2.0.9",
+  "version": "2.0.10",
   "shell": "1.8.0",
   "notes": [
-    "تحميل نماذج الترجمة والكلام وإزالة الخلفية يكمل من حيث توقف، ويعيد المحاولة تلقائيًا عند انقطاع الاتصال",
-    "عند تعذّر التحميل تظهر لك المشكلة بوضوح: الاتصال، أو موقع محجوب، أو مساحة القرص، أو برنامج حماية",
-    "التحميل يستخدم إعدادات الاتصال وشهادات الأمان الموجودة على جهازك",
-    "تفاصيل المشكلة تُكتب دائمًا في سجل المشاكل"
+    "محرر PDF: زر «طباعة»، واختصار Ctrl+P أو ⌘P",
+    "تُطبع الصفحات بتعديلاتك كما تراها، حتى قبل حفظها",
+    "الصفحات العرضية وسط صفحات طولية تملأ الورقة عند الطباعة، في محرر PDF ومحرر المستندات"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-2.0.9.tar.gz",
-    "sha256": "043058900b774fd26d81a1a66deeac463f0500d97b4388912925f9962cd0f100",
-    "size": 9604377
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-2.0.10.tar.gz",
+    "sha256": "6392afdc2998384eeac2b596c908ca9f1f5617c53c12eb32873e0f2e9215a141",
+    "size": 9607925
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
     "mac": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest"
   },
   "notes_en": [
-    "Downloads of the translation, speech and background models resume where they stopped and retry automatically if the connection drops",
-    "If a download fails, FileShift now tells you why: no connection, a blocked site, disk space or security software",
-    "Downloads use your computer's own proxy settings and security certificates",
-    "The details are always written to the diagnostic log"
+    "PDF editor: a Print button, with Ctrl+P or ⌘P as the shortcut",
+    "Pages print with your changes exactly as you see them, even before you save",
+    "Landscape pages among portrait ones now fill the sheet when printed, in the PDF and document editors"
   ]
 }

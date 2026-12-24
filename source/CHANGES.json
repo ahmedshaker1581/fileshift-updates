@@ -1,16 +1,14 @@
 {
-  "version": "2.0.9",
+  "version": "2.0.10",
   "date": "2026-12-24",
   "notes": [
-    "تحميل نماذج الترجمة والكلام وإزالة الخلفية يكمل من حيث توقف، ويعيد المحاولة تلقائيًا عند انقطاع الاتصال",
-    "عند تعذّر التحميل تظهر لك المشكلة بوضوح: الاتصال، أو موقع محجوب، أو مساحة القرص، أو برنامج حماية",
-    "التحميل يستخدم إعدادات الاتصال وشهادات الأمان الموجودة على جهازك",
-    "تفاصيل المشكلة تُكتب دائمًا في سجل المشاكل"
+    "محرر PDF: زر «طباعة»، واختصار Ctrl+P أو ⌘P",
+    "تُطبع الصفحات بتعديلاتك كما تراها، حتى قبل حفظها",
+    "الصفحات العرضية وسط صفحات طولية تملأ الورقة عند الطباعة، في محرر PDF ومحرر المستندات"
   ],
   "notes_en": [
-    "Downloads of the translation, speech and background models resume where they stopped and retry automatically if the connection drops",
-    "If a download fails, FileShift now tells you why: no connection, a blocked site, disk space or security software",
-    "Downloads use your computer's own proxy settings and security certificates",
-    "The details are always written to the diagnostic log"
+    "PDF editor: a Print button, with Ctrl+P or ⌘P as the shortcut",
+    "Pages print with your changes exactly as you see them, even before you save",
+    "Landscape pages among portrait ones now fill the sheet when printed, in the PDF and document editors"
   ]
 }

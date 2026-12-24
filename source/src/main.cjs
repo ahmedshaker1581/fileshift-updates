@@ -417,11 +417,14 @@ ipcMain.handle('pe-page', async (e, i, s, gone, mv) => { const f = peFile(e); if
 ipcMain.handle('pe-img', async e => { if (!peFile(e)) return; const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender), { properties: ['openFile'], filters: [{ name: 'صور', extensions: F.KIND.image.split(' ') }] }); if (r.canceled) return; let p = r.filePaths[0];
   if (!IMG_OK.has(F.extOf(p))) p = (await rpc('image', p)).path; const ext = F.extOf(p), mime = ext === 'jpg' || ext === 'jpeg' || ext === 'jfif' ? 'image/jpeg' : ext === 'svg' ? 'image/svg+xml' : 'image/' + ext; return 'data:' + mime + ';base64,' + fs.readFileSync(p).toString('base64'); });
 ipcMain.handle('pe-calc', async (e, q) => { if (!peFile(e)) return; try { const o = await require('./pdfcalc.cjs')(q); if (o.errs?.length) log('form scripts', o.errs.slice(0, 5).join(' | ')); return o; } catch (x) { log('form scripts', x.message); return { e: x.message }; } });
-ipcMain.handle('pe-save', async (e, ed, pngs) => { const f = peFile(e); if (!f) return; const d = path.join(app.getPath('temp'), `fs-pe-${process.pid}-${Date.now()}`); fs.mkdirSync(d, { recursive: true }); let k = 0;
+async function peEdits(f, ed, pngs) { const d = path.join(app.getPath('temp'), `fs-pe-${process.pid}-${Date.now()}`); fs.mkdirSync(d, { recursive: true }); let k = 0;
   for (const pg of ed.pages || []) for (const it of pg.items || []) if (it.png != null) { const p = path.join(d, `i${k++}.png`); fs.writeFileSync(p, Buffer.from(pngs[it.png])); it.png = p; }
   const tx = (ed.pages || []).flatMap(p => p.items || []).filter(i => i.txt); if (tx.length) try { ed.words = await require('./pdftext.cjs')(tx, d); } catch (x) { log('pdf words', x.message); /* the picture of the words is used instead */ }
-  ed.src = f; ed.pw = pws[f]; const ef = path.join(d, 'e.json'); fs.writeFileSync(ef, JSON.stringify(ed));
+  ed.src = f; ed.pw = pws[f]; const ef = path.join(d, 'e.json'); fs.writeFileSync(ef, JSON.stringify(ed)); return ef; }
+ipcMain.handle('pe-save', async (e, ed, pngs) => { const f = peFile(e); if (!f) return; const ef = await peEdits(f, ed, pngs);
   const j = { id: ++seq, state: 'wait', to: 'e:pdfedit', quick: false, opts: { edits: ef }, src: f, name: path.basename(f), kind: 'pdf', outDir: cfg.outDir && fs.existsSync(cfg.outDir) ? cfg.outDir : null }; jobs.push(j); enrol(j); push(j); next(); return j.id; });
+ipcMain.handle('pe-print', async (e, ed, pngs) => { const f = peFile(e), w = BrowserWindow.fromWebContents(e.sender); if (!f) return; const t = path.join(app.getPath('temp'), `fs-pep-${process.pid}-${Date.now()}.pdf`);
+  try { await rpc('peprint', await peEdits(f, ed, pngs), t); return await require('./print.cjs').printPdf(w, t, { rpc, log }, () => send(w, 'peprint')); } catch (x) { log('pdf print', x.message); return { error: x.message, say: !!x.say || /طباعته/.test(x.message) }; } finally { fs.rmSync(t, { force: true }); } });
 ipcMain.handle('pe-reveal', (e, p) => { if (peFile(e) && p) shell.showItemInFolder(p); });
 
 // ---------- watched folders ----------
