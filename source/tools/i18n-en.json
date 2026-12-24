@@ -1492,5 +1492,17 @@
 "PDF إلى HTML": "PDF to HTML",
 "أو اسحب أي ملف من المجلد واضغط": "Or drag a file from its folder and hold",
 "أسفل كل أداة وصف لعملها. اختر أداة ثم الملف، أو اسحب الملف من المجلد واضغط": "Choose a tool, then a file. Or drag a file from its folder and hold",
-"ليعمل السحب من المجلد مباشرة": "So you can drag files from any folder at any time"
+"ليعمل السحب من المجلد مباشرة": "So you can drag files from any folder at any time",
+"لا يوجد اتصال بالإنترنت على هذا الجهاز": "This computer isn't connected to the internet",
+"برنامج حماية أو الشبكة يمنع الاتصال الآمن بموقع التنزيل": "Security software or your network is blocking the secure connection to the download site",
+"لا يوجد إذن بالكتابة في مجلد البرنامج، وقد يكون السبب برنامج حماية": "FileShift can't write to its data folder. Security software may be blocking it.",
+"الاتصال ضعيف وانقطع أكثر من مرة. اضغط مرة أخرى وسيكمل من حيث توقف": "The connection is unstable and dropped several times. Try again to resume where it left off.",
+"موقع التنزيل محجوب أو لا يستجيب على هذه الشبكة (${h}). جرّب شبكة أخرى": "The download site (${h}) is blocked or not responding on this network. Try a different network.",
+"رفض موقع التنزيل الطلب (${n}). حاول بعد قليل": "The download site refused the request (${n}). Try again later.",
+"لا توجد مساحة كافية على القرص. المطلوب ${gb} جيجابايت": "There isn't enough disk space. ${gb} GB is needed.",
+"تم تحميل النموذج لكن تعذّر تشغيله على هذا الجهاز. أغلق البرامج المفتوحة ثم حاول مرة أخرى": "The model was downloaded but couldn't start on this computer. Close other apps and try again.",
+"تعذّر تحميل نموذج الترجمة": "Couldn't download the translation model",
+"تعذّر تحميل نموذج إزالة الخلفية": "Couldn't download the background removal model",
+"تعذّر التحميل، حاول مرة أخرى": "Download failed. Please try again.",
+"الذاكرة المتاحة لا تكفي للترجمة. أغلق البرامج المفتوحة ثم حاول مرة أخرى": "There isn't enough free memory to translate. Close other apps and try again."
 }

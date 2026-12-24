@@ -1,31 +1,25 @@
 {
-  "version": "2.0.8",
+  "version": "2.0.9",
   "shell": "1.8.0",
   "notes": [
-    "إصلاح توقف الحافظة وصفحة المستندات عن الاستجابة عند استخدام الواجهة الإنجليزية مع ملفات أسماؤها عربية",
-    "مراجعة كاملة للنصوص: إنجليزية احترافية وعربية فصحى في جميع الشاشات",
-    "أسماء الملفات والنصوص المنسوخة تظهر كما هي ولا تُترجم",
-    "على ويندوز: إنشاء ملفات 7Z وTAR وفكها مع الأسماء العربية",
-    "تحويل ملف PDF متعدد الصفحات إلى WEBP",
-    "عدم توقف التحويل إلى صيغ OpenDocument لفترة طويلة",
-    "شاشة المونتاج تناسب الشاشات الصغيرة، ولا يختفي زر «تصدير الفيديو»"
+    "تحميل نماذج الترجمة والكلام وإزالة الخلفية يكمل من حيث توقف، ويعيد المحاولة تلقائيًا عند انقطاع الاتصال",
+    "عند تعذّر التحميل تظهر لك المشكلة بوضوح: الاتصال، أو موقع محجوب، أو مساحة القرص، أو برنامج حماية",
+    "التحميل يستخدم إعدادات الاتصال وشهادات الأمان الموجودة على جهازك",
+    "تفاصيل المشكلة تُكتب دائمًا في سجل المشاكل"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-2.0.8.tar.gz",
-    "sha256": "f144c780c5c547da7a4b9aea278a43b500df591001d48eeebe9955ed372b2653",
-    "size": 9601889
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-2.0.9.tar.gz",
+    "sha256": "043058900b774fd26d81a1a66deeac463f0500d97b4388912925f9962cd0f100",
+    "size": 9604377
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
     "mac": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest"
   },
   "notes_en": [
-    "Fixed: the clipboard and the Documents page stopped responding in English when a file had an Arabic name",
-    "All text reviewed: clear, professional English and Modern Standard Arabic on every screen",
-    "File names and copied text are shown as they are, never translated",
-    "Windows: create and extract 7Z and TAR archives with Arabic file names",
-    "Convert PDFs with several pages to WEBP",
-    "Converting to OpenDocument formats no longer stalls for minutes",
-    "The video editor fits small screens, and “Export video” is always visible"
+    "Downloads of the translation, speech and background models resume where they stopped and retry automatically if the connection drops",
+    "If a download fails, FileShift now tells you why: no connection, a blocked site, disk space or security software",
+    "Downloads use your computer's own proxy settings and security certificates",
+    "The details are always written to the diagnostic log"
   ]
 }

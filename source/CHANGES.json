@@ -1,22 +1,16 @@
 {
-  "version": "2.0.8",
+  "version": "2.0.9",
   "date": "2026-12-24",
   "notes": [
-    "إصلاح توقف الحافظة وصفحة المستندات عن الاستجابة عند استخدام الواجهة الإنجليزية مع ملفات أسماؤها عربية",
-    "مراجعة كاملة للنصوص: إنجليزية احترافية وعربية فصحى في جميع الشاشات",
-    "أسماء الملفات والنصوص المنسوخة تظهر كما هي ولا تُترجم",
-    "على ويندوز: إنشاء ملفات 7Z وTAR وفكها مع الأسماء العربية",
-    "تحويل ملف PDF متعدد الصفحات إلى WEBP",
-    "عدم توقف التحويل إلى صيغ OpenDocument لفترة طويلة",
-    "شاشة المونتاج تناسب الشاشات الصغيرة، ولا يختفي زر «تصدير الفيديو»"
+    "تحميل نماذج الترجمة والكلام وإزالة الخلفية يكمل من حيث توقف، ويعيد المحاولة تلقائيًا عند انقطاع الاتصال",
+    "عند تعذّر التحميل تظهر لك المشكلة بوضوح: الاتصال، أو موقع محجوب، أو مساحة القرص، أو برنامج حماية",
+    "التحميل يستخدم إعدادات الاتصال وشهادات الأمان الموجودة على جهازك",
+    "تفاصيل المشكلة تُكتب دائمًا في سجل المشاكل"
   ],
   "notes_en": [
-    "Fixed: the clipboard and the Documents page stopped responding in English when a file had an Arabic name",
-    "All text reviewed: clear, professional English and Modern Standard Arabic on every screen",
-    "File names and copied text are shown as they are, never translated",
-    "Windows: create and extract 7Z and TAR archives with Arabic file names",
-    "Convert PDFs with several pages to WEBP",
-    "Converting to OpenDocument formats no longer stalls for minutes",
-    "The video editor fits small screens, and “Export video” is always visible"
+    "Downloads of the translation, speech and background models resume where they stopped and retry automatically if the connection drops",
+    "If a download fails, FileShift now tells you why: no connection, a blocked site, disk space or security software",
+    "Downloads use your computer's own proxy settings and security certificates",
+    "The details are always written to the diagnostic log"
   ]
 }

@@ -19,25 +19,11 @@ export function getModel(k, progress = () => {}) {
   return getting[k].p;
 }
 const download = (k, tell) => fetchTo(URL(k), modelPath(k), tell);
-async function fetchTo(url, dest, tell) {
-  fs.mkdirSync(DIR(), { recursive: true }); const part = dest + '.part';
-  let have = 0; try { have = fs.statSync(part).size; } catch {}
-  let r;
-  for (let i = 0; ; i++) {
-    try { r = await fetch(url, { headers: have ? { Range: `bytes=${have}-` } : {}, redirect: 'follow' }); if (r.status === 416) { have = 0; fs.rmSync(part, { force: true }); continue; } if (!r.ok) throw new Error('HTTP ' + r.status); break; }
-    catch (e) { if (i >= 2) throw new Error('تعذّر تحميل نموذج تحويل الصوت، تأكد من الاتصال بالإنترنت وحاول مرة أخرى'); await new Promise(ok => setTimeout(ok, 2000)); }
-  }
-  if (r.status !== 206) have = 0;
-  const total = have + +(r.headers.get('content-length') || 0), sha = (r.headers.get('x-linked-etag') || '').replace(/"/g, '');
-  const out = fs.createWriteStream(part, { flags: have ? 'a' : 'w' }); let got = have, last = 0;
-  try {
-    for await (const c of r.body) { if (!out.write(c)) await new Promise(ok => out.once('drain', ok)); got += c.length; const n = Date.now(); if (n - last > 300 && total) { last = n; tell(got / total, `جارٍ تحميل نموذج تحويل الصوت للمرة الأولى ${Math.floor(got / total * 100)}% (${Math.round(got / 1e6)} من ${Math.round(total / 1e6)} ميجابايت)`); } }
-  } finally { await new Promise(ok => out.end(ok)); }
-  if (total && got !== total) throw new Error('توقف التحميل في المنتصف، حاول مرة أخرى وسيكمل من حيث توقف');
-  tell(1, 'جارٍ التحقق من النموذج');
-  if (/^[0-9a-f]{64}$/.test(sha)) { const h = crypto.createHash('sha256'); for await (const c of fs.createReadStream(part)) h.update(c); if (h.digest('hex') !== sha) { fs.rmSync(part, { force: true }); throw new Error('النموذج المحمَّل تالف، حاول مرة أخرى'); } }
-  fs.renameSync(part, dest); return dest;
-}
+// the main process does the downloading (see download.cjs); on its own, as in tests, this does it here
+const dls = new Map(); let dlN = 0;
+process.on('message', m => { const d = dls.get(m?.dl); if (!d) return; if (m.p !== undefined) return d.tell(m.p, m.got, m.total); dls.delete(m.dl); m.e ? d.no(new Error(m.e)) : d.ok(); });
+const grab = (url, dest, tell = () => {}) => process.send && process.env.FS_MODELS ? new Promise((ok, no) => { const id = ++dlN; dls.set(id, { ok, no, tell }); process.send({ dl: id, url, dest }); }) : require('./download.cjs').download(url, dest, { tell });
+async function fetchTo(url, dest, tell) { await grab(url, dest, (p, got, total) => tell(p, `جارٍ تحميل نموذج تحويل الصوت للمرة الأولى ${Math.floor(got / total * 100)}% (${Math.round(got / 1e6)} من ${Math.round(total / 1e6)} ميجابايت)`)); return dest; }
 
 // ---------- the engine: loaded once, let go after 10 idle minutes ----------
 let ctx = null, ctxKind = null, ctxDev = null, idle, lock = Promise.resolve(), cur = null;
@@ -173,7 +159,7 @@ const hyF = f => path.join(DIR(), f), hyLib = n => process.env.FS_HYLIB || hyF(`
 let gettingHy = null;
 export const getHy = progress => gettingHy ||= (async () => {
   if (!LIBS.length) throw new Error('هذا النموذج لا يعمل على هذا الجهاز'); fs.mkdirSync(DIR(), { recursive: true });
-  for (const [n, sum] of LIBS) { if (fs.existsSync(hyLib(n))) continue; let b; try { const r = await fetch(`https://registry.npmjs.org/@fugood/node-llama-${n}/-/node-llama-${n}-${LV}.tgz`); if (!r.ok) throw new Error('HTTP ' + r.status); b = Buffer.from(await r.arrayBuffer()); } catch (e) { console.error('translation engine', e?.message); throw new Error('تعذّر التحميل، تأكد من الاتصال بالإنترنت'); }
+  for (const [n, sum] of LIBS) { if (fs.existsSync(hyLib(n))) continue; const z = hyF(`hy-${n}.tgz`); await grab(`https://registry.npmjs.org/@fugood/node-llama-${n}/-/node-llama-${n}-${LV}.tgz`, z); const b = fs.readFileSync(z); fs.rmSync(z, { force: true });
     if (crypto.createHash('sha512').update(b).digest('base64') !== sum) throw new Error('النموذج المحمَّل تالف، حاول مرة أخرى');
     const t = zlib.gunzipSync(b); let at = 0, got = null; while (at + 512 <= t.length && t[at]) { const name = t.toString('utf8', at, at + 100).replace(/\0.*$/s, ''), size = parseInt(t.toString('ascii', at + 124, at + 136), 8) || 0; if (name === 'package/index.node') got = t.subarray(at + 512, at + 512 + size); at += 512 + Math.ceil(size / 512) * 512; }
     if (!got) throw new Error('النموذج المحمَّل تالف، حاول مرة أخرى'); fs.writeFileSync(hyLib(n) + '.part', got, { mode: 0o755 }); fs.renameSync(hyLib(n) + '.part', hyLib(n)); }
