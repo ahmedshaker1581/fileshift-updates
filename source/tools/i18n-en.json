@@ -1472,5 +1472,6 @@
 "اسحب إلى هنا أي نص أو ملف من أي برنامج، أو انسخ النص واضغط هنا ثم الصقه": "Drag any text or file here from any program, or copy text, click here and paste it",
 "جولة في البرنامج": "Tour of the app",
 "شرح خطوة بخطوة: السحب والاختصارات وكل صفحة": "Step by step: dragging, shortcuts and every page",
-"ابدأ الجولة": "Start the tour"
+"ابدأ الجولة": "Start the tour",
+"⌘ أو Shift مع الضغط لتحديد صفحات كثيرة": "⌘ or Shift + click to select many pages"
 }

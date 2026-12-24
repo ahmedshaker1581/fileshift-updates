@@ -1,14 +1,10 @@
 {
-  "version": "2.0.4",
+  "version": "2.0.5",
   "date": "2026-12-24",
   "notes": [
-    "جولة تعليمية تشرح البرنامج خطوة بخطوة: السحب والعجلات وكل صفحة وضبط الاختصارات. تفتح وحدها مرة واحدة، وتجدها بعد ذلك في «عن البرنامج»",
-    "الحافظة: مع تشغيل «حفظ كل ما أنسخه»، تظهر وحدها أول ما تنسخ أي نص من أي برنامج",
-    "الحافظة: إزالة زر «لصق النص»، واللصق بـ Ctrl+V أو ⌘V وأنت واقف عليها، من غير تكرار"
+    "كل جهاز يعرض اختصاراته فقط: أزرار الويندوز على الويندوز، وأزرار الماك على الماك، في الجولة وكل الصفحات"
   ],
   "notes_en": [
-    "A guided tour of the whole app: dragging, the wheels, every page and setting your shortcuts. It opens by itself once, and stays in About",
-    "Clipboard: with “Save all I copy” on, it comes up by itself as soon as you copy text in any program",
-    "Clipboard: the “Paste text” button is gone; press Ctrl+V or ⌘V on it instead, with no duplicates"
+    "Each computer shows only its own shortcuts, in the tour and on every page: Windows keys on Windows, Mac keys on the Mac"
   ]
 }
