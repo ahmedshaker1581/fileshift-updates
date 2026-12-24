@@ -1,25 +1,23 @@
 {
-  "version": "2.0.3",
+  "version": "2.0.4",
   "shell": "1.8.0",
   "notes": [
-    "صفحات PDF: تحديد صفحات كثيرة بسحب الماوس، أو Ctrl وShift مع الضغط، أو Ctrl+A للكل",
-    "ترتيب الصفحات: تحريك الصفحات المحددة أو تدويرها أو مسحها مرة واحدة، أو حفظها في ملف مستقل، مع زر تراجع",
-    "محرر PDF: تحديد أكثر من صفحة من القائمة الجانبية، وإصلاح التراجع بعد تدوير صفحة أو حذفها",
-    "الحافظة: «حفظ كل ما أنسخه» يجمع أي نص تنسخه من أي برنامج حتى وهي مقفولة، ويمكنك أيضًا سحب النص إليها أو لصقه"
+    "جولة تعليمية تشرح البرنامج خطوة بخطوة: السحب والعجلات وكل صفحة وضبط الاختصارات. تفتح وحدها مرة واحدة، وتجدها بعد ذلك في «عن البرنامج»",
+    "الحافظة: مع تشغيل «حفظ كل ما أنسخه»، تظهر وحدها أول ما تنسخ أي نص من أي برنامج",
+    "الحافظة: إزالة زر «لصق النص»، واللصق بـ Ctrl+V أو ⌘V وأنت واقف عليها، من غير تكرار"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-2.0.3.tar.gz",
-    "sha256": "e31f00fb1126fd6d522b7c33005919c652af7aa1a38cd3acbbc52b7047b4f9c5",
-    "size": 8889167
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-2.0.4.tar.gz",
+    "sha256": "eeeeed2006c079a11c4601b5ca36a0cd6ac645dcf3b4a5b4baee443d3c42e79d",
+    "size": 8899122
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
     "mac": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest"
   },
   "notes_en": [
-    "PDF pages: select many by dragging the mouse, with Ctrl or Shift + click, or Ctrl+A for all",
-    "Arrange pages: move, rotate or delete the selected pages together, or save them to their own file, with undo",
-    "PDF editor: select several pages in the side list; undo now works after rotating or deleting a page",
-    "Clipboard: “Save all I copy” collects any text you copy in any program, even while it's closed; you can also drag or paste text into it"
+    "A guided tour of the whole app: dragging, the wheels, every page and setting your shortcuts. It opens by itself once, and stays in About",
+    "Clipboard: with “Save all I copy” on, it comes up by itself as soon as you copy text in any program",
+    "Clipboard: the “Paste text” button is gone; press Ctrl+V or ⌘V on it instead, with no duplicates"
   ]
 }

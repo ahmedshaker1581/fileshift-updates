@@ -1465,12 +1465,12 @@
 "${n} من ${l.length} صفحة. اسحب أي واحدة منها فتتحرك كلها معًا": "${n} of ${l.length} pages. Drag any of them and they all move together",
 "المحدد: ${pk.size}": "Selected: ${pk.size}",
 "Ctrl أو Shift مع الضغط لتحديد صفحات كثيرة": "Ctrl or Shift + click to select many pages",
-"لصق النص": "Paste text",
-"يضيف آخر نص نسخته من أي برنامج": "Adds the last text you copied in any program",
-"لا يوجد نص منسوخ": "No text copied",
 "حفظ كل ما أنسخه": "Save all I copy",
-"اسحب إلى هنا أي نص أو ملف من أي برنامج، أو انسخ النص واضغط «لصق النص»": "Drag any text or file here from any program, or copy text and press “Paste text”",
 " - صفحات محددة": " - selected pages",
-"أي نص تنسخه من أي برنامج يُضاف هنا وحده، حتى والحافظة مقفولة. آخر 100 نص": "Any text you copy in any program is added here by itself, even with this clipboard closed. The last 100 texts",
-"تأكيد المسح؟": "Really clear?"
+"تأكيد المسح؟": "Really clear?",
+"أي نص تنسخه من أي برنامج يُضاف هنا وحده، وتظهر الحافظة لو كانت مقفولة. آخر 100 نص": "Any text you copy in any program is added here by itself, and this clipboard comes up if it was closed. The last 100 texts",
+"اسحب إلى هنا أي نص أو ملف من أي برنامج، أو انسخ النص واضغط هنا ثم الصقه": "Drag any text or file here from any program, or copy text, click here and paste it",
+"جولة في البرنامج": "Tour of the app",
+"شرح خطوة بخطوة: السحب والاختصارات وكل صفحة": "Step by step: dragging, shortcuts and every page",
+"ابدأ الجولة": "Start the tour"
 }
