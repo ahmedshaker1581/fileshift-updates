@@ -1,0 +1,52 @@
+# Tries FileShift on a real Windows and a real Mac before an update is published.
+# It runs only when the «test» branch is pushed, or by hand from the Actions page. It never publishes anything.
+name: Test on Windows and Mac
+on:
+  push:
+    branches: [test]
+  workflow_dispatch:
+permissions:
+  contents: write # only to save the results on the branches test-results-win and test-results-mac
+concurrency:
+  group: test
+  cancel-in-progress: true
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, id: win, file: '*.exe' }
+          - { os: macos-latest, id: mac, file: '*Mac*.zip' }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            code
+            test
+      - name: Download FileShift from the release page
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download --repo "$GITHUB_REPOSITORY" --pattern '${{ matrix.file }}' --dir dl
+      - name: A bigger screen (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
+        continue-on-error: true
+      - name: Install, update and try it
+        shell: bash
+        env:
+          OUT: out
+        run: node test/run.mjs
+      - name: Save the results
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p out && cd out && echo "$GITHUB_SHA" > commit.txt
+          git init -q && git checkout -q -b r && git add -A
+          git -c user.name=test -c user.email=test@users.noreply.github.com commit -qm "results"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" r:test-results-${{ matrix.id }}
