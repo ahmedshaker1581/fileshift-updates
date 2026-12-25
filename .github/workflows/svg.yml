@@ -1,0 +1,9 @@
+name: SVG lab
+on:
+  push:
+    branches: [svg-lab]
+concurrency: { group: svg-lab, cancel-in-progress: true }
+jobs:
+  stop:
+    runs-on: ubuntu-latest
+    steps: [{ run: "echo stopped" }]
