@@ -1,23 +1,23 @@
 {
-  "version": "2.0.10",
+  "version": "2.0.11",
   "shell": "1.8.0",
   "notes": [
-    "محرر PDF: زر «طباعة»، واختصار Ctrl+P أو ⌘P",
-    "تُطبع الصفحات بتعديلاتك كما تراها، حتى قبل حفظها",
-    "الصفحات العرضية وسط صفحات طولية تملأ الورقة عند الطباعة، في محرر PDF ومحرر المستندات"
+    "إصلاح: كان البرنامج لا يُغلق عند التحديث إذا كان هناك مستند لم يُحفظ. يظهر السؤال الآن أمامك وفيه اسم الملف",
+    "إصلاح في الماك: المستند المفتوح بملء الشاشة لا يختفي عند إغلاق نافذة البرنامج الرئيسية",
+    "إصلاح في الماك: نافذة الطباعة تفتح حتى لو لم تُضَف طابعة إلى الجهاز"
   ],
   "code": {
-    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-2.0.10.tar.gz",
-    "sha256": "6392afdc2998384eeac2b596c908ca9f1f5617c53c12eb32873e0f2e9215a141",
-    "size": 9607925
+    "url": "https://raw.githubusercontent.com/ahmedshaker1581/fileshift-updates/main/code/fileshift-2.0.11.tar.gz",
+    "sha256": "916f6fd88e481fcb1eda47b7f3179e49ad3b45ab8a9b2296e195c7c33406d641",
+    "size": 9608642
   },
   "full": {
     "win": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest",
     "mac": "https://github.com/ahmedshaker1581/fileshift-updates/releases/latest"
   },
   "notes_en": [
-    "PDF editor: a Print button, with Ctrl+P or ⌘P as the shortcut",
-    "Pages print with your changes exactly as you see them, even before you save",
-    "Landscape pages among portrait ones now fill the sheet when printed, in the PDF and document editors"
+    "Fixed: the app didn't close to update while a document had unsaved changes. The question now appears in front of you and names the file",
+    "Fixed on Mac: a full-screen document no longer disappears when you close the main window",
+    "Fixed on Mac: the print window now opens even if no printer has been added"
   ]
 }

@@ -1511,5 +1511,9 @@
 "جارٍ تجهيز الطباعة…": "Preparing to print…",
 "تعذّرت الطباعة": "Couldn't print",
 "تأكد من توصيل الطابعة ومن إضافتها في إعدادات الجهاز، ثم حاول مرة أخرى.": "Make sure the printer is connected and added in your computer's settings, then try again.",
-"صاحب الملف منع طباعته. لطباعته يلزم فتحه بكلمة سر المالك": "The file's owner has blocked printing. To print it, open it with the owner password."
+"صاحب الملف منع طباعته. لطباعته يلزم فتحه بكلمة سر المالك": "The file's owner has blocked printing. To print it, open it with the owner password.",
+"حفظ وتحديث": "Save and update",
+"تحديث بدون حفظ": "Update without saving",
+"حفظ وإنهاء": "Save and quit",
+"إنهاء بدون حفظ": "Quit without saving"
 }
