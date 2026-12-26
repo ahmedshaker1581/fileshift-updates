@@ -1,0 +1,552 @@
+{
+ "version": "2.0.12",
+ "platform": "win32",
+ "done": true,
+ "tests": [
+  {
+   "name": "make files",
+   "ok": true,
+   "info": "",
+   "ms": 735
+  },
+  {
+   "name": "make a PDF",
+   "ok": true,
+   "info": "",
+   "ms": 3170
+  },
+  {
+   "name": "buttons: main, home",
+   "ok": true,
+   "info": "8 buttons",
+   "ms": 3117
+  },
+  {
+   "name": "English: Arabic left in main docs",
+   "ok": false,
+   "info": "fs تجربة 3cnb0x | fs تجربة Jjui5G",
+   "ms": 0
+  },
+  {
+   "name": "buttons: main, docs",
+   "ok": true,
+   "info": "9 buttons",
+   "ms": 1860
+  },
+  {
+   "name": "buttons: main, tools",
+   "ok": true,
+   "info": "121 buttons",
+   "ms": 18142
+  },
+  {
+   "name": "buttons: main, history",
+   "ok": true,
+   "info": "51 buttons",
+   "ms": 7934
+  },
+  {
+   "name": "buttons: main, reqs",
+   "ok": true,
+   "info": "7 buttons",
+   "ms": 1372
+  },
+  {
+   "name": "buttons: main, settings",
+   "ok": true,
+   "info": "19 buttons",
+   "ms": 3202
+  },
+  {
+   "name": "buttons: main, about",
+   "ok": true,
+   "info": "6 buttons",
+   "ms": 1234
+  },
+  {
+   "name": "buttons: tour",
+   "ok": true,
+   "info": "13 buttons",
+   "ms": 7342
+  },
+  {
+   "name": "window: pdfpages (pdf)",
+   "ok": true,
+   "info": "16 buttons",
+   "ms": 6604
+  },
+  {
+   "name": "window: pdfrange (pdf)",
+   "ok": true,
+   "info": "6 buttons",
+   "ms": 5110
+  },
+  {
+   "name": "window: pdfcrop (pdf)",
+   "ok": true,
+   "info": "5 buttons",
+   "ms": 5045
+  },
+  {
+   "name": "window: pdfnum (pdf)",
+   "ok": true,
+   "info": "16 buttons",
+   "ms": 6615
+  },
+  {
+   "name": "window: pdfwm (pdf)",
+   "ok": true,
+   "info": "12 buttons",
+   "ms": 5990
+  },
+  {
+   "name": "window: compress (pdf)",
+   "ok": true,
+   "info": "4 buttons",
+   "ms": 4790
+  },
+  {
+   "name": "window: pdfprotect (pdf)",
+   "ok": true,
+   "info": "6 buttons",
+   "ms": 5063
+  },
+  {
+   "name": "window: pdfredact (pdf)",
+   "ok": true,
+   "info": "6 buttons",
+   "ms": 5093
+  },
+  {
+   "name": "window: pdfcmp (pdf)",
+   "ok": true,
+   "info": "3 buttons",
+   "ms": 4650
+  },
+  {
+   "name": "window: meta (pdf)",
+   "ok": true,
+   "info": "5 buttons",
+   "ms": 4973
+  },
+  {
+   "name": "window: pdfmerge (pdf)",
+   "ok": true,
+   "info": "8 buttons",
+   "ms": 5379
+  },
+  {
+   "name": "window: edit (image)",
+   "ok": true,
+   "info": "16 buttons",
+   "ms": 6655
+  },
+  {
+   "name": "window: crop (image)",
+   "ok": true,
+   "info": "4 buttons",
+   "ms": 4848
+  },
+  {
+   "name": "window: annotate (image)",
+   "ok": true,
+   "info": "16 buttons",
+   "ms": 6590
+  },
+  {
+   "name": "window: erase (image)",
+   "ok": true,
+   "info": "7 buttons",
+   "ms": 5245
+  },
+  {
+   "name": "window: frame (image)",
+   "ok": true,
+   "info": "14 buttons",
+   "ms": 6398
+  },
+  {
+   "name": "window: redact (image)",
+   "ok": true,
+   "info": "7 buttons",
+   "ms": 5249
+  },
+  {
+   "name": "window: collage (image)",
+   "ok": true,
+   "info": "12 buttons",
+   "ms": 5993
+  },
+  {
+   "name": "window: vtrim (video)",
+   "ok": true,
+   "info": "9 buttons",
+   "ms": 5510
+  },
+  {
+   "name": "window: vsplit (video)",
+   "ok": true,
+   "info": "6 buttons",
+   "ms": 5062
+  },
+  {
+   "name": "window: vcrop (video)",
+   "ok": true,
+   "info": "6 buttons",
+   "ms": 5062
+  },
+  {
+   "name": "window: vspeed (video)",
+   "ok": true,
+   "info": "11 buttons",
+   "ms": 5795
+  },
+  {
+   "name": "window: verase (video)",
+   "ok": true,
+   "info": "9 buttons",
+   "ms": 5512
+  },
+  {
+   "name": "window: vredact (video)",
+   "ok": true,
+   "info": "9 buttons",
+   "ms": 5500
+  },
+  {
+   "name": "window: vframes (video)",
+   "ok": true,
+   "info": "6 buttons",
+   "ms": 5066
+  },
+  {
+   "name": "window: vjoin (video)",
+   "ok": true,
+   "info": "8 buttons",
+   "ms": 5368
+  },
+  {
+   "name": "window: atrim (audio)",
+   "ok": true,
+   "info": "10 buttons",
+   "ms": 5638
+  },
+  {
+   "name": "window: anorm (audio)",
+   "ok": true,
+   "info": "5 buttons",
+   "ms": 4913
+  },
+  {
+   "name": "window: achan (audio)",
+   "ok": true,
+   "info": "6 buttons",
+   "ms": 5098
+  },
+  {
+   "name": "window: ableep (audio)",
+   "ok": true,
+   "info": "7 buttons",
+   "ms": 5221
+  },
+  {
+   "name": "window: avis (audio)",
+   "ok": true,
+   "info": "10 buttons",
+   "ms": 5662
+  },
+  {
+   "name": "English: Arabic left in pdfedit",
+   "ok": false,
+   "info": "صفحات.pdf",
+   "ms": 0
+  },
+  {
+   "name": "window: PDF editor",
+   "ok": true,
+   "info": "22 buttons",
+   "ms": 8407
+  },
+  {
+   "name": "window: montage",
+   "ok": true,
+   "info": "20 buttons",
+   "ms": 9010
+  },
+  {
+   "name": "window: live translation",
+   "ok": true,
+   "info": "10 buttons + 10 buttons",
+   "ms": 7729
+  },
+  {
+   "name": "window: progress panel",
+   "ok": true,
+   "info": "1 buttons",
+   "ms": 820
+  },
+  {
+   "name": "clipboard: every button takes a press",
+   "ok": true,
+   "info": "19 buttons",
+   "ms": 5090
+  },
+  {
+   "name": "clipboard: X closes it (window not in focus)",
+   "ok": true,
+   "info": "",
+   "ms": 2227
+  },
+  {
+   "name": "clipboard: «save all I copy» switches on and off",
+   "ok": true,
+   "info": "",
+   "ms": 3876
+  },
+  {
+   "name": "clipboard: closed, then copying opens it, then its buttons work",
+   "ok": true,
+   "info": "",
+   "ms": 7309
+  }
+ ],
+ "buttons": {
+  "main home": {
+   "ok": 8,
+   "bad": []
+  },
+  "main docs": {
+   "ok": 9,
+   "bad": []
+  },
+  "main tools": {
+   "ok": 121,
+   "bad": []
+  },
+  "main history": {
+   "ok": 51,
+   "bad": []
+  },
+  "main reqs": {
+   "ok": 7,
+   "bad": []
+  },
+  "main settings": {
+   "ok": 19,
+   "bad": []
+  },
+  "main about": {
+   "ok": 6,
+   "bad": []
+  },
+  "tour": {
+   "ok": 13,
+   "bad": []
+  },
+  "pdfpages": {
+   "ok": 16,
+   "bad": []
+  },
+  "pdfrange": {
+   "ok": 6,
+   "bad": []
+  },
+  "pdfcrop": {
+   "ok": 5,
+   "bad": []
+  },
+  "pdfnum": {
+   "ok": 16,
+   "bad": []
+  },
+  "pdfwm": {
+   "ok": 12,
+   "bad": []
+  },
+  "compress": {
+   "ok": 4,
+   "bad": []
+  },
+  "pdfprotect": {
+   "ok": 6,
+   "bad": []
+  },
+  "pdfredact": {
+   "ok": 6,
+   "bad": []
+  },
+  "pdfcmp": {
+   "ok": 3,
+   "bad": []
+  },
+  "meta": {
+   "ok": 5,
+   "bad": []
+  },
+  "pdfmerge": {
+   "ok": 8,
+   "bad": []
+  },
+  "edit": {
+   "ok": 16,
+   "bad": []
+  },
+  "crop": {
+   "ok": 4,
+   "bad": []
+  },
+  "annotate": {
+   "ok": 16,
+   "bad": []
+  },
+  "erase": {
+   "ok": 7,
+   "bad": []
+  },
+  "frame": {
+   "ok": 14,
+   "bad": []
+  },
+  "redact": {
+   "ok": 7,
+   "bad": []
+  },
+  "collage": {
+   "ok": 12,
+   "bad": []
+  },
+  "vtrim": {
+   "ok": 9,
+   "bad": []
+  },
+  "vsplit": {
+   "ok": 6,
+   "bad": []
+  },
+  "vcrop": {
+   "ok": 6,
+   "bad": []
+  },
+  "vspeed": {
+   "ok": 11,
+   "bad": []
+  },
+  "verase": {
+   "ok": 9,
+   "bad": []
+  },
+  "vredact": {
+   "ok": 9,
+   "bad": []
+  },
+  "vframes": {
+   "ok": 6,
+   "bad": []
+  },
+  "vjoin": {
+   "ok": 8,
+   "bad": []
+  },
+  "atrim": {
+   "ok": 10,
+   "bad": []
+  },
+  "anorm": {
+   "ok": 5,
+   "bad": []
+  },
+  "achan": {
+   "ok": 6,
+   "bad": []
+  },
+  "ableep": {
+   "ok": 7,
+   "bad": []
+  },
+  "avis": {
+   "ok": 10,
+   "bad": []
+  },
+  "pdfedit": {
+   "ok": 22,
+   "bad": []
+  },
+  "montage": {
+   "ok": 20,
+   "bad": []
+  },
+  "live": {
+   "ok": 10,
+   "bad": []
+  },
+  "live text": {
+   "ok": 10,
+   "bad": []
+  },
+  "hud": {
+   "ok": 1,
+   "bad": []
+  },
+  "shelf": {
+   "ok": 19,
+   "bad": []
+  }
+ },
+ "scale": 1,
+ "screen": {
+  "width": 1920,
+  "height": 1080
+ },
+ "arabic": {
+  "main home": [],
+  "main docs": [
+   "fs تجربة 3cnb0x",
+   "fs تجربة Jjui5G"
+  ],
+  "main tools": [],
+  "main history": [],
+  "main reqs": [],
+  "main settings": [],
+  "main about": [],
+  "tour": [],
+  "pdfpages": [],
+  "pdfrange": [],
+  "pdfcrop": [],
+  "pdfnum": [],
+  "pdfwm": [],
+  "compress": [],
+  "pdfprotect": [],
+  "pdfredact": [],
+  "pdfcmp": [],
+  "meta": [],
+  "pdfmerge": [],
+  "edit": [],
+  "crop": [],
+  "annotate": [],
+  "erase": [],
+  "frame": [],
+  "redact": [],
+  "collage": [],
+  "vtrim": [],
+  "vsplit": [],
+  "vcrop": [],
+  "vspeed": [],
+  "verase": [],
+  "vredact": [],
+  "vframes": [],
+  "vjoin": [],
+  "atrim": [],
+  "anorm": [],
+  "achan": [],
+  "ableep": [],
+  "avis": [],
+  "pdfedit": [
+   "صفحات.pdf"
+  ],
+  "montage": [],
+  "live": [],
+  "live text": [],
+  "hud": [],
+  "shelf": []
+ }
+}

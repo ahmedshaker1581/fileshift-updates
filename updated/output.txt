@@ -1,0 +1,17 @@
+
+X ok   main window opens 3137ms 2.0.12
+X ok   tour, first time, every step 14412ms 22 steps
+X ok   English and back 5519ms 
+X ok   make test files 119ms 
+X ok   Excel to PDF 650ms 1 page
+X ok   Excel to Word 936ms 
+X ok   Word to PDF 306ms 
+X ok   PDF to Word 626ms 
+X ok   image to JPG 362ms 
+X ok   sound to MP3 (FFmpeg) 317ms 
+X ok   copy a folder with an Arabic name 3ms 24.24.0
+X ok   ZIP 321ms 
+X ok   PDF pages window 946ms 
+X ok   Word opens in the editor 7369ms 
+X ok   clipboard shelf opens on copy 3022ms 
+X ok   drag watcher 1ms 

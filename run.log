@@ -1,0 +1,169 @@
+installer FileShift.Setup.1.9.22.exe 367109267
+installed 0 34411ms
+program C:\Users\runneradmin\AppData\Local\Programs\FileShift\FileShift.exe
+as-downloaded ended 0
+downloaded version 1.9.22 data C:\Users\runneradmin\AppData\Roaming\محول الملفات
+update 2.0.12 placed node v22.24.0
+updated ended 0
+deep ended 0
+=== deep version 2.0.12 scale 1 screen {"width":1920,"height":1080} finished true
+ok   make files 2448ms 
+ok   make a PDF 1639ms 
+ok   buttons: main, home 3078ms 8 buttons
+ok   buttons: main, docs 1490ms 7 buttons
+ok   buttons: main, tools 18823ms 121 buttons
+ok   buttons: main, history 5858ms 36 buttons
+ok   buttons: main, reqs 1402ms 7 buttons
+ok   buttons: main, settings 3250ms 19 buttons
+ok   buttons: main, about 1263ms 6 buttons
+ok   buttons: tour 7373ms 13 buttons
+ok   window: pdfpages (pdf) 6650ms 16 buttons
+ok   window: pdfrange (pdf) 5147ms 6 buttons
+ok   window: pdfcrop (pdf) 4994ms 5 buttons
+ok   window: pdfnum (pdf) 6592ms 16 buttons
+ok   window: pdfwm (pdf) 6031ms 12 buttons
+ok   window: compress (pdf) 4827ms 4 buttons
+ok   window: pdfprotect (pdf) 5144ms 6 buttons
+ok   window: pdfredact (pdf) 5136ms 6 buttons
+ok   window: pdfcmp (pdf) 4661ms 3 buttons
+ok   window: meta (pdf) 4951ms 5 buttons
+ok   window: pdfmerge (pdf) 5416ms 8 buttons
+ok   window: edit (image) 6626ms 16 buttons
+ok   window: crop (image) 4812ms 4 buttons
+ok   window: annotate (image) 6629ms 16 buttons
+ok   window: erase (image) 5298ms 7 buttons
+ok   window: frame (image) 6405ms 14 buttons
+ok   window: redact (image) 5279ms 7 buttons
+ok   window: collage (image) 6030ms 12 buttons
+ok   window: vtrim (video) 5496ms 9 buttons
+ok   window: vsplit (video) 5076ms 6 buttons
+ok   window: vcrop (video) 5066ms 6 buttons
+ok   window: vspeed (video) 5776ms 11 buttons
+ok   window: verase (video) 5498ms 9 buttons
+ok   window: vredact (video) 5501ms 9 buttons
+ok   window: vframes (video) 5081ms 6 buttons
+ok   window: vjoin (video) 5432ms 8 buttons
+ok   window: atrim (audio) 5641ms 10 buttons
+ok   window: anorm (audio) 4983ms 5 buttons
+ok   window: achan (audio) 5126ms 6 buttons
+ok   window: ableep (audio) 5219ms 7 buttons
+ok   window: avis (audio) 5727ms 10 buttons
+ok   window: PDF editor 8525ms 22 buttons
+ok   window: montage 9029ms 20 buttons
+ok   window: live translation 8015ms 11 buttons + 10 buttons
+ok   window: progress panel 822ms 1 buttons
+ok   clipboard: every button takes a press 4421ms 13 buttons
+ok   clipboard: X closes it (window not in focus) 2232ms 
+ok   clipboard: «save all I copy» switches on and off 3899ms 
+ok   clipboard: closed, then copying opens it, then its buttons work 7328ms 
+ok   shortcut: clipboard Control+Alt+C 1875ms 
+ok   shortcut: live translation Control+Alt+T 1387ms 
+ok   drag from the folder with shift 11365ms made pic.pdf
+ok   drag from the folder with ctrl 10179ms wheel shown
+ok   drag from the folder with alt 10257ms wheel shown
+ok   Word editor: click, type, save 17110ms 
+deep-en ended 0
+=== deep-en version 2.0.12 scale 1 screen {"width":1920,"height":1080} finished true
+ok   make files 735ms 
+ok   make a PDF 3170ms 
+ok   buttons: main, home 3117ms 8 buttons
+FAIL English: Arabic left in main docs 0ms fs تجربة 3cnb0x | fs تجربة Jjui5G
+ok   buttons: main, docs 1860ms 9 buttons
+ok   buttons: main, tools 18142ms 121 buttons
+ok   buttons: main, history 7934ms 51 buttons
+ok   buttons: main, reqs 1372ms 7 buttons
+ok   buttons: main, settings 3202ms 19 buttons
+ok   buttons: main, about 1234ms 6 buttons
+ok   buttons: tour 7342ms 13 buttons
+ok   window: pdfpages (pdf) 6604ms 16 buttons
+ok   window: pdfrange (pdf) 5110ms 6 buttons
+ok   window: pdfcrop (pdf) 5045ms 5 buttons
+ok   window: pdfnum (pdf) 6615ms 16 buttons
+ok   window: pdfwm (pdf) 5990ms 12 buttons
+ok   window: compress (pdf) 4790ms 4 buttons
+ok   window: pdfprotect (pdf) 5063ms 6 buttons
+ok   window: pdfredact (pdf) 5093ms 6 buttons
+ok   window: pdfcmp (pdf) 4650ms 3 buttons
+ok   window: meta (pdf) 4973ms 5 buttons
+ok   window: pdfmerge (pdf) 5379ms 8 buttons
+ok   window: edit (image) 6655ms 16 buttons
+ok   window: crop (image) 4848ms 4 buttons
+ok   window: annotate (image) 6590ms 16 buttons
+ok   window: erase (image) 5245ms 7 buttons
+ok   window: frame (image) 6398ms 14 buttons
+ok   window: redact (image) 5249ms 7 buttons
+ok   window: collage (image) 5993ms 12 buttons
+ok   window: vtrim (video) 5510ms 9 buttons
+ok   window: vsplit (video) 5062ms 6 buttons
+ok   window: vcrop (video) 5062ms 6 buttons
+ok   window: vspeed (video) 5795ms 11 buttons
+ok   window: verase (video) 5512ms 9 buttons
+ok   window: vredact (video) 5500ms 9 buttons
+ok   window: vframes (video) 5066ms 6 buttons
+ok   window: vjoin (video) 5368ms 8 buttons
+ok   window: atrim (audio) 5638ms 10 buttons
+ok   window: anorm (audio) 4913ms 5 buttons
+ok   window: achan (audio) 5098ms 6 buttons
+ok   window: ableep (audio) 5221ms 7 buttons
+ok   window: avis (audio) 5662ms 10 buttons
+FAIL English: Arabic left in pdfedit 0ms صفحات.pdf
+ok   window: PDF editor 8407ms 22 buttons
+ok   window: montage 9010ms 20 buttons
+ok   window: live translation 7729ms 10 buttons + 10 buttons
+ok   window: progress panel 820ms 1 buttons
+ok   clipboard: every button takes a press 5090ms 19 buttons
+ok   clipboard: X closes it (window not in focus) 2227ms 
+ok   clipboard: «save all I copy» switches on and off 3876ms 
+ok   clipboard: closed, then copying opens it, then its buttons work 7309ms 
+deep-print ended 0
+=== deep-print version 2.0.12 scale 1 screen {"width":1920,"height":1080} finished true
+ok   make files 788ms 
+ok   make a PDF 3165ms 
+FAIL print: the shortcut makes the pages 36377ms timed out: pages
+ok   print: the button opens the computer print window 23100ms front «Print» message true|جارٍ تجهيز الطباعة… after Esc true|جارٍ تجهيز الطباعة…
+ok   print: nothing left behind 1500ms 
+ok   update with a document not saved: cancel 12289ms حفظ وتحديث / إلغاء / تحديث بدون حفظ
+ok   update: the real question 7605ms 
+ok   update: save and update 1646ms 
+ok   update: without saving 12269ms 
+ok   update: nothing to save 1502ms 
+ok   logo stays as it was: clip.pdf 2289ms 0.0%
+ok   logo stays as it was: cmyk.pdf 2556ms 1.5%
+ok   logo stays as it was: cmyk_smask.pdf 2308ms 0.0%
+ok   logo stays as it was: colorkey.pdf 2313ms 0.0%
+ok   logo stays as it was: flipped.pdf 2318ms 0.0%
+ok   logo stays as it was: gray_smask.pdf 2306ms 0.0%
+ok   logo stays as it was: gs_softmask.pdf 2314ms 0.0%
+ok   logo stays as it was: indexed.pdf 2306ms 0.0%
+ok   logo stays as it was: mask1bit.pdf 2309ms 0.0%
+ok   logo stays as it was: multiply.pdf 2316ms 1.6%
+ok   logo stays as it was: smask.pdf 2826ms 0.0%
+ok   logo stays as it was: smask_big.pdf 2299ms 0.0%
+ok   logo stays as it was: smask_matte.pdf 2308ms 0.0%
+ok   logo stays as it was: stencil.pdf 2302ms 0.0%
+ok   PDF editor: the side panel closes and opens 4880ms [[260,834],[0,1093],[260,834]]
+ok   copy: text, with every window closed 568ms 
+ok   copy: a file 308ms 
+ok   copy: a video from the clipboard window gives the video, not its name 6179ms 
+ok   copy: a picture 1035ms 
+ok   copy: the same text again comes to the top once 572ms 
+ok   copy: after a minute and a half with nothing open 90574ms 
+win32 10.0.26100 x64 version 2.0.12
+ok   main window opens 3137ms 2.0.12
+ok   tour, first time, every step 14412ms 22 steps
+ok   English and back 5519ms 
+ok   make test files 119ms 
+ok   Excel to PDF 650ms 1 page
+ok   Excel to Word 936ms 
+ok   Word to PDF 306ms 
+ok   PDF to Word 626ms 
+ok   image to JPG 362ms 
+ok   sound to MP3 (FFmpeg) 317ms 
+ok   copy a folder with an Arabic name 3ms 24.24.0
+ok   ZIP 321ms 
+ok   PDF pages window 946ms 
+ok   Word opens in the editor 7369ms 
+ok   clipboard shelf opens on copy 3022ms 
+ok   drag watcher 1ms 
+PASS 16 of 16
+long test: 3 to look at

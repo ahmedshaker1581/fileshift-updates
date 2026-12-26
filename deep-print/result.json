@@ -1,0 +1,199 @@
+{
+ "version": "2.0.12",
+ "platform": "win32",
+ "done": true,
+ "tests": [
+  {
+   "name": "make files",
+   "ok": true,
+   "info": "",
+   "ms": 788
+  },
+  {
+   "name": "make a PDF",
+   "ok": true,
+   "info": "",
+   "ms": 3165
+  },
+  {
+   "name": "print: the shortcut makes the pages",
+   "ok": false,
+   "info": "timed out: pages",
+   "ms": 36377
+  },
+  {
+   "name": "print: the button opens the computer print window",
+   "ok": true,
+   "info": "front «Print» message true|جارٍ تجهيز الطباعة… after Esc true|جارٍ تجهيز الطباعة…",
+   "ms": 23100
+  },
+  {
+   "name": "print: nothing left behind",
+   "ok": true,
+   "info": "",
+   "ms": 1500
+  },
+  {
+   "name": "update with a document not saved: cancel",
+   "ok": true,
+   "info": "حفظ وتحديث / إلغاء / تحديث بدون حفظ",
+   "ms": 12289
+  },
+  {
+   "name": "update: the real question",
+   "ok": true,
+   "info": "",
+   "ms": 7605
+  },
+  {
+   "name": "update: save and update",
+   "ok": true,
+   "info": "",
+   "ms": 1646
+  },
+  {
+   "name": "update: without saving",
+   "ok": true,
+   "info": "",
+   "ms": 12269
+  },
+  {
+   "name": "update: nothing to save",
+   "ok": true,
+   "info": "",
+   "ms": 1502
+  },
+  {
+   "name": "logo stays as it was: clip.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 2289
+  },
+  {
+   "name": "logo stays as it was: cmyk.pdf",
+   "ok": true,
+   "info": "1.5%",
+   "ms": 2556
+  },
+  {
+   "name": "logo stays as it was: cmyk_smask.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 2308
+  },
+  {
+   "name": "logo stays as it was: colorkey.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 2313
+  },
+  {
+   "name": "logo stays as it was: flipped.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 2318
+  },
+  {
+   "name": "logo stays as it was: gray_smask.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 2306
+  },
+  {
+   "name": "logo stays as it was: gs_softmask.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 2314
+  },
+  {
+   "name": "logo stays as it was: indexed.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 2306
+  },
+  {
+   "name": "logo stays as it was: mask1bit.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 2309
+  },
+  {
+   "name": "logo stays as it was: multiply.pdf",
+   "ok": true,
+   "info": "1.6%",
+   "ms": 2316
+  },
+  {
+   "name": "logo stays as it was: smask.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 2826
+  },
+  {
+   "name": "logo stays as it was: smask_big.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 2299
+  },
+  {
+   "name": "logo stays as it was: smask_matte.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 2308
+  },
+  {
+   "name": "logo stays as it was: stencil.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 2302
+  },
+  {
+   "name": "PDF editor: the side panel closes and opens",
+   "ok": true,
+   "info": "[[260,834],[0,1093],[260,834]]",
+   "ms": 4880
+  },
+  {
+   "name": "copy: text, with every window closed",
+   "ok": true,
+   "info": "",
+   "ms": 568
+  },
+  {
+   "name": "copy: a file",
+   "ok": true,
+   "info": "",
+   "ms": 308
+  },
+  {
+   "name": "copy: a video from the clipboard window gives the video, not its name",
+   "ok": true,
+   "info": "",
+   "ms": 6179
+  },
+  {
+   "name": "copy: a picture",
+   "ok": true,
+   "info": "",
+   "ms": 1035
+  },
+  {
+   "name": "copy: the same text again comes to the top once",
+   "ok": true,
+   "info": "",
+   "ms": 572
+  },
+  {
+   "name": "copy: after a minute and a half with nothing open",
+   "ok": true,
+   "info": "",
+   "ms": 90574
+  }
+ ],
+ "buttons": {},
+ "scale": 1,
+ "screen": {
+  "width": 1920,
+  "height": 1080
+ }
+}

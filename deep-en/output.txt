@@ -1,0 +1,50 @@
+
+X ok   make files 735ms 
+X ok   make a PDF 3170ms 
+X ok   buttons: main, home 3117ms 8 buttons
+X ok   buttons: main, docs 1860ms 9 buttons
+X ok   buttons: main, tools 18142ms 121 buttons
+X ok   buttons: main, history 7934ms 51 buttons
+X ok   buttons: main, reqs 1372ms 7 buttons
+X ok   buttons: main, settings 3202ms 19 buttons
+X ok   buttons: main, about 1234ms 6 buttons
+X ok   buttons: tour 7342ms 13 buttons
+X ok   window: pdfpages (pdf) 6604ms 16 buttons
+X ok   window: pdfrange (pdf) 5110ms 6 buttons
+X ok   window: pdfcrop (pdf) 5045ms 5 buttons
+X ok   window: pdfnum (pdf) 6615ms 16 buttons
+X ok   window: pdfwm (pdf) 5990ms 12 buttons
+X ok   window: compress (pdf) 4790ms 4 buttons
+X ok   window: pdfprotect (pdf) 5063ms 6 buttons
+X ok   window: pdfredact (pdf) 5093ms 6 buttons
+X ok   window: pdfcmp (pdf) 4650ms 3 buttons
+X ok   window: meta (pdf) 4973ms 5 buttons
+X ok   window: pdfmerge (pdf) 5379ms 8 buttons
+X ok   window: edit (image) 6655ms 16 buttons
+X ok   window: crop (image) 4848ms 4 buttons
+X ok   window: annotate (image) 6590ms 16 buttons
+X ok   window: erase (image) 5245ms 7 buttons
+X ok   window: frame (image) 6398ms 14 buttons
+X ok   window: redact (image) 5249ms 7 buttons
+X ok   window: collage (image) 5993ms 12 buttons
+X ok   window: vtrim (video) 5510ms 9 buttons
+X ok   window: vsplit (video) 5062ms 6 buttons
+X ok   window: vcrop (video) 5062ms 6 buttons
+X ok   window: vspeed (video) 5795ms 11 buttons
+X ok   window: verase (video) 5512ms 9 buttons
+X ok   window: vredact (video) 5500ms 9 buttons
+X ok   window: vframes (video) 5066ms 6 buttons
+X ok   window: vjoin (video) 5368ms 8 buttons
+X ok   window: atrim (audio) 5638ms 10 buttons
+X ok   window: anorm (audio) 4913ms 5 buttons
+X ok   window: achan (audio) 5098ms 6 buttons
+X ok   window: ableep (audio) 5221ms 7 buttons
+X ok   window: avis (audio) 5662ms 10 buttons
+X ok   window: PDF editor 8407ms 22 buttons
+X ok   window: montage 9010ms 20 buttons
+X ok   window: live translation 7729ms 10 buttons + 10 buttons
+X ok   window: progress panel 820ms 1 buttons
+X ok   clipboard: every button takes a press 5090ms 19 buttons
+X ok   clipboard: X closes it (window not in focus) 2227ms 
+X ok   clipboard: «save all I copy» switches on and off 3876ms 
+X ok   clipboard: closed, then copying opens it, then its buttons work 7309ms 

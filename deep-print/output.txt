@@ -1,0 +1,32 @@
+
+X ok   make files 788ms 
+X ok   make a PDF 3165ms 
+X FAIL print: the shortcut makes the pages 36377ms timed out: pages
+X ok   print: the button opens the computer print window 23100ms front «Print» message true|جارٍ تجهيز الطباعة… after Esc true|جارٍ تجهيز الطباعة…
+X ok   print: nothing left behind 1500ms 
+X ok   update with a document not saved: cancel 12289ms حفظ وتحديث / إلغاء / تحديث بدون حفظ
+X ok   update: the real question 7605ms 
+X ok   update: save and update 1646ms 
+X ok   update: without saving 12269ms 
+X ok   update: nothing to save 1502ms 
+X ok   logo stays as it was: clip.pdf 2289ms 0.0%
+X ok   logo stays as it was: cmyk.pdf 2556ms 1.5%
+X ok   logo stays as it was: cmyk_smask.pdf 2308ms 0.0%
+X ok   logo stays as it was: colorkey.pdf 2313ms 0.0%
+X ok   logo stays as it was: flipped.pdf 2318ms 0.0%
+X ok   logo stays as it was: gray_smask.pdf 2306ms 0.0%
+X ok   logo stays as it was: gs_softmask.pdf 2314ms 0.0%
+X ok   logo stays as it was: indexed.pdf 2306ms 0.0%
+X ok   logo stays as it was: mask1bit.pdf 2309ms 0.0%
+X ok   logo stays as it was: multiply.pdf 2316ms 1.6%
+X ok   logo stays as it was: smask.pdf 2826ms 0.0%
+X ok   logo stays as it was: smask_big.pdf 2299ms 0.0%
+X ok   logo stays as it was: smask_matte.pdf 2308ms 0.0%
+X ok   logo stays as it was: stencil.pdf 2302ms 0.0%
+X ok   PDF editor: the side panel closes and opens 4880ms [[260,834],[0,1093],[260,834]]
+X ok   copy: text, with every window closed 568ms 
+X ok   copy: a file 308ms 
+X ok   copy: a video from the clipboard window gives the video, not its name 6179ms 
+X ok   copy: a picture 1035ms 
+X ok   copy: the same text again comes to the top once 572ms 
+X ok   copy: after a minute and a half with nothing open 90574ms 

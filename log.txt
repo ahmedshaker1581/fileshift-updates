@@ -1,0 +1,55 @@
+2026-12-26T08:37:14.332Z dict key Control+Alt+Space true
+2026-12-26T08:37:14.351Z drag watcher on
+2026-12-26T08:37:31.198Z drag watcher on
+2026-12-26T08:37:31.398Z right-click label فتح بـ FileShift set
+2026-12-26T08:37:34.329Z engine windows reader {"ar":false,"langs":["en-US"],"max":10000}
+
+2026-12-26T08:37:34.379Z warm 3195
+2026-12-26T08:37:39.170Z open with: registered 113
+2026-12-26T08:37:48.855Z app language en
+2026-12-26T08:37:49.252Z right-click label Open with FileShift set
+2026-12-26T08:37:51.871Z app language ar
+2026-12-26T08:37:52.266Z right-click label فتح بـ FileShift set
+2026-12-26T08:37:56.006Z office ready
+2026-12-26T08:37:57.022Z office arabic fonts font Amiri_400Regular_Italic.ttf 503
+2026-12-26T08:37:57.121Z office arabic fonts font Amiri_400Regular_Italic.ttf 503
+2026-12-26T08:37:58.628Z office fonts 216 1585 ms
+2026-12-26T08:38:09.999Z drag watcher on
+2026-12-26T08:38:10.367Z right-click label فتح بـ FileShift set
+2026-12-26T08:38:13.659Z warm 3673
+2026-12-26T08:38:14.663Z engine windows reader {"ar":false,"langs":["en-US"],"max":10000}
+
+2026-12-26T08:38:26.578Z office arabic fonts font NotoKufiArabic_700Bold.ttf 503
+2026-12-26T08:39:10.002Z old upscale model removed
+2026-12-26T08:41:56.114Z engine warning: dropping unclosed device
+
+2026-12-26T08:42:49.623Z drag 1
+2026-12-26T08:42:50.690Z wheel convert 1 png,pdf,webp,more
+2026-12-26T08:42:53.367Z drop 1 pdf
+2026-12-26T08:43:00.089Z drag 1
+2026-12-26T08:43:01.293Z wheel tools 1 e:edit,e:crop,e:erase,t:nobg,e:compress,more
+2026-12-26T08:43:10.327Z drag 1
+2026-12-26T08:43:11.556Z wheel actions 1 copy,path,move,t:zip,float,finder
+2026-12-26T08:43:16.261Z office fonts 218 243 ms
+2026-12-26T08:43:28.043Z office saved docx 27658
+2026-12-26T08:43:33.713Z drag watcher on
+2026-12-26T08:43:34.463Z right-click label فتح بـ FileShift set
+2026-12-26T08:43:37.372Z warm 3673
+2026-12-26T08:43:38.166Z engine windows reader {"ar":false,"langs":["en-US"],"max":10000}
+
+2026-12-26T08:43:40.395Z app language en
+2026-12-26T08:43:40.776Z right-click label Open with FileShift set
+2026-12-26T08:43:48.721Z office arabic fonts font NotoKufiArabic_700Bold.ttf 503
+2026-12-26T08:47:23.742Z engine warning: dropping unclosed device
+
+2026-12-26T08:48:09.320Z drag watcher on
+2026-12-26T08:48:13.028Z warm 3722
+2026-12-26T08:48:13.793Z engine windows reader {"ar":false,"langs":["en-US"],"max":10000}
+
+2026-12-26T08:48:16.056Z app language ar
+2026-12-26T08:48:16.441Z right-click label فتح بـ FileShift set
+2026-12-26T08:48:24.306Z office arabic fonts font NotoKufiArabic_700Bold.ttf 503
+2026-12-26T08:48:39.658Z engine warning: dropping unclosed device
+
+2026-12-26T08:49:18.268Z print Print job canceled
+2026-12-26T08:49:44.875Z office saved docx 27658

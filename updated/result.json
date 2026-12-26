@@ -1,0 +1,106 @@
+{
+ "version": "2.0.12",
+ "platform": "win32 10.0.26100 x64",
+ "userData": "C:\\Users\\runneradmin\\AppData\\Roaming\\محول الملفات",
+ "from": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\FileShift\\resources\\app\\src",
+ "done": true,
+ "tests": [
+  {
+   "name": "main window opens",
+   "ok": true,
+   "info": "2.0.12",
+   "ms": 3137
+  },
+  {
+   "name": "tour, first time, every step",
+   "ok": true,
+   "info": "22 steps",
+   "ms": 14412
+  },
+  {
+   "name": "English and back",
+   "ok": true,
+   "info": "",
+   "ms": 5519
+  },
+  {
+   "name": "make test files",
+   "ok": true,
+   "info": "",
+   "ms": 119
+  },
+  {
+   "name": "Excel to PDF",
+   "ok": true,
+   "info": "1 page",
+   "ms": 650
+  },
+  {
+   "name": "Excel to Word",
+   "ok": true,
+   "info": "",
+   "ms": 936
+  },
+  {
+   "name": "Word to PDF",
+   "ok": true,
+   "info": "",
+   "ms": 306
+  },
+  {
+   "name": "PDF to Word",
+   "ok": true,
+   "info": "",
+   "ms": 626
+  },
+  {
+   "name": "image to JPG",
+   "ok": true,
+   "info": "",
+   "ms": 362
+  },
+  {
+   "name": "sound to MP3 (FFmpeg)",
+   "ok": true,
+   "info": "",
+   "ms": 317
+  },
+  {
+   "name": "copy a folder with an Arabic name",
+   "ok": true,
+   "info": "24.24.0",
+   "ms": 3
+  },
+  {
+   "name": "ZIP",
+   "ok": true,
+   "info": "",
+   "ms": 321
+  },
+  {
+   "name": "PDF pages window",
+   "ok": true,
+   "info": "",
+   "ms": 946
+  },
+  {
+   "name": "Word opens in the editor",
+   "ok": true,
+   "info": "",
+   "ms": 7369
+  },
+  {
+   "name": "clipboard shelf opens on copy",
+   "ok": true,
+   "info": "",
+   "ms": 3022
+  },
+  {
+   "name": "drag watcher",
+   "ok": true,
+   "info": "",
+   "ms": 1
+  }
+ ],
+ "root": "C:\\Users\\runneradmin\\AppData\\Roaming\\محول الملفات\\update\\current\\src"
+}
