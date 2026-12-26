@@ -1,0 +1,39 @@
+X ok   make files 1355ms 
+X ok   make a PDF 6313ms 
+X ok   print: the shortcut makes the pages 6112ms 102844 bytes
+X ok   print: the button opens the computer print window 21370ms front «FileConverter» message true|جارٍ تجهيز الطباعة… after Esc true|جارٍ تجهيز الطباعة…
+X ok   print: the same with a printer added 20541ms front «FileConverter» message true|جارٍ تجهيز الطباعة… after Esc true|جارٍ تجهيز الطباعة…
+X ok   print: nothing left behind 1504ms 
+X ok   update with a document not saved: cancel 23572ms حفظ وتحديث / إلغاء / تحديث بدون حفظ
+X ok   update: the real question 5618ms 
+X ok   update: save and update 1770ms 
+X ok   update: without saving 11121ms 
+X ok   update: nothing to save 1505ms 
+X FAIL dock: goes when all is closed 3014ms the icon stayed
+X ok   logo stays as it was: clip.pdf 1498ms 0.0%
+X ok   logo stays as it was: cmyk.pdf 779ms 1.5%
+X ok   logo stays as it was: cmyk_smask.pdf 782ms 0.0%
+X ok   logo stays as it was: colorkey.pdf 778ms 0.0%
+X ok   logo stays as it was: flipped.pdf 782ms 0.0%
+[16671:1226/085255.786308:ERROR:base/process/process_mac.cc:45] task_policy_set TASK_CATEGORY_POLICY: (os/kern) invalid argument (4)
+[16671:1226/085255.787065:ERROR:base/process/process_mac.cc:90] task_policy_set TASK_SUPPRESSION_POLICY: (os/kern) invalid argument (4)
+X ok   logo stays as it was: gray_smask.pdf 775ms 0.0%
+X ok   logo stays as it was: gs_softmask.pdf 786ms 0.0%
+X ok   logo stays as it was: indexed.pdf 773ms 0.0%
+X ok   logo stays as it was: mask1bit.pdf 794ms 0.0%
+[16671:1226/085258.918392:ERROR:base/process/process_mac.cc:45] task_policy_set TASK_CATEGORY_POLICY: (os/kern) invalid argument (4)
+[16671:1226/085258.918460:ERROR:base/process/process_mac.cc:90] task_policy_set TASK_SUPPRESSION_POLICY: (os/kern) invalid argument (4)
+X ok   logo stays as it was: multiply.pdf 775ms 1.6%
+X ok   logo stays as it was: smask.pdf 1303ms 0.0%
+[16671:1226/085300.991607:ERROR:base/process/process_mac.cc:90] task_policy_set TASK_SUPPRESSION_POLICY: (os/kern) invalid argument (4)
+X ok   logo stays as it was: smask_big.pdf 770ms 0.0%
+X ok   logo stays as it was: smask_matte.pdf 789ms 0.0%
+X ok   logo stays as it was: stencil.pdf 772ms 0.0%
+X ok   PDF editor: the side panel closes and opens 3389ms [[260,850],[0,1246],[260,850]]
+X ok   copy: text, with every window closed 563ms 
+X ok   copy: a file 357ms 
+X ok   copy: a video from the clipboard window gives the video, not its name 5228ms 
+X FAIL copy: a picture 15075ms timed out: the picture, got ["شيء آخر","فيديو.mp4","شيت.xlsx","نص منسوخ 1","شيت.xlsx","صورة.jpg","شيت.xlsx","صورة.jpg","NMS1001\tفستان\t349"]
+X ok   copy: the same text again comes to the top once 294ms 
+X ok   copy: after a minute and a half with nothing open 90915ms 
+X ok   copy: a hidden password is left out 3195ms 

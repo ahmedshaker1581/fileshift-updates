@@ -1,0 +1,57 @@
+X ok   make files 1456ms 
+X ok   make a PDF 7727ms 
+X ok   buttons: main, home 1577ms 8 buttons
+X ok   buttons: main, docs 1678ms 9 buttons
+X ok   buttons: main, tools 18200ms 121 buttons
+X ok   buttons: main, history 7852ms 51 buttons
+X ok   buttons: main, reqs 1254ms 6 buttons
+X ok   buttons: main, settings 3109ms 19 buttons
+X ok   buttons: main, about 1247ms 6 buttons
+X ok   buttons: tour 7325ms 13 buttons
+X ok   window: pdfpages (pdf) 5301ms 16 buttons
+X ok   window: pdfrange (pdf) 3615ms 6 buttons
+X ok   window: pdfcrop (pdf) 3462ms 5 buttons
+X ok   window: pdfnum (pdf) 5040ms 16 buttons
+[9668:1226/084826.560085:ERROR:base/process/process_mac.cc:45] task_policy_set TASK_CATEGORY_POLICY: (os/kern) invalid argument (4)
+[9668:1226/084826.577589:ERROR:base/process/process_mac.cc:90] task_policy_set TASK_SUPPRESSION_POLICY: (ipc/send) invalid destination port (0x10000003)
+X ok   window: pdfwm (pdf) 4526ms 12 buttons
+X ok   window: compress (pdf) 3303ms 4 buttons
+X ok   window: pdfprotect (pdf) 3606ms 6 buttons
+X ok   window: pdfredact (pdf) 3615ms 6 buttons
+X ok   window: pdfcmp (pdf) 3469ms 3 buttons
+X ok   window: meta (pdf) 3439ms 5 buttons
+X ok   window: pdfmerge (pdf) 3910ms 8 buttons
+X ok   window: edit (image) 5347ms 16 buttons
+X ok   window: crop (image) 3651ms 4 buttons
+X ok   window: annotate (image) 5135ms 16 buttons
+X ok   window: erase (image) 4083ms 7 buttons
+X ok   window: frame (image) 4831ms 14 buttons
+X ok   window: redact (image) 4321ms 7 buttons
+X ok   window: collage (image) 5038ms 12 buttons
+X ok   window: vtrim (video) 4648ms 9 buttons
+X ok   window: vsplit (video) 3620ms 6 buttons
+X ok   window: vcrop (video) 3875ms 6 buttons
+[9668:1226/084936.833754:ERROR:base/process/process_mac.cc:45] task_policy_set TASK_CATEGORY_POLICY: (os/kern) invalid argument (4)
+[9668:1226/084936.834027:ERROR:base/process/process_mac.cc:90] task_policy_set TASK_SUPPRESSION_POLICY: (os/kern) invalid argument (4)
+X ok   window: vspeed (video) 4379ms 11 buttons
+X ok   window: verase (video) 4326ms 9 buttons
+X ok   window: vredact (video) 4065ms 9 buttons
+X ok   window: vframes (video) 3625ms 6 buttons
+X ok   window: vjoin (video) 3945ms 8 buttons
+X ok   window: atrim (audio) 4215ms 10 buttons
+X ok   window: anorm (audio) 3518ms 5 buttons
+X ok   window: achan (audio) 3659ms 6 buttons
+X ok   window: ableep (audio) 3777ms 7 buttons
+X ok   window: avis (audio) 4209ms 10 buttons
+X ok   window: PDF editor 6896ms 22 buttons
+X ok   window: montage 8085ms 20 buttons
+X ok   window: live translation 6359ms 10 buttons + 10 buttons
+[9668:1226/085033.855803:ERROR:base/process/process_mac.cc:45] task_policy_set TASK_CATEGORY_POLICY: (os/kern) invalid argument (4)
+[9668:1226/085033.855907:ERROR:base/process/process_mac.cc:90] task_policy_set TASK_SUPPRESSION_POLICY: (os/kern) invalid argument (4)
+X ok   window: progress panel 817ms 1 buttons
+X ok   clipboard: every button takes a press 4904ms 19 buttons
+X ok   clipboard: X closes it (window not in focus) 2323ms 
+X ok   clipboard: «save all I copy» switches on and off 4120ms 
+X ok   clipboard: closed, then copying opens it, then its buttons work 7219ms 
+[9668:1226/085054.341569:ERROR:base/process/process_mac.cc:45] task_policy_set TASK_CATEGORY_POLICY: (os/kern) invalid argument (4)
+[9668:1226/085054.341635:ERROR:base/process/process_mac.cc:90] task_policy_set TASK_SUPPRESSION_POLICY: (os/kern) invalid argument (4)

@@ -1,0 +1,217 @@
+{
+ "version": "2.0.12",
+ "platform": "darwin",
+ "done": true,
+ "tests": [
+  {
+   "name": "make files",
+   "ok": true,
+   "info": "",
+   "ms": 1355
+  },
+  {
+   "name": "make a PDF",
+   "ok": true,
+   "info": "",
+   "ms": 6313
+  },
+  {
+   "name": "print: the shortcut makes the pages",
+   "ok": true,
+   "info": "102844 bytes",
+   "ms": 6112
+  },
+  {
+   "name": "print: the button opens the computer print window",
+   "ok": true,
+   "info": "front «FileConverter» message true|جارٍ تجهيز الطباعة… after Esc true|جارٍ تجهيز الطباعة…",
+   "ms": 21370
+  },
+  {
+   "name": "print: the same with a printer added",
+   "ok": true,
+   "info": "front «FileConverter» message true|جارٍ تجهيز الطباعة… after Esc true|جارٍ تجهيز الطباعة…",
+   "ms": 20541
+  },
+  {
+   "name": "print: nothing left behind",
+   "ok": true,
+   "info": "",
+   "ms": 1504
+  },
+  {
+   "name": "update with a document not saved: cancel",
+   "ok": true,
+   "info": "حفظ وتحديث / إلغاء / تحديث بدون حفظ",
+   "ms": 23572
+  },
+  {
+   "name": "update: the real question",
+   "ok": true,
+   "info": "",
+   "ms": 5618
+  },
+  {
+   "name": "update: save and update",
+   "ok": true,
+   "info": "",
+   "ms": 1770
+  },
+  {
+   "name": "update: without saving",
+   "ok": true,
+   "info": "",
+   "ms": 11121
+  },
+  {
+   "name": "update: nothing to save",
+   "ok": true,
+   "info": "",
+   "ms": 1505
+  },
+  {
+   "name": "dock: goes when all is closed",
+   "ok": false,
+   "info": "the icon stayed",
+   "ms": 3014
+  },
+  {
+   "name": "logo stays as it was: clip.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 1498
+  },
+  {
+   "name": "logo stays as it was: cmyk.pdf",
+   "ok": true,
+   "info": "1.5%",
+   "ms": 779
+  },
+  {
+   "name": "logo stays as it was: cmyk_smask.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 782
+  },
+  {
+   "name": "logo stays as it was: colorkey.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 778
+  },
+  {
+   "name": "logo stays as it was: flipped.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 782
+  },
+  {
+   "name": "logo stays as it was: gray_smask.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 775
+  },
+  {
+   "name": "logo stays as it was: gs_softmask.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 786
+  },
+  {
+   "name": "logo stays as it was: indexed.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 773
+  },
+  {
+   "name": "logo stays as it was: mask1bit.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 794
+  },
+  {
+   "name": "logo stays as it was: multiply.pdf",
+   "ok": true,
+   "info": "1.6%",
+   "ms": 775
+  },
+  {
+   "name": "logo stays as it was: smask.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 1303
+  },
+  {
+   "name": "logo stays as it was: smask_big.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 770
+  },
+  {
+   "name": "logo stays as it was: smask_matte.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 789
+  },
+  {
+   "name": "logo stays as it was: stencil.pdf",
+   "ok": true,
+   "info": "0.0%",
+   "ms": 772
+  },
+  {
+   "name": "PDF editor: the side panel closes and opens",
+   "ok": true,
+   "info": "[[260,850],[0,1246],[260,850]]",
+   "ms": 3389
+  },
+  {
+   "name": "copy: text, with every window closed",
+   "ok": true,
+   "info": "",
+   "ms": 563
+  },
+  {
+   "name": "copy: a file",
+   "ok": true,
+   "info": "",
+   "ms": 357
+  },
+  {
+   "name": "copy: a video from the clipboard window gives the video, not its name",
+   "ok": true,
+   "info": "",
+   "ms": 5228
+  },
+  {
+   "name": "copy: a picture",
+   "ok": false,
+   "info": "timed out: the picture, got [\"شيء آخر\",\"فيديو.mp4\",\"شيت.xlsx\",\"نص منسوخ 1\",\"شيت.xlsx\",\"صورة.jpg\",\"شيت.xlsx\",\"صورة.jpg\",\"NMS1001\\tفستان\\t349\"]",
+   "ms": 15075
+  },
+  {
+   "name": "copy: the same text again comes to the top once",
+   "ok": true,
+   "info": "",
+   "ms": 294
+  },
+  {
+   "name": "copy: after a minute and a half with nothing open",
+   "ok": true,
+   "info": "",
+   "ms": 90915
+  },
+  {
+   "name": "copy: a hidden password is left out",
+   "ok": true,
+   "info": "",
+   "ms": 3195
+  }
+ ],
+ "buttons": {},
+ "scale": 1,
+ "screen": {
+  "width": 1024,
+  "height": 768
+ }
+}

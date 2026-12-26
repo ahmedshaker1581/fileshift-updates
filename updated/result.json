@@ -1,0 +1,106 @@
+{
+ "version": "2.0.12",
+ "platform": "darwin 25.6.0 arm64",
+ "userData": "/Users/runner/Library/Application Support/محول الملفات",
+ "from": "/private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/fsci-yKkTTs/FileShift.app/Contents/Resources/app/src",
+ "done": true,
+ "tests": [
+  {
+   "name": "main window opens",
+   "ok": true,
+   "info": "2.0.12",
+   "ms": 3888
+  },
+  {
+   "name": "tour, first time, every step",
+   "ok": true,
+   "info": "22 steps",
+   "ms": 12340
+  },
+  {
+   "name": "English and back",
+   "ok": true,
+   "info": "",
+   "ms": 5543
+  },
+  {
+   "name": "make test files",
+   "ok": true,
+   "info": "",
+   "ms": 223
+  },
+  {
+   "name": "Excel to PDF",
+   "ok": true,
+   "info": "1 page",
+   "ms": 689
+  },
+  {
+   "name": "Excel to Word",
+   "ok": true,
+   "info": "",
+   "ms": 933
+  },
+  {
+   "name": "Word to PDF",
+   "ok": true,
+   "info": "",
+   "ms": 303
+  },
+  {
+   "name": "PDF to Word",
+   "ok": true,
+   "info": "",
+   "ms": 302
+  },
+  {
+   "name": "image to JPG",
+   "ok": true,
+   "info": "",
+   "ms": 307
+  },
+  {
+   "name": "sound to MP3 (FFmpeg)",
+   "ok": true,
+   "info": "",
+   "ms": 303
+  },
+  {
+   "name": "copy a folder with an Arabic name",
+   "ok": true,
+   "info": "24.24.0",
+   "ms": 2
+  },
+  {
+   "name": "ZIP",
+   "ok": true,
+   "info": "",
+   "ms": 301
+  },
+  {
+   "name": "PDF pages window",
+   "ok": true,
+   "info": "",
+   "ms": 1304
+  },
+  {
+   "name": "Word opens in the editor",
+   "ok": true,
+   "info": "",
+   "ms": 8031
+  },
+  {
+   "name": "clipboard shelf opens on copy",
+   "ok": true,
+   "info": "",
+   "ms": 3713
+  },
+  {
+   "name": "drag watcher",
+   "ok": true,
+   "info": "",
+   "ms": 13
+  }
+ ],
+ "root": "/Users/runner/Library/Application Support/محول الملفات/update/current/src"
+}
