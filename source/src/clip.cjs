@@ -1,0 +1,23 @@
+// What was copied in any program: files, a picture or text. The system says that something new was copied with a counter, so nothing is read until then
+const MAC = process.platform === 'darwin', WIN = process.platform === 'win32', HIDE = ['org.nspasteboard.ConcealedType', 'org.nspasteboard.TransientType', 'ExcludeClipboardContentFromMonitorProcessing', 'Clipboard Viewer Ignore'];
+const soon = (p, ms) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error('no answer')), ms); })]).finally(() => clearTimeout(t)); };
+let nat; function native() { if (nat !== undefined) return nat; nat = null;
+  if (MAC) { const k = require('koffi'), l = k.load('/usr/lib/libobjc.A.dylib'), cls = l.func('void *objc_getClass(const char *name)'), sel = l.func('void *sel_registerName(const char *name)'), F = (r, ...a) => l.func('objc_msgSend', r, ['void *', 'void *', ...a]);
+    const P = F('void *'), PP = F('void *', 'void *'), PS = F('void *', 'const char *'), PI = F('void *', 'ulong'), N = F('long'), S = F('const char *'), BP = F('bool', 'void *'), s = n => sel(n), ns = t => PS(cls('NSString'), s('stringWithUTF8String:'), t), pb = () => P(cls('NSPasteboard'), s('generalPasteboard')), str = o => o ? S(o, s('UTF8String')) || '' : '', list = o => { const r = [], n = o ? N(o, s('count')) : 0; for (let i = 0; i < Math.min(n, 500); i++) r.push(str(PI(o, s('objectAtIndex:'), i))); return r; };
+    nat = { stamp: () => N(pb(), s('changeCount')), types: () => list(P(pb(), s('types'))), text: () => str(PP(pb(), s('stringForType:'), ns('public.utf8-plain-text'))), files: () => list(PP(pb(), s('propertyListForType:'), ns('NSFilenamesPboardType'))),
+      denied: () => { const b = pb(), a = s('accessBehavior'); return BP(b, s('respondsToSelector:'), a) && N(b, a) === 3; } }; }
+  if (WIN) { const k = require('koffi'), u = k.load('user32.dll'), sh = k.load('shell32.dll'), seq = u.func('uint32 __stdcall GetClipboardSequenceNumber()'), has = u.func('bool __stdcall IsClipboardFormatAvailable(uint32 f)'), reg = u.func('uint32 __stdcall RegisterClipboardFormatW(str16 n)'), op = u.func('bool __stdcall OpenClipboard(void *w)'), cl = u.func('bool __stdcall CloseClipboard()'), get = u.func('void * __stdcall GetClipboardData(uint32 f)'), q = sh.func('uint32 __stdcall DragQueryFileW(void *h, uint32 i, _Out_ uint16_t *b, uint32 n)');
+    nat = { stamp: () => seq(), types: () => [...HIDE.filter(h => has(reg(h))), ...(has(15) ? ['files'] : []), ...(has(13) ? ['text'] : [])], files: () => { if (!has(15) || !op(null)) return []; try { const h = get(15), r = []; if (!h) return r; const n = q(h, 0xFFFFFFFF, null, 0); for (let i = 0; i < Math.min(n, 500); i++) { const b = new Uint16Array(32768), m = q(h, i, b, 32768); r.push(Buffer.from(b.buffer, 0, m * 2).toString('utf16le')); } return r; } finally { cl(); } }, denied: () => false }; }
+  return nat; }
+async function read(clipboard) { const n = native(), ty = n ? n.types() : []; if (ty.some(t => HIDE.includes(t))) return { hidden: true }; const files = n ? n.files().filter(Boolean) : []; if (files.length) return { files };
+  let text = n?.text ? n.text() : ''; if (!text) text = await soon(clipboard.readText(), 4000); if (String(text || '').trim()) return { text };
+  if (n?.denied() || MAC && ty.includes('public.utf8-plain-text')) return { denied: true };
+  for (const it of await soon(clipboard.read(), 8000)) if (it.types?.includes('image/png')) { const b = Buffer.from(await (await soon(it.getType('image/png'), 8000)).arrayBuffer()); if (b.length) return { png: b }; }
+  return {}; }
+// asks twice a second; a failed or stuck read is written in the log and the next one goes on
+function watch(clipboard, got, log) { let last = null, at = 0, fails = 0, off = false, text0; const stamp = () => { try { return native()?.stamp() ?? null; } catch { return null; } };
+  const tick = async () => { if (off || at && Date.now() - at < 15000) return; const me = at = Date.now(); try { const s = stamp(); if (s !== null && s === last) return; const first = last === null && text0 === undefined; if (s !== null) { last = s; text0 = ''; if (first) return; }
+      let r; for (let i = 0; ; i++) try { r = await read(clipboard); break; } catch (e) { if (i > 3) throw e; await new Promise(ok => setTimeout(ok, 200)); } /* the program that copied may still hold it */
+      if (off) return; if (s === null) { const t = r.text || ''; if (t === text0) return; text0 = t; if (first) return; } if (!r.hidden) got(r); } catch (e) { if (fails++ < 20) log('clip', e.message); } finally { if (at === me) at = 0; } };
+  tick(); const t = setInterval(tick, 500); return () => { off = true; clearInterval(t); }; }
+module.exports = { watch, read };

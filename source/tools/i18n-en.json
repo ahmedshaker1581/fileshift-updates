@@ -1467,7 +1467,6 @@
 "حفظ كل ما أنسخه": "Save everything I copy",
 " - صفحات محددة": " - selected pages",
 "تأكيد المسح؟": "Clear everything?",
-"يُضاف هنا تلقائيًا أي نص تنسخه من أي برنامج، وتظهر الحافظة إن كانت مغلقة. تُحفظ آخر 100 نص": "Text you copy in any app is added here automatically, and the clipboard opens if it's closed. Keeps the last 100 items.",
 "اسحب إلى هنا أي نص أو ملف من أي برنامج، أو انسخ نصًا ثم اضغط هنا والصقه": "Drag text or files here from any app, or copy text, click here and paste it",
 "جولة في البرنامج": "Guided tour",
 "شرح خطوة بخطوة: السحب والاختصارات وكل صفحة": "A step-by-step introduction to dragging, shortcuts and every page",
@@ -1515,5 +1514,11 @@
 "حفظ وتحديث": "Save and update",
 "تحديث بدون حفظ": "Update without saving",
 "حفظ وإنهاء": "Save and quit",
-"إنهاء بدون حفظ": "Quit without saving"
+"إنهاء بدون حفظ": "Quit without saving",
+"إخفاء اللوحة الجانبية": "Hide side panel",
+"إظهار اللوحة الجانبية": "Show side panel",
+"يُضاف هنا تلقائيًا أي نص أو صورة أو ملف تنسخه من أي برنامج، وتظهر الحافظة إن كانت مغلقة. يُحفظ آخر 100 نص وصورة": "Any text, picture or file you copy in any app is added here automatically, and the clipboard opens if it's closed. Keeps the last 100 texts and pictures.",
+"الماك يمنع FileShift من قراءة ما تنسخه. اسمح له من «الخصوصية والأمان» ثم «اللصق من التطبيقات الأخرى».": "Your Mac isn't letting FileShift read what you copy. Allow it in Privacy & Security, under “Paste from Other Apps”.",
+"فتح الإعدادات": "Open Settings",
+"نسخ الملف نفسه، ثم الصقه في أي مكان": "Copy the file itself, then paste it anywhere"
 }

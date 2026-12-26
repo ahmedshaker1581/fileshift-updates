@@ -26,6 +26,10 @@ $('#scroll').addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) retu
 $('#zl').title = 'اضغط لملء عرض النافذة'; $('#zl').style.cursor = 'pointer'; $('#zl').onclick = () => { const p = pages[visiblePage?.() || 0] || pages[0]; if (p) zoomTo(($('#scroll').clientWidth - 48) / p.w); };
 function zoomTo(v) { const sc = $('#scroll'), mid = (sc.scrollTop + sc.clientHeight / 2) / sc.scrollHeight; s = Math.max(.3, Math.min(4, v)); layoutPages(); sc.scrollTop = mid * sc.scrollHeight - sc.clientHeight / 2; }
 
+// the panel at the side (help and an item's options) closes and opens; the page grows into its place, and the choice is remembered
+function side(open, first) { const m = $('main'), sc = $('#scroll'), b = $('#side'), was = sc.clientWidth - 48; if (open === !m.classList.contains('wide') && !first) return; m.classList.toggle('wide', !open); b.textContent = open ? '›' : '‹'; /* mirrored by itself in Arabic */ b.title = open ? 'إخفاء اللوحة الجانبية' : 'إظهار اللوحة الجانبية'; b.setAttribute('aria-label', b.title); b.setAttribute('aria-expanded', open); if (first) return; try { localStorage.setItem('fs-pe-side', open ? '1' : '0'); } catch {} const now = sc.clientWidth - 48; if (pages.length && was > 0 && now > 0) zoomTo(s * now / was); }
+$('#side').onclick = () => side($('main').classList.contains('wide')); { let v = '1'; try { v = localStorage.getItem('fs-pe-side') || '1'; } catch {} side(v === '1', true); }
+
 // ---------- pages ----------
 const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) loadPage(+e.target.dataset.i); }, { root: $('#scroll'), rootMargin: '800px 0px' });
 let dragPg = null; function movePage(a, b, after) { const g = many(a); if (g.includes(b)) return; commit(() => { const o = ord.filter(x => !g.includes(x)); o.splice(o.indexOf(b) + (after ? 1 : 0), 0, ...g); ord = o; }); }
@@ -156,7 +160,7 @@ function bindPage(d, i) {
     if (tool === 'copy') { e.preventDefault(); const a = pt(d, e), dr = el('div'); dr.id = 'drag'; d.querySelector('.lay').append(dr); let q = a; const mv = ev => { q = pt(d, ev); Object.assign(dr.style, box([Math.min(a[0], q[0]), Math.min(a[1], q[1]), Math.max(a[0], q[0]), Math.max(a[1], q[1])])); }; const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); dr.remove(); let r = [Math.min(a[0], q[0]), Math.min(a[1], q[1]), Math.max(a[0], q[0]), Math.max(a[1], q[1])]; if ((r[2] - r[0]) * s < 4 && (r[3] - r[1]) * s < 4) r = [a[0] - 1, a[1] - 1, a[0] + 1, a[1] + 1]; copyText(linesIn(p, r)); }; addEventListener('pointermove', mv); addEventListener('pointerup', up); return; }
     e.preventDefault(); const a = pt(d, e);
     if (tool === 'text') { const it = { id: nid(), type: 'text', x: a[0], y: a[1] - 8, text: 'اكتب هنا', size: 14, weight: 400, color: COLORS.text }; const b = state(); p.items.push(it); past.push(b); future = []; drawItems(i); editText(i, it); setTool('select'); return; }
-    if (tool === 'note') { const it = { id: nid(), type: 'note', at: a, text: '', color: COLORS.note }; commit(() => p.items.push(it)); select({ p: i, id: it.id }); setTimeout(() => $('#insp textarea')?.focus(), 30); return; }
+    if (tool === 'note') { const it = { id: nid(), type: 'note', at: a, text: '', color: COLORS.note }; commit(() => p.items.push(it)); side(true); /* a note is written there */ select({ p: i, id: it.id }); setTimeout(() => $('#insp textarea')?.focus(), 30); return; }
     const dr = el('div'); dr.id = 'drag'; const lay = d.querySelector('.lay'); let path = [a], last = a, live = null;
     if (tool === 'ink') { live = { id: nid(), type: 'ink', paths: [path], color: COLORS.ink, width: 2 }; p.items.push(live); }
     else if (tool === 'field') { live = { id: nid(), type: 'field', kind: 'text', name: '', rect: [a[0], a[1], a[0], a[1]] }; p.items.push(live); }

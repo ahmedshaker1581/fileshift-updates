@@ -1,14 +1,16 @@
 {
-  "version": "2.0.11",
+  "version": "2.0.12",
   "date": "2026-12-26",
   "notes": [
-    "إصلاح: كان البرنامج لا يُغلق عند التحديث إذا كان هناك مستند لم يُحفظ. يظهر السؤال الآن أمامك وفيه اسم الملف",
-    "إصلاح في الماك: المستند المفتوح بملء الشاشة لا يختفي عند إغلاق نافذة البرنامج الرئيسية",
-    "إصلاح في الماك: نافذة الطباعة تفتح حتى لو لم تُضَف طابعة إلى الجهاز"
+    "إصلاح في محرر PDF: الشعارات ذات الخلفية الشفافة لا تتحول إلى الأسود عند تحديدها أو نقلها",
+    "محرر PDF: سهم صغير يخفي اللوحة الجانبية ويظهرها، فتكبر الصفحة مكانها",
+    "الحافظة: عند نسخ فيديو أو صورة أو ملف يُحفظ الملف نفسه لا اسمه، وبجانبه زر «نسخ» لتلصقه في أي مكان",
+    "إصلاح في الحافظة: لا يتوقف الحفظ التلقائي إذا تعذّرت قراءة نص منسوخ"
   ],
   "notes_en": [
-    "Fixed: the app didn't close to update while a document had unsaved changes. The question now appears in front of you and names the file",
-    "Fixed on Mac: a full-screen document no longer disappears when you close the main window",
-    "Fixed on Mac: the print window now opens even if no printer has been added"
+    "Fixed in the PDF editor: logos with a transparent background no longer turn black when you select or move them",
+    "PDF editor: a small arrow hides or shows the side panel, and the page grows to fill the space",
+    "Clipboard: copying a video, picture or file now keeps the file itself, not its name, with a Copy button so you can paste it anywhere",
+    "Fixed in the clipboard: automatic saving no longer stops after one failed read"
   ]
 }
