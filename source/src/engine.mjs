@@ -7,7 +7,7 @@ const FFMPEG = process.env.FFMPEG || path.join(here, '..', 'bin', process.platfo
 const lazy = f => { let p; return () => p ??= Promise.resolve(f()).catch(e => { p = null; throw e; }); };
 const X = lazy(async () => (await import('xlsx')).default), P = lazy(() => import('./pdfout.mjs')), S = lazy(async () => (await import('sharp')).default), M = lazy(() => import('./more.mjs'));
 export const C = { q: 92, dpi: 200, vq: 20, words: true }; // user settings
-let officeP = null, officeUsed = 0;
+let officeP = null, officeUsed = 0, officeT; const REST = +process.env.FS_REST || 5 * 60e3; // the Word/Excel engine holds 700 MB: started when a document needs it, let go after five minutes without one
 const office = () => officeP ??= officeNew().catch(e => { officeP = null; throw e; });
 async function officeReset() { const p = officeP; officeP = null; officeUsed = 0; try { const o = await p; if (o?.child) o.killWorker(); else o?.destroy(); } catch {} } // stopped at once: after an OpenDocument file it never answers, and left running it held the next file back
 const officeNew = (async () => {
@@ -17,20 +17,25 @@ const officeNew = (async () => {
     let l = []; try { l = fs.readdirSync(dir); } catch {}
     for (const f of l) if (re.test(f)) try { const data = fs.readFileSync(path.join(dir, f)); if ((total += data.length) > 40e6) break; fonts.push({ filename: f.replace(/[^\w.-]/g, '_'), data }); } catch {}
   }
-  // a new engine sometimes freezes on the very first file it is given: it is tried on a tiny one, and replaced at once if it doesn't answer
-  const { SubprocessConverter: SC } = await import('@matbee/libreoffice-converter/server');
-  for (const [i, ms] of [9e3, 12e3, 20e3, 45e3, 240e3].entries()) { const c = new SC({ wasmPath: path.join(here, '..', 'node_modules', '@matbee', 'libreoffice-converter', 'wasm'), fonts }); let t;
-    try { const up = c.initialize().then(() => { clearTimeout(t); t = setTimeout(stop, ms); return c.convert(Buffer.from('a,b\n1,2\n'), { inputFormat: 'csv', outputFormat: 'pdf' }, 'a.csv'); }); let stop; const dead = new Promise((_, no) => { stop = () => no(new Error('frozen')); }); t = setTimeout(stop, ms * 1.4); await Promise.race([up, dead]); clearTimeout(t); return c; }
-    catch (e) { clearTimeout(t); console.error('office start', i + 1, e.message); c.killWorker(); if (i === 4) throw e; } }
+  // about one new engine in four freezes for good while starting or on its first sheet, never later (its threads wait for each other). A healthy one is ready in 2-3 seconds, so when nothing is heard for a while
+  // another is started beside it, and the first that converts two tiny files is kept. A slow computer loses nothing: the slow one goes on and may still win
+  const { SubprocessConverter: SC } = await import('@matbee/libreoffice-converter/server'), all = [], xl = await X(), wb = xl.utils.book_new(); xl.utils.book_append_sheet(wb, xl.utils.aoa_to_sheet([['a', 1]]), 'a'); const tiny = xl.write(wb, { type: 'buffer', bookType: 'xlsx' }); let won = null, err;
+  const one = () => { const c = new SC({ wasmPath: path.join(here, '..', 'node_modules', '@matbee', 'libreoffice-converter', 'wasm'), fonts }), a = { c, dead: false, t0: Date.now() }; all.push(a); a.p = c.initialize().then(() => c.convert(Buffer.from('a,b\n1,2\n'), { inputFormat: 'csv', outputFormat: 'pdf' }, 'a.csv')).then(() => c.convert(tiny, { inputFormat: 'xlsx', outputFormat: 'pdf' }, 'a.xlsx')).then(() => { a.end = Date.now(); won ||= c; }, e => { a.dead = true; err = e; }); return a; };
+  // how long a healthy one takes differs a lot between computers: learned from the last start
+  const mark = path.join(os.tmpdir(), 'fileshift-office-ms'); let ms = 0; try { ms = +fs.readFileSync(mark, 'utf8') || 0; } catch {} const calm = ms ? Math.min(30e3, Math.max(4e3, ms * 1.8)) : MAC ? 16e3 : 8e3;
+  const T = Date.now(); try { for (const wait of [calm, calm, calm * 1.5, calm * 2, 240e3]) { const n = one(), end = Date.now() + wait; if (all.length > 1) console.error('office start', all.length, 'after', Date.now() - T, 'ms'); for (const a of all.slice(0, -2)) if (!a.dead) { a.dead = true; a.c.killWorker(); } /* two at a time at most */
+      while (!won && Date.now() < end) { let t; await Promise.race([...all.filter(a => !a.dead).map(a => a.p), new Promise(ok => { t = setTimeout(ok, end - Date.now()); })]); clearTimeout(t); if (all.every(a => a.dead)) break; } if (won) { const a = all.find(a => a.c === won); try { fs.writeFileSync(mark, String(a.end - a.t0)); } catch {} return won; } }
+    throw err || new Error('office did not start'); } finally { for (const a of all) if (a.c !== won) try { a.c.killWorker(); } catch {} }
 });
 let loChain = Promise.resolve(); // the office engine takes one document at a time, even when several jobs run together
 // a document that hangs the office engine (seen after saving to OpenDocument) restarts it and is tried once more
-async function lo(buf, from, to, opts) { const run = loChain.then(async () => {
-  for (let tryNo = 0; ; tryNo++) { const t = Math.min(300e3, 60e3 + buf.length / 1e6 * 20e3) * (tryNo ? 2 : 1); let timer; const c = await office(); // starting it has its own limits, so a stuck document is noticed within a minute, not five
+async function lo(buf, from, to, opts) { const run = loChain.then(async () => { clearTimeout(officeT);
+  for (let tryNo = 0, early = true; ; tryNo++) { let timer; const c = await office(), young = early && officeUsed < 2, t = (young ? 20e3 : 60e3) + Math.min(240e3, buf.length / 1e6 * 20e3) * (tryNo ? 2 : 1); /* the rare freeze comes on a new engine's first files: noticed sooner, and not counted as a try */ // starting it has its own limits, so a stuck document is noticed within a minute, not five
     try { const r = await Promise.race([c.convert(buf, { inputFormat: from, outputFormat: to, ...opts }, 'file.' + from), new Promise((_, no) => { timer = setTimeout(() => no(Object.assign(new Error('office-timeout'), { hang: true })), t); })]); clearTimeout(timer); officeUsed++;
       if (/^od[tsp]$/.test(to) || /^od[tsp]$/.test(from)) await officeReset(); return Buffer.from(r.data); }
-    catch (e) { clearTimeout(timer); if (!e.hang && !/no process|not initiali[sz]ed|terminated|exited|closed|EPIPE|ECONNRESET|destroyed/i.test(String(e?.message))) throw e; console.error('office down, restarting', e.message); await officeReset(); if (tryNo) E('تعذّر تحويل الملف، حاول مرة أخرى'); } } });
-  loChain = run.catch(() => {}); return run; }
+    catch (e) { clearTimeout(timer); if (!e.hang && !/no process|not initiali[sz]ed|terminated|exited|closed|EPIPE|^Exit -?\d|ECONNRESET|destroyed/i.test(String(e?.message))) throw e; console.error('office down, restarting', e.message); await officeReset(); if (young && e.hang) { early = false; tryNo--; continue; } if (tryNo) E('تعذّر تحويل الملف، حاول مرة أخرى'); } } });
+  loChain = run.catch(() => {}).then(restOffice); return run; }
+function restOffice() { clearTimeout(officeT); officeT = setTimeout(() => { if (officeP) { console.error('office engine let go'); officeReset(); } }, REST); officeT.unref?.(); }
 
 // ---------- output naming: never overwrites ----------
 // English: the words FileShift adds to a file name (« - أبيض وأسود») are written in English too; the user's own name is kept
@@ -387,7 +392,9 @@ const friendly = e => { const m = String(e?.message || e); return /[\u0600-\u06F
 if (process.send) {
   const wait = []; let active = 0; const MAXJ = 3; // up to three conversions at once
   const pump = () => { while (active < MAXJ && wait.length) { const job = wait.shift(); active++; job().finally(() => { active--; pump(); }); } };
-  process.on('message', m => {
+  // memory taken for a big PDF or picture never goes back to the computer while this process lives: when it has rested, main is asked for a fresh one
+  let last = Date.now(); setInterval(() => { const mb = process.memoryUsage().rss / 1048576; if (Date.now() - last > REST * .4 && !officeP && !globalThis.fsHeld?.() && mb > 350) process.send({ tired: Math.round(mb) }); }, Math.min(30e3, REST / 4)).unref();
+  process.on('message', m => { last = Date.now();
     if (m.rpc) { import('./ops.mjs').then(o => o.rpc[m.fn](...m.args)).then(r => process.send({ rpc: m.rpc, r }), e => { console.error('rpc', m.fn, e); process.send({ rpc: m.rpc, e: friendly(e), pw: !!e.pw }); }); return; }
     if (m.speech) { import('./speech.mjs').then(async S => { let last = 0; const tell = (p, note) => { const n = Date.now(); if (n - last > 150) { last = n; process.send({ speech: m.speech, p, note }); } }; const d = fs.readFileSync(m.pcm); fs.rmSync(m.pcm, { force: true }); if (m.live) return { live: await S.live(d, { model: m.mk, prompt: m.prompt, lang: m.lang, part: m.part, fix: m.fix }) }; const segs = await S.transcribe(d, { lang: m.lang, model: m.mk, progress: tell }); return segs; }).then(text => process.send(text?.live ? { speech: m.speech, live: text.live } : { speech: m.speech, segs: text }), e => { console.error('speech', e); process.send({ speech: m.speech, e: friendly(e) }); }); return; }
     if (m.translate) { import('./speech.mjs').then(S => S.translate(m.text, m.to, m.lang)).then(ar => process.send({ translate: m.translate, ar }), e => { console.error('translate', e?.message); process.send({ translate: m.translate, e: friendly(e) }); }); return; }
@@ -395,7 +402,8 @@ if (process.send) {
     if (m.dl) return; // news of a download, for speech.mjs
     if (m.hyget) { import('./speech.mjs').then(S => S.getHy(p => process.send({ hy: true, p }))).then(() => process.send({ hy: true, done: true }), e => process.send({ hy: true, e: friendly(e) })); return; }
     if (m.model) { import('./speech.mjs').then(S => S.getModel(m.mk, (p, note) => process.send({ model: true, p, note }))).then(() => process.send({ model: true, done: true }), e => process.send({ model: true, e: friendly(e) })); return; }
-    if (m.warm) { office().then(() => lo(Buffer.from('<p>ا</p>'), 'html', 'pdf')).then(() => process.send({ warm: true }), e => console.error('warm', e)); return; }
+    if (m.warm) { process.send({ warm: true }); return; }
+    if (m.prep) { if (!officeP) loChain = loChain.then(office).catch(() => {}).then(restOffice); return; } // a Word or Excel file is being dragged: its engine gets ready meanwhile
     if (m.cancel) { if (JOB.cancel(m.cancel)) import('./speech.mjs').then(S => S.cancelFor?.(m.cancel)); return; } // stop one job: its programs are killed, the others go on
     wait.push(() => JOB.run(m.id, async () => { const st = JOB.current(); if (st.cancelled) return; process.send({ id: m.id, state: 'run' }); let last = 0;
       try { const out = await convert(m, (p, note) => { if (st.cancelled) return; const n = Date.now(); if (n - last > 100) { last = n; process.send({ id: m.id, state: 'run', p, note }); } }); if (st.cancelled) { for (const f of [].concat(out || [])) try { fs.rmSync(f, { force: true }); } catch {} return; } process.send({ id: m.id, state: 'done', out }); }

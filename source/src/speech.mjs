@@ -166,7 +166,7 @@ export const getHy = progress => gettingHy ||= (async () => {
   if (!fs.existsSync(hyF(HY))) await fetchTo(HY_URL, hyF(HY), progress); return true;
 })().finally(() => { gettingHy = null; });
 export function dropHy() { stopHy(); for (const f of [HY, HY + '.part', ...LIBS.map(([n]) => path.basename(hyLib(n)))]) fs.rmSync(hyF(f), { force: true }); if (process.platform === 'win32') try { fs.rmSync(path.join(process.env.ProgramData || 'C:\\ProgramData', 'FileShift', 'models', HY), { force: true }); } catch {} }
-let kid = null, kidIdle; const asks = new Map(); let askN = 0;
+globalThis.fsHeld = () => !!(ctx || kid); /* a model in memory has its own time to be let go */ let kid = null, kidIdle; const asks = new Map(); let askN = 0;
 export function stopHy() { clearTimeout(kidIdle); const k = kid; kid = null; k?.then(p => p.kill(), () => {}); }
 const startHy = (n, gpu) => new Promise((ok, no) => { const p = fork(new globalThis.URL('./hykid.mjs', import.meta.url), [], { execPath: process.execPath, env: process.env, windowsHide: true, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] }); let tail = '', up = false;
   p.stderr.on('data', d => { tail = (tail + d).slice(-1500); }); const T = setTimeout(() => { p.kill(); no(new Error('no answer')); }, 90e3);

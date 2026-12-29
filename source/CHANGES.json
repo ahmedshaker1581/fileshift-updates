@@ -1,16 +1,16 @@
 {
-  "version": "2.0.12",
-  "date": "2026-12-26",
+  "version": "2.0.13",
+  "date": "2026-12-29",
   "notes": [
-    "إصلاح في محرر PDF: الشعارات ذات الخلفية الشفافة لا تتحول إلى الأسود عند تحديدها أو نقلها",
-    "محرر PDF: سهم صغير يخفي اللوحة الجانبية ويظهرها، فتكبر الصفحة مكانها",
-    "الحافظة: عند نسخ فيديو أو صورة أو ملف يُحفظ الملف نفسه لا اسمه، وبجانبه زر «نسخ» لتلصقه في أي مكان",
-    "إصلاح في الحافظة: لا يتوقف الحفظ التلقائي إذا تعذّرت قراءة نص منسوخ"
+    "استهلاك أقل للذاكرة: محرك مستندات Word وExcel يعمل عند الحاجة فقط، ويتوقف بعد خمس دقائق من عدم استخدامه",
+    "يعيد البرنامج الذاكرة إلى الجهاز بعد الانتهاء من ملفات PDF والصور الكبيرة",
+    "إصلاح في الماك: فتح ملف Word أو Excel يفتح الملف وحده دون نافذة البرنامج، ولا يبقى شيء مفتوح بعد إغلاقه",
+    "إصلاح: لم يعد محرك Word وExcel يتوقف أحيانًا عند بدء التحويل"
   ],
   "notes_en": [
-    "Fixed in the PDF editor: logos with a transparent background no longer turn black when you select or move them",
-    "PDF editor: a small arrow hides or shows the side panel, and the page grows to fill the space",
-    "Clipboard: copying a video, picture or file now keeps the file itself, not its name, with a Copy button so you can paste it anywhere",
-    "Fixed in the clipboard: automatic saving no longer stops after one failed read"
+    "Uses less memory: the Word and Excel engine now runs only when needed and stops after five minutes without use",
+    "Memory used for large PDFs and pictures is given back to your computer once you're done",
+    "Fixed on Mac: opening a Word or Excel file now opens just the file, without the main window, and nothing stays open after you close it",
+    "Fixed: the Word and Excel engine no longer stalls now and then when a conversion starts"
   ]
 }
