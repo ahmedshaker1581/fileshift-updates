@@ -1,0 +1,7 @@
+X ok   make files 1145ms 
+X ok   make a PDF 14065ms 
+X ok   two sheets open 5821ms 
+X ok   Ctrl+Tab goes to the other and back 5287ms 
+X ok   Ctrl+Tab brings a minimized one 3635ms 
+X ok   the names in the menus, and picking one 6806ms تصغير / إغلاق / الملف التالي / الملف السابق / ⁨أول.xlsx⁩ / ⁨ثان.xlsx⁩
+X ok   no names left after closing 0ms 

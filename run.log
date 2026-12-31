@@ -1,0 +1,47 @@
+zip FileShift-Mac-2.0.8.zip 342199753
+app /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/fsci-rfBwNx/FileShift.app
+signature 0 --prepared:/private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/fsci-rfBwNx/FileShift.app/Contents/Frameworks/Electron Helper (Renderer).app
+--validated:/private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/fsci-rfBwNx/FileShift.app/Contents/Frameworks/Electron Helper (Renderer).app
+--prepared:/private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/fsci-rfBwNx/FileShift.app/Contents/Frameworks/ReactiveObjC.framework/Versions/Current/.
+--validated:/private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/fsci-rfBwNx/FileShift.app/Contents/Frameworks/ReactiveObjC.framework/Versions/Current/.
+--prepared:/private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/fsci-rfBwNx/FileShift.app/Contents/Frameworks/Squirrel.framework/Versions/Current/.
+--validated:/private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/fsci-rfBwNx/FileShift.app/Contents/Frameworks/Squirrel.framework/Versions/Current/.
+--prepared:/private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/fsci-rfBwNx/FileShift.app/Contents/Frameworks/Electron Helper (Plugin).app
+--validated:/private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/fsci-rfBwNx/FileShift.app/Contents/Frameworks/Electron Helper (Plugin).app
+--prepared:/private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/fsci-rfBwNx/FileShift.app/Contents/Frameworks/Electron Helper (GPU).app
+--validated:/private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/fsci-rfBwNx/FileShift.app/Contents/Frameworks/Electron Helper (GPU).app
+--prepared:/private/var
+gatekeeper 3 /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/fsci-rfBwNx/FileShift.app: rejected
+program /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/fsci-rfBwNx/FileShift.app/Contents/MacOS/FileConverter
+as-downloaded ended 0
+downloaded version 2.0.8 data /Users/runner/Library/Application Support/محول الملفات
+update 2.0.14 placed node v24.24.0
+updated ended 0
+deep-mem ended 0
+=== deep-mem version 2.0.14 scale 1 screen {"width":1024,"height":768} finished true
+ok   make files 1145ms 
+ok   make a PDF 14065ms 
+ok   two sheets open 5821ms 
+ok   Ctrl+Tab goes to the other and back 5287ms 
+ok   Ctrl+Tab brings a minimized one 3635ms 
+ok   the names in the menus, and picking one 6806ms تصغير / إغلاق / الملف التالي / الملف السابق / ⁨أول.xlsx⁩ / ⁨ثان.xlsx⁩
+ok   no names left after closing 0ms 
+darwin 25.6.0 arm64 version 2.0.14
+ok   main window opens 4894ms 2.0.14
+ok   tour, first time, every step 12979ms 23 steps
+ok   English and back 5625ms 
+ok   make test files 424ms 
+ok   Excel to PDF 8314ms 1 page
+ok   Excel to Word 1273ms 
+ok   Word to PDF 607ms 
+ok   PDF to Word 302ms 
+ok   image to JPG 312ms 
+ok   sound to MP3 (FFmpeg) 302ms 
+ok   copy a folder with an Arabic name 6ms 24.24.0
+ok   ZIP 303ms 
+ok   PDF pages window 1581ms 
+ok   Word opens in the editor 8203ms 
+ok   clipboard shelf opens on copy 3475ms 
+ok   drag watcher 11ms 
+PASS 16 of 16
+long test: all fine

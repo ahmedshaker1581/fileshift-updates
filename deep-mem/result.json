@@ -1,0 +1,55 @@
+{
+ "version": "2.0.14",
+ "platform": "darwin",
+ "done": true,
+ "tests": [
+  {
+   "name": "make files",
+   "ok": true,
+   "info": "",
+   "ms": 1145
+  },
+  {
+   "name": "make a PDF",
+   "ok": true,
+   "info": "",
+   "ms": 14065
+  },
+  {
+   "name": "two sheets open",
+   "ok": true,
+   "info": "",
+   "ms": 5821
+  },
+  {
+   "name": "Ctrl+Tab goes to the other and back",
+   "ok": true,
+   "info": "",
+   "ms": 5287
+  },
+  {
+   "name": "Ctrl+Tab brings a minimized one",
+   "ok": true,
+   "info": "",
+   "ms": 3635
+  },
+  {
+   "name": "the names in the menus, and picking one",
+   "ok": true,
+   "info": "تصغير / إغلاق / الملف التالي / الملف السابق / ⁨أول.xlsx⁩ / ⁨ثان.xlsx⁩",
+   "ms": 6806
+  },
+  {
+   "name": "no names left after closing",
+   "ok": true,
+   "info": "",
+   "ms": 0
+  }
+ ],
+ "buttons": {},
+ "scale": 1,
+ "screen": {
+  "width": 1024,
+  "height": 768
+ }
+}

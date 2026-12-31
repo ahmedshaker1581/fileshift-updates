@@ -1,0 +1,12 @@
+2026-12-31T08:31:42.569Z login true true enabled
+2026-12-31T08:31:42.591Z drag watcher on
+2026-12-31T08:31:51.601Z drag watcher on
+2026-12-31T08:31:51.923Z warm 403
+2026-12-31T08:32:11.585Z office ready
+2026-12-31T08:32:12.398Z office arabic fonts 12
+2026-12-31T08:32:12.809Z app language ar
+2026-12-31T08:32:13.753Z office fonts 465 1289 ms
+2026-12-31T08:32:41.837Z drag watcher on
+2026-12-31T08:32:42.215Z warm 428
+2026-12-31T08:33:06.088Z engine office engine let go
+

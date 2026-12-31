@@ -1,0 +1,18 @@
+X ok   main window opens 4894ms 2.0.14
+X ok   tour, first time, every step 12979ms 23 steps
+X ok   English and back 5625ms 
+X ok   make test files 424ms 
+X ok   Excel to PDF 8314ms 1 page
+X ok   Excel to Word 1273ms 
+X ok   Word to PDF 607ms 
+X ok   PDF to Word 302ms 
+X ok   image to JPG 312ms 
+X ok   sound to MP3 (FFmpeg) 302ms 
+X ok   copy a folder with an Arabic name 6ms 24.24.0
+X ok   ZIP 303ms 
+X ok   PDF pages window 1581ms 
+2026-12-31 08:32:36.487 Electron Helper (Renderer)[2039:10015] CoreText note: Client requested name ".SFNS-Regular", it will get TimesNewRomanPSMT rather than the intended font. All system UI font access should be through proper APIs such as CTFontCreateUIFontForLanguage() or +[NSFont systemFontOfSize:].
+2026-12-31 08:32:36.487 Electron Helper (Renderer)[2039:10015] CoreText note: Set a breakpoint on CTFontLogSystemFontNameRequest to debug.
+X ok   Word opens in the editor 8203ms 
+X ok   clipboard shelf opens on copy 3475ms 
+X ok   drag watcher 11ms 
