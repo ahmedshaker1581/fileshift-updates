@@ -1520,5 +1520,7 @@
 "يُضاف هنا تلقائيًا أي نص أو صورة أو ملف تنسخه من أي برنامج، وتظهر الحافظة إن كانت مغلقة. يُحفظ آخر 100 نص وصورة": "Any text, picture or file you copy in any app is added here automatically, and the clipboard opens if it's closed. Keeps the last 100 texts and pictures.",
 "الماك يمنع FileShift من قراءة ما تنسخه. اسمح له من «الخصوصية والأمان» ثم «اللصق من التطبيقات الأخرى».": "Your Mac isn't letting FileShift read what you copy. Allow it in Privacy & Security, under “Paste from Other Apps”.",
 "فتح الإعدادات": "Open Settings",
-"نسخ الملف نفسه، ثم الصقه في أي مكان": "Copy the file itself, then paste it anywhere"
+"نسخ الملف نفسه، ثم الصقه في أي مكان": "Copy the file itself, then paste it anywhere",
+"الملف التالي": "Next File",
+"الملف السابق": "Previous File"
 }
