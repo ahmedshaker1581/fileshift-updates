@@ -1,0 +1,33 @@
+installer FileShift.Setup.1.9.22.exe 367109267
+installed 0 38789ms
+program C:\Users\runneradmin\AppData\Local\Programs\FileShift\FileShift.exe
+as-downloaded ended 0
+downloaded version 1.9.22 data C:\Users\runneradmin\AppData\Roaming\محول الملفات
+update 2.0.14 placed node v22.24.0
+updated ended 0
+deep-mem ended 0
+=== deep-mem version 2.0.14 scale 1 screen {"width":1920,"height":1080} finished true
+ok   make files 2317ms 
+ok   make a PDF 5012ms 
+ok   two sheets open 5346ms 
+ok   Ctrl+Tab goes to the other and back 5976ms 
+ok   Ctrl+Tab brings a minimized one 3663ms 
+win32 10.0.26100 x64 version 2.0.14
+ok   main window opens 3161ms 2.0.14
+ok   tour, first time, every step 15253ms 23 steps
+ok   English and back 5528ms 
+ok   make test files 133ms 
+ok   Excel to PDF 4084ms 1 page
+ok   Excel to Word 953ms 
+ok   Word to PDF 611ms 
+ok   PDF to Word 302ms 
+ok   image to JPG 306ms 
+ok   sound to MP3 (FFmpeg) 308ms 
+ok   copy a folder with an Arabic name 5ms 24.24.0
+ok   ZIP 302ms 
+ok   PDF pages window 936ms 
+ok   Word opens in the editor 7398ms 
+ok   clipboard shelf opens on copy 3145ms 
+ok   drag watcher 0ms 
+PASS 16 of 16
+long test: all fine

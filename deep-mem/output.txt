@@ -1,0 +1,6 @@
+
+X ok   make files 2317ms 
+X ok   make a PDF 5012ms 
+X ok   two sheets open 5346ms 
+X ok   Ctrl+Tab goes to the other and back 5976ms 
+X ok   Ctrl+Tab brings a minimized one 3663ms 

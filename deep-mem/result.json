@@ -1,0 +1,43 @@
+{
+ "version": "2.0.14",
+ "platform": "win32",
+ "done": true,
+ "tests": [
+  {
+   "name": "make files",
+   "ok": true,
+   "info": "",
+   "ms": 2317
+  },
+  {
+   "name": "make a PDF",
+   "ok": true,
+   "info": "",
+   "ms": 5012
+  },
+  {
+   "name": "two sheets open",
+   "ok": true,
+   "info": "",
+   "ms": 5346
+  },
+  {
+   "name": "Ctrl+Tab goes to the other and back",
+   "ok": true,
+   "info": "",
+   "ms": 5976
+  },
+  {
+   "name": "Ctrl+Tab brings a minimized one",
+   "ok": true,
+   "info": "",
+   "ms": 3663
+  }
+ ],
+ "buttons": {},
+ "scale": 1,
+ "screen": {
+  "width": 1920,
+  "height": 1080
+ }
+}
